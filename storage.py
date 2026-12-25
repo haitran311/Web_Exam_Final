@@ -125,6 +125,28 @@ def toggle_essay_done(progress: dict[str, Any], essay_id: str) -> bool:
     return marked
 
 
+def export_progress_bytes(progress: dict[str, Any]) -> bytes:
+    return json.dumps(progress, ensure_ascii=False, indent=2).encode("utf-8")
+
+
+def import_progress_bytes(raw_bytes: bytes) -> dict[str, Any]:
+    data = json.loads(raw_bytes.decode("utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("File JSON không hợp lệ.")
+    theme = data.get("theme", "light")
+    if theme not in ("light", "dark"):
+        theme = "light"
+    normalized = {
+        "answers": data.get("answers", {}) if isinstance(data.get("answers"), dict) else {},
+        "bookmarks": data.get("bookmarks", []) if isinstance(data.get("bookmarks"), list) else [],
+        "exam_history": data.get("exam_history", []) if isinstance(data.get("exam_history"), list) else [],
+        "essay_done": data.get("essay_done", []) if isinstance(data.get("essay_done"), list) else [],
+        "theme": theme,
+    }
+    save_progress(normalized)
+    return normalized
+
+
 def clear_progress(keep_theme: str = "light") -> dict[str, Any]:
     fresh = {
         "answers": {},

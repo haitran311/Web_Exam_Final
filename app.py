@@ -3,7 +3,7 @@ from __future__ import annotations
 import streamlit as st
 
 from data import load_chapters, load_chapters_map, load_essays, load_exams, load_questions, load_questions_map
-from storage import load_progress, set_theme
+from storage import export_progress_bytes, import_progress_bytes, load_progress, set_theme
 from styles import icon_svg, inject_css
 from views import dashboard, essay, mock_exam, practice, review, theory
 
@@ -127,10 +127,34 @@ def main() -> None:
 
         st.markdown(
             '<div style="font-size:0.75rem;color:var(--ltw-text-muted);line-height:1.45;margin-top:0.5rem;padding:0 0.2rem;">'
-            "Nguồn: 14 slide + 4 lab + 10 file đề/đáp án CO3049 (2019–2025). Lưu tự động vào <code>progress.json</code>."
+            "Nguồn: 14 slide + 4 lab + 10 file đề/đáp án CO3049 (2019–2025). Tiến độ tự lưu vào <code>progress.json</code>."
             "</div>",
             unsafe_allow_html=True,
         )
+
+        with st.expander("Sao lưu / Khôi phục tiến độ"):
+            st.download_button(
+                "Tải file progress.json",
+                data=export_progress_bytes(progress),
+                file_name="progress.json",
+                mime="application/json",
+                width="stretch",
+            )
+            uploaded = st.file_uploader(
+                "Khôi phục từ progress.json",
+                type=["json"],
+                key="sidebar_progress_upload",
+                label_visibility="collapsed",
+            )
+            if uploaded is not None:
+                if st.button("Áp dụng file đã chọn", key="sidebar_progress_restore", width="stretch"):
+                    try:
+                        restored = import_progress_bytes(uploaded.getvalue())
+                        st.session_state["progress"] = restored
+                        st.success("Đã khôi phục tiến độ!")
+                        st.rerun()
+                    except Exception:
+                        st.error("File progress.json không hợp lệ.")
 
     page = st.session_state["nav_page"]
     if page == "Tổng quan":
