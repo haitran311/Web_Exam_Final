@@ -1,0 +1,891 @@
+[
+  {
+    "id": "ch6-e01",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q22)",
+    "difficulty": "Cơ bản",
+    "question": "Vì sao kỹ thuật AJAX được gọi là **bất đồng bộ (asynchronous)**?",
+    "options": {
+      "A": "Vì nó gửi nhiều request trong đúng một gói mạng duy nhất",
+      "B": "Vì nó chặn (block) toàn bộ các script khác cho đến khi tải xong",
+      "C": "Vì nó cho phép trình duyệt tiếp tục hoạt động/xử lý trong khi request đang được thực thi ở nền",
+      "D": "Vì nó tự động đồng bộ dữ liệu giữa các tab trình duyệt khác nhau"
+    },
+    "correct": "C",
+    "explanation_correct": "**Asynchronous** nghĩa là JavaScript gửi request nền qua `XMLHttpRequest`/`fetch` mà **không khóa giao diện**: người dùng vẫn cuộn/click bình thường trong khi chờ server phản hồi qua callback/Promise.",
+    "explanations_wrong": {
+      "A": "Sai — AJAX gửi từng HTTP request riêng biệt chứ không phải gộp nhiều request thành 1 gói.",
+      "B": "Sai — chặn (block) script chờ phản hồi là hành vi **đồng bộ (synchronous)**, ngược lại với AJAX.",
+      "D": "Sai — AJAX dùng để giao tiếp với server, không dùng đồng bộ giữa các tab (việc đó dùng `localStorage` event / `BroadcastChannel`)."
+    }
+  },
+  {
+    "id": "ch6-e02",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q29)",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu nào mô tả đúng nhất về **jQuery**?",
+    "options": {
+      "A": "Một bộ tiền xử lý CSS (CSS preprocessor)",
+      "B": "Một ngôn ngữ lập trình độc lập",
+      "C": "Một hệ quản trị cơ sở dữ liệu",
+      "D": "Một thư viện JavaScript nhẹ giúp đơn giản hóa thao tác DOM, sự kiện và AJAX"
+    },
+    "correct": "D",
+    "explanation_correct": "Theo Slide Chương 6 (trang 42), **jQuery** là một **thư viện JavaScript mã nguồn mở gọn nhẹ** giúp tương tác ngắn gọn giữa HTML/DOM, CSS, sự kiện, hiệu ứng và AJAX.",
+    "explanations_wrong": {
+      "A": "Sai — CSS preprocessor là **Sass/SCSS, Less**, không phải jQuery.",
+      "B": "Sai — jQuery chỉ là thư viện viết bằng JavaScript, không phải ngôn ngữ lập trình mới.",
+      "C": "Sai — jQuery chạy ở client, không phải DBMS (như MySQL, PostgreSQL)."
+    }
+  },
+  {
+    "id": "ch6-e03",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q1)",
+    "difficulty": "Cơ bản",
+    "question": "Sử dụng thư viện jQuery, phát biểu `$(\"div#myDiv .para\")` sẽ trả về các phần tử nào?",
+    "options": {
+      "A": "Các phần tử có `class=\"para\"` nằm bên trong thẻ `<div>` có `id=\"myDiv\"` (mọi cấp)",
+      "B": "Các phần tử có `class=\"para\"` HOẶC có `id=\"myDiv\"`",
+      "C": "Các phần tử có `class=\"para\"` VÀ đồng thời có `id=\"myDiv\"`",
+      "D": "Các phần tử có `id=\"myDiv\"` nằm bên trong thẻ `<div>` có `class=\"para\"`"
+    },
+    "correct": "A",
+    "explanation_correct": "Dấu cách trong CSS/jQuery selector là **descendant selector**: tìm mọi phần tử mang `.para` nằm **bên trong** (con, cháu, chắt...) phần tử `div#myDiv`.",
+    "explanations_wrong": {
+      "B": "Sai — chọn HOẶC phải dùng dấu phẩy: `$(\"div#myDiv, .para\")`.",
+      "C": "Sai — cùng 1 phần tử vừa có id vừa có class phải viết liền không dấu cách: `$(\"div#myDiv.para\")`.",
+      "D": "Sai — đảo ngược thứ tự cha–con."
+    }
+  },
+  {
+    "id": "ch6-e04",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q3) & HK2 2020-2021 (Q40)",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu jQuery nào đổi màu nền của tất cả phần tử `<span>` trong trang web thành màu xanh dương (`blue`)?",
+    "options": {
+      "A": "$(\"span\").attr(\"background-color\",\"blue\");",
+      "B": "$(\"span\").layout(\"background-color\",\"blue\");",
+      "C": "$(\"span\").style(\"background-color\",\"blue\");",
+      "D": "$(\"span\").css(\"background-color\",\"blue\");"
+    },
+    "correct": "D",
+    "explanation_correct": "Trong jQuery, phương thức thay đổi/đọc thuộc tính CSS là **`.css(property, value)`** → **`$(\"span\").css(\"background-color\",\"blue\");`**.",
+    "explanations_wrong": {
+      "A": "Sai — `.attr()` dùng cho **thuộc tính HTML** (như `href`, `src`, `disabled`), không dùng đổi thuộc tính CSS `background-color`.",
+      "B": "Sai — jQuery không có phương thức `.layout()`.",
+      "C": "Sai — jQuery không có phương thức `.style()` (`.style` là thuộc tính DOM gốc)."
+    }
+  },
+  {
+    "id": "ch6-e05",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q19) & HK2 2020-2021 (Q26)",
+    "difficulty": "Cơ bản",
+    "question": "Khi dùng các phương thức AJAX của jQuery như `$.ajax()`, `$.get()`, `$.post()`, tham số **bắt buộc** phải khai báo là gì?",
+    "options": {
+      "A": "url",
+      "B": "method",
+      "C": "data",
+      "D": "headers"
+    },
+    "correct": "A",
+    "explanation_correct": "Mọi lời gọi AJAX đều bắt buộc phải chỉ định địa chỉ đích **`url`** để gửi request tới (còn `method` mặc định là `GET`, `data` và `headers` đều là tùy chọn).",
+    "explanations_wrong": {
+      "B": "Sai — `$.ajax()` mặc định `type/method` là `'GET'`; còn `$.get()`/`$.post()` đã gắn sẵn method.",
+      "C": "Sai — `data` chỉ cần khi gửi kèm tham số/payload lên server.",
+      "D": "Sai — `headers` là tùy chọn."
+    }
+  },
+  {
+    "id": "ch6-e06",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q24) & HK2 2020-2021 (Q12)",
+    "difficulty": "Trung bình",
+    "question": "Trong JavaScript & DOM, thuộc tính nào sau đây **KHÔNG tồn tại** trong đối tượng `window.location`?",
+    "options": {
+      "A": "host",
+      "B": "path",
+      "C": "hostname",
+      "D": "protocol"
+    },
+    "correct": "B",
+    "explanation_correct": "Đối tượng `location` có thuộc tính đường dẫn tên là **`pathname`** (ví dụ `/news/index.html`), **không có thuộc tính `path`**!",
+    "explanations_wrong": {
+      "A": "Sai — `location.host` tồn tại (trả về domain kèm cổng, vd `localhost:8501`).",
+      "C": "Sai — `location.hostname` tồn tại (chỉ trả về domain, vd `localhost`).",
+      "D": "Sai — `location.protocol` tồn tại (trả về `http:` hoặc `https:`)."
+    }
+  },
+  {
+    "id": "ch6-e07",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q32)",
+    "difficulty": "Cơ bản",
+    "question": "Chọn phát biểu **ĐÚNG** về AJAX (trong đề HK1 2021–2022)?",
+    "options": {
+      "A": "Không thể sử dụng AJAX trên các trình duyệt web đã vô hiệu hóa JavaScript",
+      "B": "Đối tượng `XMLHttpRequest` có thể tắt riêng lẻ trong cài đặt trình duyệt thông thường",
+      "C": "AJAX là một ngôn ngữ lập trình",
+      "D": "Đối tượng `XMLHttpRequest` hỗ trợ phương thức tên là `quit()`"
+    },
+    "correct": "A",
+    "explanation_correct": "AJAX (*Asynchronous **JavaScript** And XML*) phụ thuộc hoàn toàn vào JavaScript phía client. Nếu người dùng **tắt JavaScript** trên trình duyệt thì **AJAX không thể chạy**.",
+    "explanations_wrong": {
+      "B": "Sai — các trình duyệt hiện đại không còn nút tắt riêng `XMLHttpRequest` trong cửa sổ cấu hình (chỉ có bật/tắt JS). *(Lưu ý: đề HK2 2020-2021 không có đáp án A nên tạm chọn B cũ).*",
+      "C": "Sai — AJAX là một **kỹ thuật/mô hình kết hợp công nghệ**, không phải ngôn ngữ lập trình.",
+      "D": "Sai — phương thức hủy request của `XMLHttpRequest` là **`abort()`**, không có `quit()`."
+    }
+  },
+  {
+    "id": "ch6-e08",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q46)",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu jQuery nào xóa **tất cả các phần tử con** bên trong phần tử có `id=\"notif\"` (mà vẫn giữ lại thẻ `#notif`)?",
+    "options": {
+      "A": "$(\".notif\").empty();",
+      "B": "$(\".notif\").remove();",
+      "C": "$(\"#notif\").remove();",
+      "D": "$(\"#notif\").empty();"
+    },
+    "correct": "D",
+    "explanation_correct": "Dùng `#notif` để chọn theo `id`, và **`.empty()`** để xóa sạch toàn bộ node con/nội dung bên trong mà vẫn giữ lại chính thẻ `<div id=\"notif\">` (theo Slide Chương 6 trang 82).",
+    "explanations_wrong": {
+      "A": "Sai — `.notif` chọn theo **class**, không phải `id`.",
+      "B": "Sai — vừa sai selector (`.notif` là class) vừa dùng `.remove()` xóa cả chính phần tử đó.",
+      "C": "Sai — **`.remove()`** xóa luôn **chính thẻ `#notif`** khỏi DOM, không chỉ các phần tử con."
+    },
+    "tip": "Chú ý câu chữ đề 211 gốc ghi nhầm 'id là result' nhưng 4 đáp án đều ghi `notif` — quy tắc vẫn là `#` cho id và `.empty()` để xóa con."
+  },
+  {
+    "id": "ch6-e09",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q48)",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu jQuery `$(\"div#myDiv > .para\")` sẽ trả về các phần tử nào?",
+    "options": {
+      "A": "Các phần tử có `class=\"para\"` là **con trực tiếp** của thẻ `<div>` có `id=\"myDiv\"`",
+      "B": "Các phần tử có `class=\"para\"` hoặc có `id=\"myDiv\"`",
+      "C": "Các phần tử có `id=\"myDiv\"` nằm trong `div.para`",
+      "D": "Các phần tử có đồng thời cả `class=\"para\"` và `id=\"myDiv\"`"
+    },
+    "correct": "A",
+    "explanation_correct": "Combinator `>` chọn các phần tử **con trực tiếp (direct children)** mang `.para` nằm ngay bên trong `div#myDiv`.",
+    "explanations_wrong": {
+      "B": "Sai — đó là cú pháp dấu phẩy `$(\"div#myDiv, .para\")`.",
+      "C": "Sai — đảo ngược quan hệ cha con.",
+      "D": "Sai — đó là cú pháp viết liền `$(\"div#myDiv.para\")`."
+    }
+  },
+  {
+    "id": "ch6-e10",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q24)",
+    "difficulty": "Trung bình",
+    "question": "Cho mã HTML và JavaScript bên dưới, kết quả hiển thị trong thẻ `<p id=\"demo\">` là gì?",
+    "code": "<!DOCTYPE html>\n<html>\n  <head id=\"myHead\">\n    <title>My title</title>\n  </head>\n  <body>\n    <p name=\"head\" id=\"demo\"></p>\n    <script>\n      function myFunction() {\n        var x = document.head.id;\n        document.getElementById(\"demo\").innerHTML = x;\n      }\n      myFunction();\n    </script>\n  </body>\n</html>",
+    "code_lang": "html",
+    "options": {
+      "A": "demo",
+      "B": "myHead",
+      "C": "undefined",
+      "D": "error"
+    },
+    "correct": "B",
+    "explanation_correct": "`document.head` trả về phần tử DOM `<head id=\"myHead\">` của tài liệu. Thuộc tính `.id` của nó là **`\"myHead\"`**, rồi gán vào `innerHTML` của `#demo`.",
+    "explanations_wrong": {
+      "A": "Sai — `demo` là `id` của thẻ `<p>`, không phải `document.head`.",
+      "C": "Sai — thuộc tính `id` có mặt trực tiếp trên thẻ `<head>` nên không phải `undefined`.",
+      "D": "Sai — `document.head` là thuộc tính DOM chuẩn HTML5, không gây lỗi."
+    }
+  },
+  {
+    "id": "ch6-e11",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q27)",
+    "difficulty": "Cơ bản",
+    "question": "Công nghệ nào sau đây **KHÔNG** được sử dụng khi hiện thực AJAX?",
+    "options": {
+      "A": "CSS",
+      "B": "DOM",
+      "C": "DHTML",
+      "D": "Flash"
+    },
+    "correct": "D",
+    "explanation_correct": "Theo Slide Chương 6 (trang 29), các công nghệ tạo nên AJAX gồm HTML, CSS, JavaScript, **DHTML**, **DOM**, XML/JSON và `XMLHttpRequest`. **Adobe Flash** là plugin độc lập đã lỗi thời, không liên quan đến AJAX.",
+    "explanations_wrong": {
+      "A": "Sai — CSS dùng để trình bày/cập nhật giao diện phần tử mà AJAX thay đổi.",
+      "B": "Sai — DOM là công nghệ cốt lõi để JS truy cập và cập nhật từng phần trang web.",
+      "C": "Sai — DHTML (Dynamic HTML) được slide liệt kê trực tiếp trong nhóm công nghệ AJAX."
+    }
+  },
+  {
+    "id": "ch6-e12",
+    "chapter": "ch6",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q33)",
+    "difficulty": "Trung bình",
+    "question": "Trong đề thi HK2 2020–2021 (Q33), trong 4 phát biểu dưới đây về AJAX, phát biểu nào được chọn làm đáp án?",
+    "options": {
+      "A": "AJAX là một ngôn ngữ lập trình",
+      "B": "Đối tượng `XMLHttpRequest` có thể được vô hiệu hóa trong cửa sổ cấu hình của trình duyệt web",
+      "C": "Đối tượng `XMLHttpRequest` hỗ trợ phương thức tên là `quit`",
+      "D": "Tất cả các phát biểu trên đều sai"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo đáp án đề thi HK2 2020–2021 (khi so sánh với đề 211 Q32 sau đó đã được thầy sửa lại): ở đề 2020–2021, các trình duyệt IE cũ từng có tùy chọn tắt ActiveX/XMLHTTP nên đề chọn **B**. (Lưu ý khi làm đề 211 hoặc đề mới mà có ý 'không dùng AJAX được nếu tắt JS' thì chắc chắn chọn ý JS!).",
+    "explanations_wrong": {
+      "A": "Sai — AJAX là tổ hợp kỹ thuật, KHÔNG phải ngôn ngữ lập trình.",
+      "C": "Sai — `XMLHttpRequest` có `abort()`, không có phương thức `quit()`.",
+      "D": "Sai — do đáp án gốc HK2 2020–2021 chọn B (xem lưu ý về IE cũ ở phần giải thích trên)."
+    }
+  },
+  {
+    "id": "ch6-g01",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch6",
+    "difficulty": "Trung bình",
+    "question": "Trong vòng đời `XMLHttpRequest`, cặp giá trị `readyState` và `status` nào cho biết request đã **hoàn tất** và server trả về **thành công**?",
+    "options": {
+      "A": "`readyState == 1 && status == 200`",
+      "B": "`readyState == 2 && status == 404`",
+      "C": "`readyState == 4 && status == 200`",
+      "D": "`readyState == 3 && status == 301`"
+    },
+    "correct": "C",
+    "explanation_correct": "Theo Slide Chương 6 (trang 33–34): **`readyState == 4`** (phản hồi đã tải hoàn tất) và **`status == 200`** (HTTP OK).",
+    "explanations_wrong": {
+      "A": "Sai — `readyState == 1` mới gọi `open()`, chưa gửi request (`send()`).",
+      "B": "Sai — `readyState == 2` mới gửi request và `404` là không tìm thấy tài nguyên.",
+      "D": "Sai — `readyState == 3` đang xử lý chưa nhận xong phản hồi, `301` là chuyển hướng."
+    }
+  },
+  {
+    "id": "ch6-g02",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch6",
+    "difficulty": "Trung bình",
+    "question": "Phương thức nào của `XMLHttpRequest` dùng để **hủy bỏ** request đang chạy?",
+    "options": {
+      "A": "abort()",
+      "B": "cancel()",
+      "C": "stop()",
+      "D": "quit()"
+    },
+    "correct": "A",
+    "explanation_correct": "Slide Chương 6 (trang 35) liệt kê rõ phương thức **`abort()`** dùng để hủy request hiện tại của `XMLHttpRequest`.",
+    "explanations_wrong": {
+      "B": "Sai — `XMLHttpRequest` không có phương thức `cancel()`.",
+      "C": "Sai — `XMLHttpRequest` không có phương thức `stop()`.",
+      "D": "Sai — đây là phương thức giả hay xuất hiện làm đáp án bẫy trong đề thi."
+    }
+  },
+  {
+    "id": "ch6-g03",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch6",
+    "difficulty": "Trung bình",
+    "question": "Trong jQuery, điểm khác biệt giữa `$(\"div\").get(2)` và `$(\"div\").eq(2)` là gì?",
+    "options": {
+      "A": "`.get(2)` trả về **DOM element gốc**; `.eq(2)` trả về **đối tượng jQuery** (có thể tiếp tục chain)",
+      "B": "`.get(2)` trả về 2 phần tử đầu tiên; `.eq(2)` xóa phần tử thứ 2",
+      "C": "`.eq(2)` chỉ chọn theo `id`, `.get(2)` chỉ chọn theo `class`",
+      "D": "Hai phương thức trả về hoàn toàn giống nhau"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide Chương 6 (trang 66–67): `.get(2)` (tương đương `[2]`) trả về DOM element thuần túy; còn `.eq(2)` trả về một **jQuery object** bọc phần tử ở chỉ số `2` nên gọi tiếp `.addClass()`/`.css()` được.",
+    "explanations_wrong": {
+      "B": "Sai — cả hai đều lấy **1 phần tử tại chỉ số 2** (0-based), không xóa phần tử.",
+      "C": "Sai — cả hai áp dụng trên tập kết quả bất kỳ đã được chọn bởi `$()`.",
+      "D": "Sai — kiểu đối tượng trả về khác nhau (DOM node vs jQuery object)."
+    }
+  },
+  {
+    "id": "ch6-g04",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch6",
+    "difficulty": "Cơ bản",
+    "question": "Thuộc tính nào của `XMLHttpRequest` trả về phản hồi từ server dưới dạng **chuỗi văn bản thuần (string)**?",
+    "options": {
+      "A": "responseText",
+      "B": "responseString",
+      "C": "statusText",
+      "D": "innerHTML"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide Chương 6 (trang 36): **`responseText`** trả về body phản hồi dưới dạng string (còn `responseXML` trả về cây tài liệu XML).",
+    "explanations_wrong": {
+      "B": "Sai — `XMLHttpRequest` không có thuộc tính `responseString`.",
+      "C": "Sai — `statusText` chỉ trả về thông điệp trạng thái HTTP (ví dụ `\"Not Found\"`, `\"OK\"`), không phải nội dung response.",
+      "D": "Sai — `innerHTML` là thuộc tính của phần tử HTML trong DOM, không phải của XHR."
+    }
+  },
+  {
+    "id": "ch7-e01",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q11)",
+    "difficulty": "Trung bình",
+    "question": "Cách nào ĐÚNG NHẤT để xóa một cookie tên `user` đã được tạo trước đó trong PHP?",
+    "options": {
+      "A": "unset($_COOKIE['user']);",
+      "B": "setcookie('user', \"\", time() - 3600);",
+      "C": "delete_cookie('user');",
+      "D": "$_COOKIE['user'] = null;"
+    },
+    "correct": "B",
+    "explanation_correct": "Cookie nằm ở **trình duyệt client**, nên để xóa nó server phải gửi lại header `Set-Cookie` với **thời điểm hết hạn trong quá khứ** (`time() - 3600`), khiến trình duyệt tự động gỡ bỏ cookie.",
+    "explanations_wrong": {
+      "A": "Sai — `unset($_COOKIE['user'])` chỉ xóa phần tử trong biến mảng PHP của request hiện tại trên server; trình duyệt **vẫn giữ cookie** và gửi lại ở request sau!",
+      "C": "Sai — PHP không có hàm tích hợp `delete_cookie()`.",
+      "D": "Sai — gán `null` cho `$_COOKIE['user']` cũng chỉ tác động trong bộ nhớ request hiện tại trên server, không gửi lệnh xóa xuống client."
+    }
+  },
+  {
+    "id": "ch7-e02",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q12)",
+    "difficulty": "Cơ bản",
+    "question": "Mặc định, các biến `$_SESSION` trong PHP được lưu trữ ở đâu?",
+    "options": {
+      "A": "Trên trình duyệt của client trong `localStorage`",
+      "B": "Trong một bảng riêng của cơ sở dữ liệu MySQL",
+      "C": "Bên trong mã nguồn PHP dưới dạng biến static",
+      "D": "Trên máy chủ (server), thường trong một thư mục tập tin tạm (temp)"
+    },
+    "correct": "D",
+    "explanation_correct": "Mặc định PHP lưu dữ liệu `$_SESSION` ở **phía server** (dạng file tạm như `sess_<session_id>` theo cấu hình `session.save_path` trong `php.ini`); client chỉ giữ mã **Session ID** (trong cookie hoặc URL).",
+    "explanations_wrong": {
+      "A": "Sai — `localStorage` là vùng lưu trữ client của HTML5 JS, không liên quan đến `$_SESSION` phía PHP server.",
+      "B": "Sai — PHP chỉ lưu vào MySQL nếu lập trình viên tự cấu hình custom session handler, không phải mặc định.",
+      "C": "Sai — mã nguồn file `.php` không tự biến đổi để lưu dữ liệu user."
+    }
+  },
+  {
+    "id": "ch7-e03",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q25) & HK1 2021-2022 (211 - Q41) & HK2 2020-2021 (Q32)",
+    "difficulty": "Cơ bản",
+    "question": "Hàm PHP nào bắt buộc phải được gọi trước khi lưu trữ hoặc truy cập các biến session (`$_SESSION`)?",
+    "options": {
+      "A": "session_start()",
+      "B": "session_begin()",
+      "C": "init_session()",
+      "D": "start_session()"
+    },
+    "correct": "A",
+    "explanation_correct": "**`session_start();`** phải được gọi đầu trang (trước mọi thẻ HTML/output) để khởi tạo hoặc tiếp tục session hiện có và nạp dữ liệu vào `$_SESSION`.",
+    "explanations_wrong": {
+      "B": "Sai — PHP không có hàm `session_begin()`.",
+      "C": "Sai — PHP không có hàm `init_session()`.",
+      "D": "Sai — bẫy đảo thứ tự từ; tên đúng là `session_start()`."
+    }
+  },
+  {
+    "id": "ch7-e04",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q4)",
+    "difficulty": "Nâng cao",
+    "question": "Trong PHP, ta có thể dùng hàm nào dưới đây để tạo cookie trên trình duyệt người dùng (khi không có lựa chọn `setcookie()`)?",
+    "options": {
+      "A": "set_cookie()",
+      "B": "cookie()",
+      "C": "header()",
+      "D": "session_id()"
+    },
+    "correct": "C",
+    "explanation_correct": "**Bẫy cực hay của đề 211 & Slide Chương 7 trang 9!** Vì HTTP cookie thực chất là response header `Set-Cookie`, ta hoàn toàn tạo được cookie bằng **`header(\"Set-Cookie: mycookie=myvalue; path=/\");`**!",
+    "explanations_wrong": {
+      "A": "Sai — tên hàm đúng là `setcookie()` viết liền **không có dấu gạch dưới `_`**!",
+      "B": "Sai — PHP không có hàm `cookie()`.",
+      "D": "Sai — `session_id()` chỉ lấy hoặc gán ID của phiên session, không tạo cookie tùy ý."
+    }
+  },
+  {
+    "id": "ch7-e05",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q17) & HK2 2020-2021 (Q6)",
+    "difficulty": "Cơ bản",
+    "question": "Loại cookie nào sau đây vẫn tồn tại ngay cả khi người dùng **đóng trình duyệt web**?",
+    "options": {
+      "A": "Session cookie",
+      "B": "Permanent (Persistent) cookie",
+      "C": "Second-party cookie",
+      "D": "Third-party cookie"
+    },
+    "correct": "B",
+    "explanation_correct": "**Permanent / Persistent cookie** có thiết lập thời gian hết hạn (`expire` / `Expires` / `Max-Age`), nên trình duyệt ghi xuống ổ đĩa và vẫn giữ lại sau khi đóng trình duyệt.",
+    "explanations_wrong": {
+      "A": "Sai — **Session cookie** không đặt `expire`, nên sẽ **tự mất ngay khi đóng trình duyệt**.",
+      "C": "Sai — không phải phân loại chuẩn theo thời hạn sống.",
+      "D": "Sai — third-party cookie phân loại theo **tên miền nguồn gốc** (từ domain khác nhúng quảng cáo/tracker), không định nghĩa thời hạn tồn tại."
+    }
+  },
+  {
+    "id": "ch7-e06",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q29)",
+    "difficulty": "Cơ bản",
+    "question": "Loại thông tin nào sau đây **KHÔNG nên** được lưu trữ trực tiếp trong cookie (dạng plaintext)?",
+    "options": {
+      "A": "Thông tin username và password của người dùng",
+      "B": "Session ID (có bảo vệ HttpOnly/Secure)",
+      "C": "Mã định danh giỏ hàng không nhạy cảm",
+      "D": "Tất cả đều đúng"
+    },
+    "correct": "A",
+    "explanation_correct": "Cookie được lưu phía client và gửi kèm trên mỗi HTTP request nên người dùng hoặc attacker (XSS/sniffing) có thể đọc/chỉnh sửa. Tuyệt đối **không lưu username và password** trong cookie!",
+    "explanations_wrong": {
+      "B": "Sai — Session ID thực tế được lưu trong cookie (như `PHPSESSID`) theo cơ chế hoạt động chuẩn của PHP Session.",
+      "C": "Sai — cookie thường được dùng lưu mã giỏ hàng hoặc tùy chọn giao diện không nhạy cảm.",
+      "D": "Sai — vì B và C là các trường hợp sử dụng cookie hợp lệ."
+    }
+  },
+  {
+    "id": "ch7-e07",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q33)",
+    "difficulty": "Trung bình",
+    "question": "Chọn phát biểu **ĐÚNG** khi sử dụng PHP session cho ứng dụng web?",
+    "options": {
+      "A": "Hàm `session_destroy()` xóa tất cả thông tin đang lưu trong biến siêu toàn cục `$_SESSION` ngay lập tức",
+      "B": "PHP session được tạo bằng hàm `sessions_start()`",
+      "C": "Session được sử dụng để lưu thông tin của người dùng (ở phía server) trong ứng dụng web",
+      "D": "Trình duyệt web sẽ báo lỗi nếu ứng dụng web không sử dụng session"
+    },
+    "correct": "C",
+    "explanation_correct": "PHP Session là cơ chế chuẩn để lưu giữ trạng thái/thông tin người dùng ở phía server qua nhiều request HTTP.",
+    "explanations_wrong": {
+      "A": "Sai — **bẫy kinh điển Slide Ch7 trang 30!** `session_destroy()` **KHÔNG** xóa dữ liệu trong biến siêu toàn cục `$_SESSION` của request hiện tại và cũng không xóa cookie session!",
+      "B": "Sai — thừa chữ `s`! Hàm đúng là `session_start()`.",
+      "D": "Sai — hàng triệu website tĩnh không hề dùng session và trình duyệt hoạt động bình thường."
+    }
+  },
+  {
+    "id": "ch7-e08",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q50) & HK2 2020-2021 (Q11)",
+    "difficulty": "Cơ bản",
+    "question": "Chọn phát biểu **ĐÚNG** về Cookies?",
+    "options": {
+      "A": "Cookies được lưu trữ cho mỗi domain có dung lượng không giới hạn",
+      "B": "Không thể xóa các Cookies khi chưa đến thời gian hết hạn",
+      "C": "Cookies là các file văn bản (text) lưu trữ trên máy tính người dùng chứa thông tin phục vụ duy trì trạng thái/theo dõi",
+      "D": "Cookies là các file văn bản (text) lưu trữ trên web server"
+    },
+    "correct": "C",
+    "explanation_correct": "Cookie là dữ liệu dạng text nhỏ do server gửi xuống và **trình duyệt lưu trữ trên máy người dùng**, gửi ngược lại server ở các request tiếp theo.",
+    "explanations_wrong": {
+      "A": "Sai — cookie bị giới hạn chặt cả kích thước (~4KB/cookie) lẫn số lượng cookie mỗi domain.",
+      "B": "Sai — có thể xóa bất kỳ lúc nào bằng cách đặt `expire` trong quá khứ hoặc xóa trong cài đặt trình duyệt.",
+      "D": "Sai — cookie lưu trên **máy client**, không lưu trên web server (dữ liệu lưu trên server là **session**)."
+    }
+  },
+  {
+    "id": "ch7-e09",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q5)",
+    "difficulty": "Cơ bản",
+    "question": "Trong PHP phía server, ta dùng hàm nào sau đây để đặt cookie trên trình duyệt người dùng?",
+    "options": {
+      "A": "setcookie()",
+      "B": "cookie()",
+      "C": "set_cookie()",
+      "D": "set()"
+    },
+    "correct": "A",
+    "explanation_correct": "**`setcookie(name, value, expire, path, domain, secure)`** là hàm chuẩn tích hợp của PHP để gửi header `Set-Cookie` xuống trình duyệt.",
+    "explanations_wrong": {
+      "B": "Sai — không tồn tại hàm `cookie()`.",
+      "C": "Sai — viết liền không có dấu `_` (`setcookie()`).",
+      "D": "Sai — không tồn tại hàm `set()` cho cookie trong PHP."
+    }
+  },
+  {
+    "id": "ch7-e10",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q8)",
+    "difficulty": "Cơ bản",
+    "question": "Trong HTML5, đối tượng Web Storage nào lưu trữ dữ liệu ở trình duyệt mà **không có thời gian hết hạn**?",
+    "options": {
+      "A": "window.webStorage",
+      "B": "window.localStorage",
+      "C": "window.sessionStorage",
+      "D": "window.localsessionStorage"
+    },
+    "correct": "B",
+    "explanation_correct": "**`window.localStorage`** lưu dữ liệu theo cặp key–value lâu dài trên trình duyệt và **không tự hết hạn** kể cả khi đóng tab/trình duyệt (trừ khi người dùng/JS chủ động xóa).",
+    "explanations_wrong": {
+      "A": "Sai — không có API tên `window.webStorage`.",
+      "C": "Sai — `window.sessionStorage` chỉ tồn tại trong **1 phiên tab hiện tại**, đóng tab là mất dữ liệu.",
+      "D": "Sai — không tồn tại `window.localsessionStorage`."
+    }
+  },
+  {
+    "id": "ch7-e11",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q16)",
+    "difficulty": "Trung bình",
+    "question": "Trong PHP, để xóa **tất cả các biến đang nằm trong session (`$_SESSION`)**, ta sử dụng hàm nào?",
+    "options": {
+      "A": "session_destroy()",
+      "B": "session_unset()",
+      "C": "set()",
+      "D": "Tất cả đều đúng"
+    },
+    "correct": "B",
+    "explanation_correct": "**`session_unset()`** giải phóng/xóa tất cả các biến trong mảng `$_SESSION` hiện tại (hoặc tương đương `$_SESSION = array();`).",
+    "explanations_wrong": {
+      "A": "Sai — `session_destroy()` hủy file session trên ổ đĩa server nhưng **KHÔNG** xóa các biến trong mảng `$_SESSION` của request hiện hành!",
+      "C": "Sai — PHP không có hàm `set()`.",
+      "D": "Sai — vì A và C sai."
+    }
+  },
+  {
+    "id": "ch7-e12",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q19)",
+    "difficulty": "Trung bình",
+    "question": "Tác vụ nào là tác vụ **đầu tiên** được thực thi ở phía server trong một trang web có sử dụng session?",
+    "options": {
+      "A": "Kiểm tra xem một session hợp lệ đã tồn tại hay chưa (từ Session ID gửi lên)",
+      "B": "Xử lý thông tin người dùng lưu trữ trong session",
+      "C": "Luôn luôn tạo một session mới ghi đè session cũ",
+      "D": "Xóa thông tin session trước đó"
+    },
+    "correct": "A",
+    "explanation_correct": "Khi gọi `session_start()`, server **kiểm tra trước xem client có gửi kèm Session ID hợp lệ không**: nếu có thì nạp lại session cũ; nếu chưa có thì mới tạo session ID mới.",
+    "explanations_wrong": {
+      "B": "Sai — chỉ xử lý dữ liệu sau khi đã tìm/khởi tạo xong session.",
+      "C": "Sai — nếu lúc nào cũng tạo session mới thì không bao giờ giữ được trạng thái đăng nhập của user.",
+      "D": "Sai — xóa session trước đó sẽ làm mất toàn bộ phiên làm việc."
+    }
+  },
+  {
+    "id": "ch7-e13",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2019-2020 & HK2 2019-2020 (Bài 5b)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\nsession_start();\n$count = 0;\n$_SESSION[\"key1\"] = 2;\n$_SESSION[\"key2\"] = 4;\nsession_destroy();\n$count = count($_SESSION);\necho $count;\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "0",
+      "B": "2",
+      "C": "6",
+      "D": "Lỗi"
+    },
+    "correct": "B",
+    "explanation_correct": "Hàm **`session_destroy()`** chỉ hủy dữ liệu session lưu trữ trên server cho các request sau, **KHÔNG xóa** các phần tử vừa gán trong biến siêu toàn cục `$_SESSION` ở request hiện tại → `count($_SESSION)` vẫn bằng **`2`**!",
+    "explanations_wrong": {
+      "A": "Sai — chỉ bằng `0` nếu gọi thêm `session_unset();` hoặc `$_SESSION = [];` trước khi đếm.",
+      "C": "Sai — `count()` đếm **số phần tử (2)**, không tính tổng giá trị `2 + 4`.",
+      "D": "Sai — `session_destroy()` sau `session_start()` hoàn toàn hợp lệ."
+    }
+  },
+  {
+    "id": "ch7-e14",
+    "chapter": "ch7",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 5)",
+    "difficulty": "Trung bình",
+    "question": "Giả sử người dùng mở trang PHP này lần đầu (chưa có session `'user'`). Output là gì?",
+    "code": "<?php\nsession_start();\nif (!isset($_SESSION['user'])) {\n  $_SESSION['user'] = \"temp\";\n  session_destroy();\n}\necho json_encode($_SESSION);\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "[]",
+      "B": "null",
+      "C": "{\"user\":\"temp\"}",
+      "D": "{}"
+    },
+    "correct": "C",
+    "explanation_correct": "Tương tự câu `ch7-e13`: `session_destroy()` **không xóa mảng `$_SESSION`** trong request hiện tại! Do đó `$_SESSION` vẫn chứa `['user' => 'temp']`, và `json_encode($_SESSION)` in ra **`{\"user\":\"temp\"}`**.",
+    "explanations_wrong": {
+      "A": "Sai — `$_SESSION` là mảng kết hợp có key `'user'` nên không bao giờ mã hóa thành `[]`.",
+      "B": "Sai — `$_SESSION` không bị gán `null` bởi `session_destroy()`.",
+      "D": "Sai — chỉ ra `{}` hoặc `[]` nếu có gọi thêm `session_unset()`."
+    }
+  },
+  {
+    "id": "ch7-g01",
+    "chapter": "ch7",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch7",
+    "difficulty": "Trung bình",
+    "question": "Nếu gọi `setcookie(\"mycookie\", \"abc\")` **SAU** thẻ `<html><body>` (khi PHP đã xuất HTML ra output), lỗi nào sẽ xảy ra?",
+    "options": {
+      "A": "Warning: Cannot modify header information - headers already sent",
+      "B": "Fatal Error: Undefined cookie function",
+      "C": "SyntaxError: Unexpected token '<'",
+      "D": "Không có lỗi gì, cookie vẫn được lưu bình thường"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide Chương 7 (trang 13–14), cookie được gửi trong phần **HTTP Response Header** (`Set-Cookie`). Khi HTML đã được gửi đi trước, PHP không thể sửa header nữa và cảnh báo **`headers already sent`**!",
+    "explanations_wrong": {
+      "B": "Sai — `setcookie()` là hàm hợp lệ có sẵn của PHP.",
+      "C": "Sai — đó là lỗi cú pháp JavaScript/JSON, không phải thông báo lỗi PHP cookie.",
+      "D": "Sai — khi chưa bật output buffering, cookie sẽ **không được gửi** kèm warning."
+    }
+  },
+  {
+    "id": "ch7-g02",
+    "chapter": "ch7",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch7",
+    "difficulty": "Trung bình",
+    "question": "Sau khi gọi `setcookie(\"user\", \"Hai\", time() + 3600);` thành công ở request đầu tiên, khi nào ta đọc được `$_COOKIE[\"user\"]`?",
+    "options": {
+      "A": "Ngay lập tức ở dòng code kế tiếp trong cùng request đó",
+      "B": "Ở lần tải trang / HTTP request tiếp theo từ trình duyệt",
+      "C": "Chỉ sau khi gọi thêm `session_start()`",
+      "D": "Sau khi trình duyệt đóng và mở lại"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 7 (trang 12), `$_COOKIE` chứa các cookie mà trình duyệt **gửi lên trong HTTP Request hiện tại**. Cookie vừa được tạo qua header `Set-Cookie` chỉ trở nên nhìn thấy trong `$_COOKIE` ở **lần load/request kế tiếp**.",
+    "explanations_wrong": {
+      "A": "Sai — `setcookie()` không tự động cập nhật mảng `$_COOKIE` của request hiện tại.",
+      "C": "Sai — cookie hoạt động độc lập, không phụ thuộc `session_start()`.",
+      "D": "Sai — chỉ cần request kế tiếp là trình duyệt đã gửi cookie kèm theo."
+    }
+  },
+  {
+    "id": "ch8-e01",
+    "chapter": "ch8",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q23)",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu nào phân biệt **ĐÚNG** giữa XML và JSON?",
+    "options": {
+      "A": "Tên thẻ XML được phép bắt đầu bằng chữ số, còn key JSON thì không",
+      "B": "JSON bắt buộc có thẻ đóng (closing tag) cho mọi phần tử",
+      "C": "JSON không phân biệt chữ hoa, chữ thường (case-insensitive)",
+      "D": "XML hỗ trợ khai báo thuộc tính (attributes) trực tiếp cho các phần tử"
+    },
+    "correct": "D",
+    "explanation_correct": "**XML** cho phép gắn **thuộc tính (attributes)** ngay trên thẻ mở (ví dụ `<cost units=\"us dollars\">45.00</cost>`), còn JSON chỉ dùng cặp `\"key\": value`.",
+    "explanations_wrong": {
+      "A": "Sai — quy tắc XML **cấm** tên thẻ bắt đầu bằng chữ số (hoặc chuỗi `xml`), còn key JSON là chuỗi đặt trong ngoặc kép nên thậm chí `\"123\"` vẫn hợp lệ!",
+      "B": "Sai — **XML** mới bắt buộc thẻ đóng; JSON dùng `{}` và `[]`.",
+      "C": "Sai — **JSON phân biệt chữ hoa/thường** (case-sensitive): `\"Name\"` khác `\"name\"`."
+    }
+  },
+  {
+    "id": "ch8-e02",
+    "chapter": "ch8",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q18)",
+    "difficulty": "Cơ bản",
+    "question": "Đáp án nào dưới đây là chuỗi được viết theo **đúng cú pháp JSON**?",
+    "options": {
+      "A": "{ students:[\"Alex\", \"Alvin\", \"Bobby\"] }",
+      "B": "{ \"students\":[\"Alex\", \"Alvin\", \"Bobby\"] }",
+      "C": "{ students=[\"Alex\", \"Alvin\", \"Bobby\"] }",
+      "D": "{ \"students\":[{\"Alex\", \"Alvin\", \"Bobby\"]} }"
+    },
+    "correct": "B",
+    "explanation_correct": "Chuẩn JSON yêu cầu: **key bắt buộc đặt trong dấu nháy kép `\"...\"`**, phân tách key và value bằng dấu **`:`**, mảng dùng dấu **`[...]`**.",
+    "explanations_wrong": {
+      "A": "Sai — key `students` **thiếu dấu nháy kép `\"\"`** (chỉ hợp lệ ở JS object literal, sai chuẩn JSON).",
+      "C": "Sai — vừa thiếu nháy kép quanh key vừa dùng sai dấu `=` thay vì `:`.",
+      "D": "Sai — bọc sai dấu ngoặc nhọn `{}` bên trong mảng `[]` mà không có cặp `\"key\": value`."
+    }
+  },
+  {
+    "id": "ch8-e03",
+    "chapter": "ch8",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q42) & HK2 2020-2021 (Q44)",
+    "difficulty": "Cơ bản",
+    "question": "Phương thức (method) nào sau đây **KHÔNG phải** là phương thức hợp lệ trong giao thức HTTP?",
+    "options": {
+      "A": "POST",
+      "B": "CREATE",
+      "C": "OPTIONS",
+      "D": "PUT"
+    },
+    "correct": "B",
+    "explanation_correct": "Giao thức HTTP có các method chuẩn: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`, `TRACE`, `CONNECT` — **KHÔNG có `CREATE`**! (Muốn tạo mới tài nguyên dùng `POST` hoặc `PUT`).",
+    "explanations_wrong": {
+      "A": "Sai — `POST` là HTTP method hợp lệ dùng gửi/tạo dữ liệu mới.",
+      "C": "Sai — `OPTIONS` là HTTP method hợp lệ (thường dùng cho CORS preflight request).",
+      "D": "Sai — `PUT` là HTTP method hợp lệ dùng cập nhật/thay thế tài nguyên."
+    }
+  },
+  {
+    "id": "ch8-e04",
+    "chapter": "ch8",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q53) & HK2 2020-2021 (Q39)",
+    "difficulty": "Cơ bản",
+    "question": "Mã trạng thái phản hồi HTTP (**HTTP status code**) **`301`** có ý nghĩa gì?",
+    "options": {
+      "A": "Không cần truyền lại tài nguyên được yêu cầu (sử dụng bản cache)",
+      "B": "Trang web hoặc URL đã **chuyển hướng vĩnh viễn** sang một địa chỉ mới",
+      "C": "Tài nguyên chỉ có thể truy cập được khi sử dụng proxy",
+      "D": "Trang web hoặc URL đã chuyển hướng tạm thời sang một địa chỉ mới"
+    },
+    "correct": "B",
+    "explanation_correct": "**HTTP `301 Moved Permanently`** thông báo tài nguyên đã **chuyển vĩnh viễn** sang URL mới (trình duyệt & Google cập nhật/chuyển sức mạnh SEO sang URL mới).",
+    "explanations_wrong": {
+      "A": "Sai — đây là ý nghĩa của mã **`304 Not Modified`**.",
+      "C": "Sai — đây là ý nghĩa của mã **`305 Use Proxy`**.",
+      "D": "Sai — chuyển hướng **tạm thời** là mã **`302 Found`** (hoặc `307`)."
+    }
+  },
+  {
+    "id": "ch8-e05",
+    "chapter": "ch8",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q57)",
+    "difficulty": "Cơ bản",
+    "question": "Hàm JavaScript nào chuyển đổi một **chuỗi theo định dạng JSON** thành một **object**?",
+    "options": {
+      "A": "JSON.object()",
+      "B": "JSON.parse()",
+      "C": "JSON.toObject()",
+      "D": "JSON.stringify()"
+    },
+    "correct": "B",
+    "explanation_correct": "**`JSON.parse(str)`** phân tích chuỗi JSON hợp lệ và trả về JavaScript object/array tương ứng.",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại hàm `JSON.object()`.",
+      "C": "Sai — không tồn tại hàm `JSON.toObject()`.",
+      "D": "Sai — **`JSON.stringify(obj)`** làm chiều **ngược lại**: chuyển JS object thành chuỗi JSON!"
+    }
+  },
+  {
+    "id": "ch8-e06",
+    "chapter": "ch8",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q59)",
+    "difficulty": "Cơ bản",
+    "question": "Đáp án nào dưới đây là chuỗi được viết theo **đúng cú pháp JSON**?",
+    "options": {
+      "A": "{ \"record\":{\"name\":Alex, \"age\":21, \"city\":London} }",
+      "B": "{ \"record\"={\"name\":\"Alex\", \"age\":21, \"city\":\"London\"} }",
+      "C": "{ record :{\"name\":\"Alex\", \"age\":21, \"city\":\"London\"} }",
+      "D": "{ \"record\":{\"name\":\"Alex\", \"age\":21, \"city\":\"London\"} }"
+    },
+    "correct": "D",
+    "explanation_correct": "Tất cả key (`\"record\"`, `\"name\"`, `\"age\"`, `\"city\"`) và giá trị chuỗi (`\"Alex\"`, `\"London\"`) đều bọc trong nháy kép, số `21` không bọc nháy, phân tách bằng dấu `:` → **hợp lệ chuẩn JSON**!",
+    "explanations_wrong": {
+      "A": "Sai — giá trị chuỗi `Alex` và `London` thiếu dấu nháy kép `\"\"`.",
+      "B": "Sai — dùng dấu `=` thay vì dấu `:` sau `\"record\"`.",
+      "C": "Sai — key `record` thiếu dấu nháy kép `\"\"`."
+    }
+  },
+  {
+    "id": "ch8-g01",
+    "chapter": "ch8",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch8",
+    "difficulty": "Cơ bản",
+    "question": "So sánh kiến trúc Web Service **REST** và **SOAP** (theo Slide Chương 8), phát biểu nào ĐÚNG?",
+    "options": {
+      "A": "REST nặng hơn SOAP và không dùng được HTTP methods",
+      "B": "REST nhẹ hơn SOAP và sử dụng trực tiếp các HTTP methods chuẩn (GET, POST, PUT, DELETE)",
+      "C": "SOAP chỉ truyền dữ liệu dưới dạng CSV",
+      "D": "REST bắt buộc phải dùng SQL để đóng gói gói tin"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 8 (trang 9): **SOAP** dùng lớp bọc XML, tự định nghĩa phương thức riêng nên overhead lớn; **REST nhẹ hơn**, chỉ dùng các HTTP methods chuẩn và dễ trả JSON/XML.",
+    "explanations_wrong": {
+      "A": "Sai — ngược lại hoàn toàn! REST nhẹ hơn và dựa trên HTTP methods.",
+      "C": "Sai — SOAP đóng gói dữ liệu bằng **XML**.",
+      "D": "Sai — SQL là ngôn ngữ truy vấn CSDL, không phải định dạng giao tiếp REST."
+    }
+  },
+  {
+    "id": "ch8-g02",
+    "chapter": "ch8",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch8",
+    "difficulty": "Cơ bản",
+    "question": "Trong PHP, cặp hàm nào dùng để chuyển đổi qua lại giữa mảng/object PHP và chuỗi JSON?",
+    "options": {
+      "A": "`json_encode()` và `json_decode()`",
+      "B": "`json_parse()` và `json_stringify()`",
+      "C": "`to_json()` và `from_json()`",
+      "D": "`serialize_json()` và `unserialize_json()`"
+    },
+    "correct": "A",
+    "explanation_correct": "Slide Chương 8 (trang 27): **`json_encode()`** chuyển mảng/object PHP sang chuỗi JSON; **`json_decode($json, $assoc)`** chuyển chuỗi JSON ngược lại thành object (hoặc mảng kết hợp khi truyền `true`).",
+    "explanations_wrong": {
+      "B": "Sai — đó là tên gần giống của **JavaScript** (`JSON.parse`/`JSON.stringify`), không phải PHP.",
+      "C": "Sai — PHP không có cặp hàm `to_json`/`from_json` tích hợp sẵn.",
+      "D": "Sai — PHP chỉ có `serialize()`/`unserialize()` (định dạng nội bộ PHP, không phải JSON)."
+    }
+  },
+  {
+    "id": "ch8-g03",
+    "chapter": "ch8",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch8",
+    "difficulty": "Cơ bản",
+    "question": "Nhóm mã trạng thái HTTP **`4xx`** và **`5xx`** lần lượt biểu thị loại lỗi nào?",
+    "options": {
+      "A": "`4xx`: Thành công • `5xx`: Chuyển hướng",
+      "B": "`4xx`: Lỗi phía client (401, 403, 404...) • `5xx`: Lỗi phía server (500, 501, 503...)",
+      "C": "`4xx`: Lỗi phía server • `5xx`: Lỗi phía client",
+      "D": "`4xx`: Lỗi DNS • `5xx`: Lỗi CSS"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 8 (trang 4–5): `2xx` thành công, `3xx` chuyển hướng, **`4xx` lỗi từ phía client** (401 Unauthorized, 403 Forbidden, 404 Not Found), **`5xx` lỗi phía server** (500 Internal Error, 503 Service Unavailable).",
+    "explanations_wrong": {
+      "A": "Sai — thành công là `2xx`, chuyển hướng là `3xx`.",
+      "C": "Sai — đảo ngược hoàn toàn vai trò của `4xx` và `5xx`.",
+      "D": "Sai — HTTP status code không có nhóm riêng cho lỗi DNS hay lỗi CSS."
+    }
+  },
+  {
+    "id": "ch8-g04",
+    "chapter": "ch8",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch8",
+    "difficulty": "Cơ bản",
+    "question": "Phương thức HTTP nào dùng để chỉ lấy phần **HTTP header** từ server mà không tải toàn bộ nội dung body của tài nguyên?",
+    "options": {
+      "A": "GET",
+      "B": "POST",
+      "C": "HEAD",
+      "D": "DELETE"
+    },
+    "correct": "C",
+    "explanation_correct": "Theo Slide Chương 8 (trang 3): **`HEAD`** hoạt động giống `GET` nhưng server chỉ trả về HTTP headers (không gửi body), rất hữu ích để kiểm tra tồn tại/kích thước/`Last-Modified`.",
+    "explanations_wrong": {
+      "A": "Sai — `GET` trả về cả headers lẫn toàn bộ nội dung tài nguyên.",
+      "B": "Sai — `POST` dùng để gửi dữ liệu lên server.",
+      "D": "Sai — `DELETE` yêu cầu xóa tài nguyên trên server."
+    }
+  }
+]

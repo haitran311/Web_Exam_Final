@@ -1,0 +1,21 @@
+# Course materials (kept local only — not required at runtime)
+Slide/
+LABs/
+EXAM/
+
+# Personal study progress & temp files
+progress.json
+*.tmp
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

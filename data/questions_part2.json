@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "ch3-e01",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q7)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã JavaScript dưới đây in gì ra màn hình console?",
+    "code": "let a = [1, 2, 3];\na[10] = 99;\nconsole.log(a.length);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "3",
+      "B": "10",
+      "C": "11",
+      "D": "99"
+    },
+    "correct": "C",
+    "explanation_correct": "Mảng trong JS là **mảng thưa (sparse array)** đánh chỉ số từ `0`. Khi gán `a[10] = 99`, JS tự động nới `a.length = chỉ_số_lớn_nhất + 1 = 10 + 1 =` **`11`** (các ô 3..9 là empty slots).",
+    "explanations_wrong": {
+      "A": "Sai — 3 là độ dài ban đầu trước khi gán `a[10] = 99`.",
+      "B": "Sai — quên tính chỉ số `0` (`a[0]` đến `a[10]` có tất cả 11 phần tử).",
+      "D": "Sai — 99 là **giá trị** tại `a[10]`, không phải độ dài mảng."
+    }
+  },
+  {
+    "id": "ch3-e02",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q8)",
+    "difficulty": "Cơ bản",
+    "question": "Kết quả của phép so sánh hai đối tượng JavaScript bên dưới là gì?",
+    "code": "let a = { x: 1 };\nlet b = { x: 1 };\nconsole.log(a == b);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "true",
+      "B": "false",
+      "C": "undefined",
+      "D": "Lỗi JavaScript"
+    },
+    "correct": "B",
+    "explanation_correct": "Object trong JS được so sánh theo **địa chỉ tham chiếu (reference)** chứ không so sánh từng thuộc tính bên trong. `a` và `b` là 2 object riêng biệt nằm ở 2 vùng nhớ khác nhau → **`false`**.",
+    "explanations_wrong": {
+      "A": "Sai — chỉ `true` nếu cùng trỏ 1 tham chiếu (ví dụ `let b = a;`).",
+      "C": "Sai — toán tử `==` luôn trả về giá trị boolean (`true`/`false`), không trả `undefined`.",
+      "D": "Sai — so sánh 2 object bằng `==` hoàn toàn hợp lệ cú pháp."
+    }
+  },
+  {
+    "id": "ch3-e03",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q28)",
+    "difficulty": "Cơ bản",
+    "question": "Cú pháp nào đúng để nhúng một tập tin JavaScript bên ngoài (`file.js`) vào trang HTML?",
+    "options": {
+      "A": "<script src=\"file.js\"></script>",
+      "B": "<script hr=\"file.js\"></script>",
+      "C": "<js src=\"file.js\"></js>",
+      "D": "<js name=\"file.js\"></js>"
+    },
+    "correct": "A",
+    "explanation_correct": "Nhúng file JavaScript ngoài dùng thẻ **`<script>`** kèm thuộc tính **`src`** trỏ tới file `.js`.",
+    "explanations_wrong": {
+      "B": "Sai — không tồn tại thuộc tính `hr` (nhầm với `href`, mà `<script>` dùng `src` chứ không phải `href`).",
+      "C": "Sai — không tồn tại thẻ `<js>` trong chuẩn HTML.",
+      "D": "Sai — sai cả tên thẻ `<js>` lẫn tên thuộc tính `name`."
+    }
+  },
+  {
+    "id": "ch3-e04",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q10) & HK2 2020-2021 (Q38)",
+    "difficulty": "Cơ bản",
+    "question": "Trong ngôn ngữ JavaScript, tên biến nào sau đây là **KHÔNG hợp lệ**?",
+    "options": {
+      "A": "var21",
+      "B": "VAR21",
+      "C": "_temp",
+      "D": "21var"
+    },
+    "correct": "D",
+    "explanation_correct": "Tên biến JS phải bắt đầu bằng chữ cái (`a-z`, `A-Z`), dấu gạch dưới (`_`) hoặc `$` — **không được bắt đầu bằng chữ số** → `21var` sai cú pháp.",
+    "explanations_wrong": {
+      "A": "Sai — bắt đầu bằng chữ cái và kết thúc bằng số là hoàn toàn hợp lệ.",
+      "B": "Sai — hợp lệ, và phân biệt hoa/thường với `var21`.",
+      "C": "Sai — dấu gạch dưới `_` được phép đứng đầu tên biến JS."
+    }
+  },
+  {
+    "id": "ch3-e05",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q36) & HK2 2020-2021 (Q17)",
+    "difficulty": "Nâng cao",
+    "question": "Đoạn mã JavaScript dưới đây cho ra kết quả gì trong console khi thực thi?",
+    "code": "var event = {};\nevent.Month = \"May\";\nthis = event;\nthis.day = 11;\nconsole.log(event.Month + \" --- \" + event.day);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "May --- 11",
+      "B": "undefined --- 11",
+      "C": "Báo lỗi cú pháp",
+      "D": "May --- undefined"
+    },
+    "correct": "C",
+    "explanation_correct": "Trong JavaScript, **`this` là từ khóa ngữ cảnh đặc biệt (read-only binding)**, **không được phép gán trực tiếp** như `this = event;`. Engine ném lỗi ngay: **`SyntaxError: Invalid left-hand side in assignment`**.",
+    "explanations_wrong": {
+      "A": "Sai — nếu không có lỗi `this = event;` mới nghĩ tới gán thuộc tính, nhưng thực tế câu lệnh dừng ngay từ dòng 3.",
+      "B": "Sai — `event.Month` đã gán `\"May\"` và thực tế không chạy tới `console.log`.",
+      "D": "Sai — đây là **bẫy nhiều bạn dính nhất** trong đề 211! Không chạy tới `console.log` vì lỗi cú pháp ở `this = event;`."
+    }
+  },
+  {
+    "id": "ch3-e06",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q37)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã JavaScript bên dưới xuất ra kết quả gì trong console?",
+    "code": "var a = '20';\nvar b = a = 30;\nconsole.log(a + b);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "50",
+      "B": "2030",
+      "C": "60",
+      "D": "'20'30"
+    },
+    "correct": "C",
+    "explanation_correct": "Phép gán `=` kết hợp **từ phải sang trái**: `a = 30` (ghi đè chuỗi `'20'` thành **số `30`**), sau đó `b = 30`. Cuối cùng `a + b = 30 + 30 =` **`60`**.",
+    "explanations_wrong": {
+      "A": "Sai — biến `a` không còn giữ giá trị `'20'` nữa mà đã bị ghi đè thành `30`.",
+      "B": "Sai — `a` đã trở thành kiểu số `30` nên không có nối chuỗi `'20' + '30'` hay `'20' + 30`.",
+      "D": "Sai — `console.log` không bao giờ in kèm dấu nháy kiểu `'20'` quanh chuỗi khi nối."
+    }
+  },
+  {
+    "id": "ch3-e07",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q38) & HK2 2020-2021 (Q36)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã JavaScript bên dưới xuất ra chuỗi kết quả gì trong console (ghép các lần in)?",
+    "code": "var a = 0;\nvar b = 0;\nwhile (a < 3) {\n  a++;\n  b += a;\n  console.log(b);\n}",
+    "code_lang": "javascript",
+    "options": {
+      "A": "123",
+      "B": "136",
+      "C": "01",
+      "D": "013"
+    },
+    "correct": "B",
+    "explanation_correct": "Chạy từng vòng lặp:\n- Vòng 1 (`a=0 < 3`): `a=1`, `b=0+1=1` → in **`1`**\n- Vòng 2 (`a=1 < 3`): `a=2`, `b=1+2=3` → in **`3`**\n- Vòng 3 (`a=2 < 3`): `a=3`, `b=3+3=6` → in **`6`**\n- Vòng 4 (`a=3 < 3` sai): dừng → **`136`**.",
+    "explanations_wrong": {
+      "A": "Sai — `1, 2, 3` là giá trị của `a`, không phải `b` (tổng cộng dồn).",
+      "C": "Sai — thiếu vòng lặp thứ 3 và tính sai `b` từ 0.",
+      "D": "Sai — `console.log(b)` đặt **sau** khi `b += a` nên không bao giờ in `0`."
+    }
+  },
+  {
+    "id": "ch3-e08",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q46)",
+    "difficulty": "Cơ bản",
+    "question": "Trong JavaScript, hàm nào có thể dùng để kiểm tra một giá trị có phải là kiểu số hợp lệ hay không?",
+    "options": {
+      "A": "nonNaN()",
+      "B": "NaN()",
+      "C": "isNonNaN()",
+      "D": "isNaN()"
+    },
+    "correct": "D",
+    "explanation_correct": "**`isNaN(x)`** (*is Not-a-Number*) là hàm chuẩn có sẵn trong JS trả về `true` nếu `x` **không phải số** (sau khi ép kiểu số), và `false` nếu `x` là số hợp lệ.",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại hàm `nonNaN()` trong JavaScript.",
+      "B": "Sai — `NaN` là một **giá trị đặc biệt** (thuộc kiểu `number`), không phải hàm.",
+      "C": "Sai — không tồn tại hàm `isNonNaN()` trong JavaScript."
+    }
+  },
+  {
+    "id": "ch3-e09",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q48)",
+    "difficulty": "Cơ bản",
+    "question": "Kết quả hiển thị trên console khi chạy đoạn mã JavaScript sau là gì?",
+    "code": "var intArr = [1, 2, 3];\nconsole.log(typeof intArr);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "object",
+      "B": "NaN",
+      "C": "array",
+      "D": "int"
+    },
+    "correct": "A",
+    "explanation_correct": "Trong JavaScript, mảng thực chất là một dạng đặc biệt của đối tượng, nên `typeof [1, 2, 3]` luôn trả về **`\"object\"`**. (Muốn kiểm tra mảng dùng `Array.isArray(intArr)`).",
+    "explanations_wrong": {
+      "B": "Sai — `NaN` chỉ xuất hiện ở phép toán số học không hợp lệ.",
+      "C": "Sai — **bẫy kinh điển!** `typeof` trong JS không bao giờ trả về chuỗi `\"array\"`.",
+      "D": "Sai — JS không có kiểu nguyên thủy `int` (tất cả số là `number`)."
+    }
+  },
+  {
+    "id": "ch3-e10",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q55)",
+    "difficulty": "Trung bình",
+    "question": "Kết quả hiển thị trên console khi chạy đoạn mã JavaScript sau là gì?",
+    "code": "var intArr = [1, 2,,, , 3];\nconsole.log(intArr.length);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "Báo lỗi cú pháp",
+      "B": "6",
+      "C": "5",
+      "D": "3"
+    },
+    "correct": "B",
+    "explanation_correct": "Đếm kỹ từng dấu phẩy (đã xác minh bằng Node.js!):\n- index `0`: `1`\n- index `1`: `2`\n- index `2`: empty (giữa dấu phẩy 2 và 3)\n- index `3`: empty (giữa dấu phẩy 3 và 4)\n- index `4`: empty (giữa dấu phẩy 4 và 5)\n- index `5`: `3`\nTổng độ dài = **`6`**!",
+    "explanations_wrong": {
+      "A": "Sai — JS cho phép **sparse array** với nhiều dấu phẩy liên tiếp, không hề báo lỗi cú pháp.",
+      "C": "Sai — đếm thiếu 1 ô trống (`4` dấu phẩy giữa `2` và `3` tạo ra `3` ô trống chứ không phải `2`).",
+      "D": "Sai — `3` chỉ là số phần tử có gán giá trị, không phải thuộc tính `.length`."
+    },
+    "tip": "Mẹo đếm nhanh: có `k` dấu phẩy liên tiếp ở giữa 2 phần tử → tạo ra **`k - 1`** ô trống (empty slot). Còn 1 dấu phẩy cuối cùng (trailing comma) bị bỏ qua!"
+  },
+  {
+    "id": "ch3-e11",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q51)",
+    "difficulty": "Cơ bản",
+    "question": "Ngôn ngữ JavaScript (chạy trên trình duyệt) có thể được sử dụng trong trường hợp nào dưới đây?",
+    "options": {
+      "A": "Thay đổi hình ảnh hiển thị trên trang web",
+      "B": "Đọc dữ liệu lưu trữ trong `$_SESSION` phía server của trang web",
+      "C": "Kết nối trực tiếp với hệ quản trị cơ sở dữ liệu MySQL",
+      "D": "Tất cả các đáp án trên đều đúng"
+    },
+    "correct": "A",
+    "explanation_correct": "JS chạy phía client thao tác trực tiếp DOM nên dễ dàng đổi `img.src` để **thay đổi hình ảnh** hiển thị trên trang web.",
+    "explanations_wrong": {
+      "B": "Sai — `$_SESSION` nằm ở **server**, trình duyệt không đọc trực tiếp được (phải nhờ PHP/API trả về).",
+      "C": "Sai — trình duyệt JS không mở socket TCP kết nối trực tiếp tới MySQL (rủi ro bảo mật nghiêm trọng), phải gọi API backend/AJAX.",
+      "D": "Sai — vì B và C đều sai."
+    }
+  },
+  {
+    "id": "ch3-e12",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q52)",
+    "difficulty": "Trung bình",
+    "question": "Phát biểu nào sau đây là **SAI** về ngôn ngữ JavaScript chạy trong trình duyệt?",
+    "options": {
+      "A": "JS không thể đọc hay ghi đè tùy ý nội dung tập tin trên máy người dùng",
+      "B": "JS có thể thay đổi được nội dung của TẤT CẢ các tài liệu được nhúng trong phần tử `<iframe>`",
+      "C": "JavaScript là ngôn ngữ kịch bản dựa trên đối tượng (object-based scripting language)",
+      "D": "JavaScript có phân biệt chữ hoa, chữ thường (case-sensitive)"
+    },
+    "correct": "B",
+    "explanation_correct": "Do chính sách **Same-Origin Policy (SOP)**, JS **không được phép** truy cập hay sửa nội dung của `<iframe>` đến từ **khác tên miền/giao thức/cổng (cross-origin)** → phát biểu B là **SAI**.",
+    "explanations_wrong": {
+      "A": "Sai (ý này đúng) — vì lý do bảo mật sandbox của trình duyệt, JS không được tự do đọc/ghi file trên ổ đĩa client.",
+      "C": "Sai (ý này đúng) — đúng theo tài liệu/đề HCMUT, JS là object-based scripting language.",
+      "D": "Sai (ý này đúng) — JS phân biệt hoa thường (`var21` khác `VAR21`)."
+    }
+  },
+  {
+    "id": "ch3-e13",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q21)",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu nào sau đây là ĐÚNG về ngôn ngữ JavaScript?",
+    "options": {
+      "A": "JavaScript là ngôn ngữ lập trình dựa trên đối tượng (object-based scripting language)",
+      "B": "Chỉ có thể chạy ở phía server, không điều khiển được trình duyệt",
+      "C": "JavaScript không phân biệt chữ hoa, chữ thường",
+      "D": "Câu A và C đúng"
+    },
+    "correct": "A",
+    "explanation_correct": "JavaScript là **object-based scripting language** (cũng hỗ trợ prototype/functional), chạy phổ biến ở trình duyệt web và có phân biệt hoa/thường.",
+    "explanations_wrong": {
+      "B": "Sai — JS sinh ra để lập trình điều khiển trình duyệt phía client (và sau này có thêm Node.js ở server).",
+      "C": "Sai — JS **CÓ** phân biệt chữ hoa, chữ thường (`myVar` ≠ `myvar`).",
+      "D": "Sai — vì C sai."
+    }
+  },
+  {
+    "id": "ch3-e14",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2019-2020 (Bài 3a)",
+    "difficulty": "Nâng cao",
+    "question": "Trong trình duyệt (thẻ `<script>` ở global scope), đoạn mã JavaScript sau in ra hai dòng gì?",
+    "code": "var x = \"10\";\nfunction f() {\n  var x = \"4\";\n  console.log(this.x);\n  function g() { console.log(x); }\n  g();\n}\nf();",
+    "code_lang": "javascript",
+    "options": {
+      "A": "4 và 4",
+      "B": "10 và 4",
+      "C": "10 và 10",
+      "D": "undefined và 10"
+    },
+    "correct": "B",
+    "explanation_correct": "- Khi gọi `f()` trực tiếp (non-strict mode trình duyệt), **`this`** trỏ tới đối tượng toàn cục **`window`**. Vì biến `var x = \"10\"` nằm trên `window`, `this.x` in **`10`**.\n- Trong hàm `g()`, biến `x` tìm theo phạm vi từ vựng (**lexical scope / closure**), gặp biến cục bộ `var x = \"4\"` của hàm cha `f()` → in **`4`**.",
+    "explanations_wrong": {
+      "A": "Sai — `this.x` trong lời gọi `f()` thường không trỏ tới biến cục bộ `var x = \"4\"` của `f`.",
+      "C": "Sai — `g()` dùng lexical scope bên trong `f`, tìm thấy `x = \"4\"` gần nhất trước khi ra global.",
+      "D": "Sai — `var x = \"10\"` gắn lên `window` (khác với `let`/`const` không gắn lên `window`!)."
+    }
+  },
+  {
+    "id": "ch3-e15",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2019-2020 (Bài 3d)",
+    "difficulty": "Trung bình",
+    "question": "Kết quả in ra console của đoạn mã `switch` JavaScript bên dưới là gì?",
+    "code": "var grade = 'A';\nvar result = 0;\nswitch (grade) {\n  case 'A':\n    result += 10;\n  case 'B':\n    result += 9;\n  case 'C':\n    result += 8;\n  default:\n    result += 0;\n}\nconsole.log(result);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "10",
+      "B": "19",
+      "C": "27",
+      "D": "0"
+    },
+    "correct": "C",
+    "explanation_correct": "**Không có lệnh `break;`**, nên sau khi khớp `case 'A'`, chương trình bị **fall-through** chạy xuyên qua tất cả các nhánh dưới:\n`result = 0 + 10 + 9 + 8 + 0 =` **`27`**.",
+    "explanations_wrong": {
+      "A": "Sai — chỉ ra 10 nếu có `break;` sau `case 'A'`.",
+      "B": "Sai — dừng sớm sau `case 'B'` là sai, vẫn còn chạy qua `case 'C'`.",
+      "D": "Sai — `default` chỉ cộng `0` chứ không gán đè `result = 0`."
+    }
+  },
+  {
+    "id": "ch3-e16",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận CN HK2 2021-2022 (Bài 2)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã JavaScript bên dưới in ra hai dòng gì?",
+    "code": "var a = '9';\nvar b = 12 + 6 + a;\nconsole.log(b);\nconsole.log(parseInt(b) + a);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "189 và 198",
+      "B": "189 và 1899",
+      "C": "1269 và 1278",
+      "D": "27 và 36"
+    },
+    "correct": "B",
+    "explanation_correct": "Phép `+` thực hiện từ **trái sang phải**:\n- `12 + 6` = `18` (cộng 2 số) → `18 + '9'` = **`'189'`** (ép sang nối chuỗi).\n- `parseInt('189')` = `189` (số) → `189 + '9'` (chuỗi) = **`'1899'`**!",
+    "explanations_wrong": {
+      "A": "Sai — `a` vẫn là **chuỗi `'9'`** nên `189 + '9'` là **nối chuỗi** chứ không cộng thành `198`.",
+      "C": "Sai — `12 + 6` được tính trước thành `18` rồi mới nối với `'9'`.",
+      "D": "Sai — `a` là chuỗi `'9'` nên khi nối với số sẽ cho chuỗi chứ không cộng số."
+    }
+  },
+  {
+    "id": "ch3-e17",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận CN HK2 2021-2022 (Bài 2)",
+    "difficulty": "Trung bình",
+    "question": "Kết quả in ra console của đoạn mã JavaScript xử lý mảng bên dưới là?",
+    "code": "var arr = [5, 4, 3, 2, 1];\narr = arr.reverse();\narr = arr.slice(1).shift();\nconsole.log(arr);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "[2, 3, 4, 5]",
+      "D": "4"
+    },
+    "correct": "B",
+    "explanation_correct": "Từng bước (đã kiểm chứng Node.js):\n1. `arr.reverse()` → `[1, 2, 3, 4, 5]`.\n2. `.slice(1)` → tạo mảng mới từ chỉ số 1: `[2, 3, 4, 5]`.\n3. `.shift()` → lấy ra và **trả về phần tử ĐẦU TIÊN** là **`2`**.",
+    "explanations_wrong": {
+      "A": "Sai — `1` đã bị bỏ đi bởi `.slice(1)`.",
+      "C": "Sai — `[2, 3, 4, 5]` là kết quả sau `.slice(1)`, nhưng `.shift()` trả về **phần tử bị lấy ra (`2`)**, không trả về mảng còn lại!",
+      "D": "Sai — quên gọi `.reverse()` nên tưởng phần tử đầu của `slice(1)` là `4`."
+    }
+  },
+  {
+    "id": "ch3-e18",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận CN HK2 2021-2022 & HK2 2022-2023",
+    "difficulty": "Nâng cao",
+    "question": "Kết quả in ra của đoạn mã Regex JavaScript bên dưới là gì?",
+    "code": "var str = \"Khoa KH&KT May Tinh\";\nvar patt1 = /[^ht\\siT]/g;\nconsole.log(str.match(patt1));",
+    "code_lang": "javascript",
+    "options": {
+      "A": "['h', 't', 'i', 'T']",
+      "B": "['K', 'o', 'a', 'K', 'H', '&', 'K', 'M', 'a', 'y', 'n']",
+      "C": "['K', 'h', 'o', 'a', 'K', 'H', '&', 'K', 'T', 'M', 'a', 'y', 'T', 'i', 'n', 'h']",
+      "D": "['K', 'o', 'a', 'K', '&', 'K', 'M', 'a', 'y', 'n']"
+    },
+    "correct": "B",
+    "explanation_correct": "`[^ht\\siT]` có `^` bên trong `[...]` nghĩa là **LOẠI TRỪ** (negated character class) các ký tự: `h` thường, `t` thường, khoảng trắng `\\s`, `i` thường, `T` hoa (có phân biệt hoa/thường, không có cờ `i`!).\nLoại bỏ chúng khỏi `\"Khoa KH&KT May Tinh\"` còn lại:\n`K` `o` `a` `K` `H` `&` `K` `M` `a` `y` `n` → **11 ký tự**.",
+    "explanations_wrong": {
+      "A": "Sai — quên dấu `^` phủ định bên trong `[...]`.",
+      "C": "Sai — chỉ loại bỏ khoảng trắng `\\s`, quên loại bỏ `h`, `t`, `i`, `T`.",
+      "D": "Sai — loại nhầm `H` hoa (chỉ loại `h` thường do regex không có cờ `/i`!)."
+    }
+  },
+  {
+    "id": "ch3-e19",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 3)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã JavaScript bên dưới in gì ra console?",
+    "code": "let c = { name: 'BK' };\nlet d;\nd = c;\nc.name = 'BKHCM';\nconsole.log(d.name);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "BK",
+      "B": "BKHCM",
+      "C": "undefined",
+      "D": "Lỗi vì `c` bị sửa sau khi gán"
+    },
+    "correct": "B",
+    "explanation_correct": "Object trong JS được gán theo **tham chiếu (reference)**. `d = c` làm cả `c` và `d` cùng trỏ tới **cùng một đối tượng** trong bộ nhớ. Sửa `c.name = 'BKHCM'` thì `d.name` cũng là **`BKHCM`**.",
+    "explanations_wrong": {
+      "A": "Sai — object không được sao chép giá trị (copy by value) khi dùng phép gán `=`.",
+      "C": "Sai — `d` đã được gán trỏ tới `c` ở dòng 3 nên `d.name` tồn tại.",
+      "D": "Sai — `let` cho phép sửa thuộc tính object bình thường (thậm chí `const` cũng sửa được thuộc tính bên trong object)."
+    }
+  },
+  {
+    "id": "ch3-e20",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 3)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã JavaScript bên dưới in ra hai dòng gì?",
+    "code": "var course = '0LTWeb';\nvar year = 2019;\nconsole.log(course + year);\nconsole.log(parseInt(course) + year);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "0LTWeb2019 và NaN",
+      "B": "0LTWeb2019 và 2019",
+      "C": "2019 và 2019",
+      "D": "LTWeb2019 và 02019"
+    },
+    "correct": "B",
+    "explanation_correct": "- `course + year` = `'0LTWeb' + 2019` = **`'0LTWeb2019'`** (nối chuỗi).\n- `parseInt('0LTWeb')` đọc các chữ số hợp lệ ở **đầu chuỗi** (`'0'`), dừng ngay khi gặp `'L'` → trả **`0`**. Cộng `0 + 2019` = **`2019`**!",
+    "explanations_wrong": {
+      "A": "Sai — `parseInt` chỉ trả `NaN` nếu **ký tự đầu tiên** không phải chữ số (vd `'LTWeb0'`). Ở đây bắt đầu bằng `'0'`!",
+      "C": "Sai — dòng đầu là nối chuỗi `course + year` chứ không có `parseInt`.",
+      "D": "Sai — không tự động bỏ chữ `'0'` ở dòng đầu và phép cộng số không thêm số `0` phía trước."
+    }
+  },
+  {
+    "id": "ch3-e21",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 3b)",
+    "difficulty": "Cơ bản",
+    "question": "Độ dài của mảng `arr` in ra trong đoạn mã sau là bao nhiêu?",
+    "code": "var arr = [1, 2,, 3, 4,,];\narr[20] = 5;\nconsole.log(arr.length);",
+    "code_lang": "javascript",
+    "options": {
+      "A": "20",
+      "B": "21",
+      "C": "7",
+      "D": "6"
+    },
+    "correct": "B",
+    "explanation_correct": "Dù mảng ban đầu có bao nhiêu ô trống hay trailing comma, khi gán **`arr[20] = 5`**, chỉ số lớn nhất là `20` nên `arr.length = 20 + 1 =` **`21`**.",
+    "explanations_wrong": {
+      "A": "Sai — quên cộng 1 cho chỉ số `0`.",
+      "C": "Sai — đây là độ dài *trước* khi gán `arr[20] = 5` (chú ý `[1,2,,3,4,,]` có độ dài 6).",
+      "D": "Sai — độ dài trước khi gán `arr[20]` là `6`, sau đó bị kéo dài lên `21`."
+    }
+  },
+  {
+    "id": "ch3-e22",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 3c)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã JavaScript bên dưới in ra chuỗi các giá trị nào?",
+    "code": "var a = 1;\nvar b = 0;\nwhile (a <= 3) {\n  a++;\n  b += a * 2;\n  console.log(b);\n}",
+    "code_lang": "javascript",
+    "options": {
+      "A": "2 6 12",
+      "B": "4 10 18",
+      "C": "4 6 8",
+      "D": "2 4 6"
+    },
+    "correct": "B",
+    "explanation_correct": "Trace từng vòng (`a++` chạy **TRƯỚC** `b += a * 2`!):\n- Vòng 1 (`a=1<=3`): `a=2`, `b = 0 + 4 =` **`4`**\n- Vòng 2 (`a=2<=3`): `a=3`, `b = 4 + 6 =` **`10`**\n- Vòng 3 (`a=3<=3`): `a=4`, `b = 10 + 8 =` **`18`**\n- Vòng 4 (`a=4<=3` sai): dừng.",
+    "explanations_wrong": {
+      "A": "Sai — đây là kết quả nếu tính `b += a * 2` **trước** khi tăng `a++`.",
+      "C": "Sai — nhầm `b = a * 2` thay vì cộng dồn `b += a * 2`.",
+      "D": "Sai — vừa không tăng `a` trước vừa không cộng dồn `b`."
+    }
+  },
+  {
+    "id": "ch3-e23",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2022-2023 (Bài 2)",
+    "difficulty": "Nâng cao",
+    "question": "Cho 4 thẻ `<div>` lồng nhau (`#one` > `#two` > `#three` > `#four`) đều gắn listener `click`. Nếu người dùng click trực tiếp vào chữ `Three` (phần tử `#three`), thứ tự các dòng log là?",
+    "code": "const divs = document.getElementsByTagName('div');\nfor (let i = 0; i < divs.length; i++) {\n  divs[i].addEventListener('click', (e) =>\n    console.log(e.currentTarget.id, e.currentTarget == e.target)\n  );\n}",
+    "code_lang": "javascript",
+    "options": {
+      "A": "one false → two false → three true",
+      "B": "three true → two false → one false",
+      "C": "Chỉ in `three true`",
+      "D": "three true → four false → two false → one false"
+    },
+    "correct": "B",
+    "explanation_correct": "Mặc định `addEventListener` chạy ở pha **bubbling** (nổi bọt từ phần tử bị click lan ngược lên tổ tiên). `e.target` luôn là `#three`, còn `e.currentTarget` là phần tử đang chạy handler:\n`three true` → `two false` → `one false`.",
+    "explanations_wrong": {
+      "A": "Sai — chạy từ cha xuống con là pha **capturing** (phải truyền tham số thứ 3 `{ capture: true }`).",
+      "C": "Sai — không có `e.stopPropagation()`, nên sự kiện vẫn tiếp tục nổi bọt lên `#two` và `#one`.",
+      "D": "Sai — sự kiện không bao giờ lan ngược xuống phần tử con `#four`."
+    }
+  },
+  {
+    "id": "ch3-g01",
+    "chapter": "ch3",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch3",
+    "difficulty": "Trung bình",
+    "question": "Chuyện gì xảy ra nếu ta gọi `document.write(\"Hello\")` **SAU KHI** trang HTML đã tải xong hoàn toàn (ví dụ trong sự kiện `onclick` của nút bấm)?",
+    "options": {
+      "A": "Chèn thêm chữ Hello vào cuối trang",
+      "B": "Xóa sạch toàn bộ nội dung HTML hiện có và thay bằng chữ Hello",
+      "C": "In chữ Hello vào tab Console của DevTools",
+      "D": "Trình duyệt bỏ qua lệnh và báo lỗi cú pháp"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 3 (trang 23), gọi `document.write()` sau khi tài liệu HTML đã load hoàn tất sẽ **xóa toàn bộ HTML hiện có** trên trang và ghi đè bằng nội dung mới.",
+    "explanations_wrong": {
+      "A": "Sai — muốn chèn thêm vào cuối trang mà không xóa nội dung cũ phải dùng DOM (`appendChild`, `insertAdjacentHTML`).",
+      "C": "Sai — ghi vào Console là việc của `console.log()`.",
+      "D": "Sai — không phải lỗi cú pháp."
+    }
+  },
+  {
+    "id": "ch3-g02",
+    "chapter": "ch3",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch3",
+    "difficulty": "Trung bình",
+    "question": "Trong JavaScript, kết quả của `[10, 2, 30, 5].sort()` (không truyền hàm so sánh) là gì?",
+    "options": {
+      "A": "[2, 5, 10, 30]",
+      "B": "[10, 2, 30, 5]",
+      "C": "[30, 10, 5, 2]",
+      "D": "Báo lỗi TypeError"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 3 (trang 41), **`myArray.sort()`** mặc định chuyển phần tử thành **chuỗi** và sắp xếp theo **bảng chữ cái (lexicographical)**: `'10' < '2' < '30' < '5'`. Muốn xếp tăng dần theo số phải dùng `.sort((a, b) => a - b)`.",
+    "explanations_wrong": {
+      "A": "Sai — chỉ đúng khi truyền comparator `(a, b) => a - b`.",
+      "C": "Sai — đó là xếp giảm dần theo số `(a, b) => b - a`.",
+      "D": "Sai — `.sort()` không truyền tham số hoàn toàn hợp lệ."
+    }
+  },
+  {
+    "id": "ch3-g03",
+    "chapter": "ch3",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch6 (HOF)",
+    "difficulty": "Trung bình",
+    "question": "Kết quả của `[1, 2, 3, 4, 5].filter(x => x % 2 == 0).map(x => x * x)` là gì?",
+    "options": {
+      "A": "[1, 4, 9, 16, 25]",
+      "B": "[4, 16]",
+      "C": "[2, 4]",
+      "D": "20"
+    },
+    "correct": "B",
+    "explanation_correct": "1. `.filter(x => x % 2 == 0)` lọc các số chẵn → **`[2, 4]`**.\n2. `.map(x => x * x)` bình phương từng phần tử → **`[4, 16]`**.",
+    "explanations_wrong": {
+      "A": "Sai — quên bước `.filter()` lọc số chẵn.",
+      "C": "Sai — quên bước `.map()` bình phương.",
+      "D": "Sai — `20` là nếu nối thêm `.reduce((s, v) => s + v, 0)`."
+    }
+  },
+  {
+    "id": "ch3-e24",
+    "chapter": "ch3",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q42)",
+    "difficulty": "Cơ bản",
+    "question": "Ngôn ngữ JavaScript có thể được sử dụng trong trường hợp nào dưới đây?",
+    "options": {
+      "A": "Thay đổi hình ảnh hiển thị trên trang web",
+      "B": "Kiểm tra dữ liệu đầu vào (form validation) ở phía client",
+      "C": "Tạo hiệu ứng chữ di chuyển/animation trên màn hình",
+      "D": "Tất cả đều đúng"
+    },
+    "correct": "D",
+    "explanation_correct": "JavaScript chạy trên trình duyệt có đầy đủ khả năng thao tác DOM, thuộc tính (`img.src`), kiểm tra dữ liệu form trước khi gửi và tạo hiệu ứng động/animation.",
+    "explanations_wrong": {
+      "A": "Sai vì chưa đủ — cả B và C cũng hoàn toàn đúng.",
+      "B": "Sai vì chưa đủ — cả A và C cũng hoàn toàn đúng.",
+      "C": "Sai vì chưa đủ — cả A và B cũng hoàn toàn đúng."
+    }
+  },
+  {
+    "id": "ch4-e01",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q9)",
+    "difficulty": "Cơ bản",
+    "question": "Trong PHP, chuyện gì xảy ra nếu dùng `require()` để nhúng một tập tin **không tồn tại**?",
+    "options": {
+      "A": "Script âm thầm tiếp tục thực thi phần code còn lại",
+      "B": "Script phát sinh Warning và tiếp tục chạy phần code còn lại",
+      "C": "Phát sinh Fatal Error và quá trình thực thi dừng lại ngay lập tức",
+      "D": "Trình duyệt bỏ qua lỗi và tải trang bình thường"
+    },
+    "correct": "C",
+    "explanation_correct": "**`require()`** bắt buộc tập tin phải tồn tại: nếu thiếu file, PHP ném **Fatal Error** và **dừng chạy script ngay lập tức**.",
+    "explanations_wrong": {
+      "A": "Sai — PHP không âm thầm bỏ qua lỗi thiếu file khi dùng `require()`.",
+      "B": "Sai — phát sinh **Warning và tiếp tục chạy** là hành vi của **`include()`**, không phải `require()`!",
+      "D": "Sai — lỗi xảy ra ở phía server trước khi trả trang HTML."
+    }
+  },
+  {
+    "id": "ch4-e02",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q10)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "$a = \"10\";\n$b = 10;\necho $a == $b ? \"Y\" : \"N\";",
+    "code_lang": "php",
+    "options": {
+      "A": "Y",
+      "B": "N",
+      "C": "Error",
+      "D": "Undefined"
+    },
+    "correct": "A",
+    "explanation_correct": "Toán tử `==` là so sánh **lỏng (loose comparison)**, PHP tự động ép kiểu chuỗi `\"10\"` sang số `10` → `10 == 10` là **`true`** → toán tử ba ngôi trả **`Y`**.",
+    "explanations_wrong": {
+      "B": "Sai — chỉ in `N` nếu dùng so sánh chặt **`===`** (kiểm tra cả kiểu `string` khác `int`).",
+      "C": "Sai — so sánh chuỗi số với số nguyên bằng `==` hoàn toàn hợp lệ trong PHP.",
+      "D": "Sai — biểu thức trả về `\"Y\"`, không phải `Undefined`."
+    }
+  },
+  {
+    "id": "ch4-e03",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q18)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "$x = \"10.5\";\n$y = (int)$x;\necho $y;",
+    "code_lang": "php",
+    "options": {
+      "A": "10",
+      "B": "10.5",
+      "C": "0",
+      "D": "Error"
+    },
+    "correct": "A",
+    "explanation_correct": "Ép kiểu tường minh `(int)\"10.5\"` cắt bỏ phần thập phân (truncate, không làm tròn lên!) và trả về số nguyên **`10`**.",
+    "explanations_wrong": {
+      "B": "Sai — `10.5` là kiểu `float`, muốn giữ phần thập phân phải ép `(float)$x`.",
+      "C": "Sai — chỉ ra `0` nếu chuỗi bắt đầu bằng chữ không chuyển được sang số (vd `(int)\"abc\"`).",
+      "D": "Sai — PHP hỗ trợ ép kiểu `(int)` cho chuỗi số hợp lệ."
+    }
+  },
+  {
+    "id": "ch4-e04",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q6)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$a = 1;\n$b = 2;\necho ($a !== $b);\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "Error",
+      "B": "False",
+      "C": "1",
+      "D": "1 !== 2"
+    },
+    "correct": "C",
+    "explanation_correct": "`$a !== $b` (`1 !== 2`) có giá trị **`true`**. Trong PHP, khi **`echo true;`** (giá trị boolean), PHP chuyển thành chuỗi **`\"1\"`**! (còn `echo false;` in chuỗi rỗng `\"\"`).",
+    "explanations_wrong": {
+      "A": "Sai — cú pháp `$a !== $b` hoàn toàn hợp lệ.",
+      "B": "Sai — `1` khác `2` nên kết quả là `true`, không phải `false`.",
+      "D": "Sai — PHP đánh giá biểu thức rồi in kết quả, không in mã nguồn."
+    }
+  },
+  {
+    "id": "ch4-e05",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q3)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì khi thực thi?",
+    "code": "<?php\n$op2 = \"BK\";\nfunction foo($op1) {\n  global $Op2;\n  echo $Op2 . $op1;\n}\n$var1 = \"foo\";\nfoo(\"HCM\");\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "HCM",
+      "B": "HCMBK",
+      "C": "BKHCM",
+      "D": "Lỗi biên dịch"
+    },
+    "correct": "A",
+    "explanation_correct": "**Tên biến PHP PHÂN BIỆT HOA/THƯỜNG!** Bên ngoài là **`$op2`** (`o` thường), bên trong hàm khai báo `global` **`$Op2`** (`O` hoa) — đây là biến chưa từng được gán giá trị (null/rỗng) nên `$Op2 . $op1` in ra **`HCM`**.",
+    "explanations_wrong": {
+      "B": "Sai — thứ tự ghép chuỗi là `$Op2 . $op1`, không phải `$op1 . $op2`.",
+      "C": "Sai — **bẫy kinh điển!** Nhiều bạn không để ý chữ `O` viết hoa trong `$Op2` nên tưởng in `BKHCM`.",
+      "D": "Sai — biến chưa khởi tạo trong PHP chỉ phát sinh Notice/Warning (hoặc rỗng khi tắt hiển thị), không gây lỗi biên dịch dừng chương trình."
+    }
+  },
+  {
+    "id": "ch4-e06",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q14) & HK2 2020-2021 (Q9)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$i = 0;\nfor (++$i; ++$i; ++$i) {\n  echo $i;\n  if ($i >= 4) break;\n}\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "22",
+      "B": "34",
+      "C": "24",
+      "D": "14"
+    },
+    "correct": "C",
+    "explanation_correct": "Chạy chính xác cấu trúc `for (init; cond; step)`:\n1. `init`: `++$i` → `$i = 1`\n2. `cond`: `++$i` → `$i = 2` (truthy) → vào thân in **`2`**, chưa `>= 4`\n3. `step`: `++$i` → `$i = 3`\n4. `cond`: `++$i` → `$i = 4` (truthy) → vào thân in **`4`**, gặp `if ($i >= 4) break;` dừng!\nKết quả: **`24`**.",
+    "explanations_wrong": {
+      "A": "Sai — không tính đúng bước tăng `step` + `cond`.",
+      "B": "Sai — tưởng `init` không chạy nên in `3` trước.",
+      "D": "Sai — `init` tăng `$i` lên `1` nhưng chưa in; tới lúc kiểm tra `cond` lại tăng tiếp lên `2` mới vào thân."
+    }
+  },
+  {
+    "id": "ch4-e07",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q16)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$str = \"chess was played\";\necho strlen(substr($str, 3, 2));\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "2",
+      "D": "Array"
+    },
+    "correct": "C",
+    "explanation_correct": "`substr($str, 3, 2)` bắt đầu từ chỉ số `3` (ký tự thứ 4 là `'s'`) lấy **2 ký tự** → `\"ss\"`. Sau đó `strlen(\"ss\")` trả về **`2`**.",
+    "explanations_wrong": {
+      "A": "Sai — tham số thứ 3 của `substr` là **độ dài (length)** = `2`, không phải chỉ số kết thúc.",
+      "B": "Sai — không có lý do trả `3` vì chỉ yêu cầu lấy 2 ký tự.",
+      "D": "Sai — `substr()` trả về chuỗi, `strlen()` trả về số nguyên."
+    }
+  },
+  {
+    "id": "ch4-e08",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q49) & HK2 2020-2021 (Q25) & HK2 2021-2022 (5b)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$x = 1;\nif ($x == 2) {\n  echo \"BK\";\n} elseif ($x = 2) {\n  echo $x;\n} else {\n  echo \"HCM\";\n}\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "2HCM",
+      "B": "HCM",
+      "C": "2",
+      "D": "BK"
+    },
+    "correct": "C",
+    "explanation_correct": "- `if ($x == 2)` → `1 == 2` sai.\n- `elseif ($x = 2)` → **dấu `=` là PHÉP GÁN** (không phải so sánh `==`!), gán `$x = 2` và biểu thức trả về `2` (truthy) → chạy `echo $x;` in **`2`** rồi thoát `if/elseif/else`.",
+    "explanations_wrong": {
+      "A": "Sai — đã vào nhánh `elseif` thì không bao giờ chạy thêm nhánh `else`.",
+      "B": "Sai — vì nhầm `$x = 2` thành so sánh `$x == 2` tưởng sai.",
+      "D": "Sai — ở nhánh đầu `$x` đang là `1`, chưa phải `2`."
+    }
+  },
+  {
+    "id": "ch4-e09",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q27)",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu nào sau đây đúng để khai báo một mảng (array) trong PHP?",
+    "options": {
+      "A": "$season = \"summer\", \"winter\", \"spring\", \"autumn\";",
+      "B": "$season = new array(\"summer\", \"winter\", \"spring\", \"autumn\");",
+      "C": "$season = array[\"summer\", \"winter\", \"spring\", \"autumn\"];",
+      "D": "$season = array(\"summer\", \"winter\", \"spring\", \"autumn\");"
+    },
+    "correct": "D",
+    "explanation_correct": "Cú pháp khai báo mảng truyền thống trong PHP là **`array(...)`** (hoặc cú pháp ngắn `[...]` từ PHP 5.4+).",
+    "explanations_wrong": {
+      "A": "Sai — không thể liệt kê nhiều chuỗi cách bởi dấu phẩy mà không bọc trong `array(...)` hay `[...]`.",
+      "B": "Sai — `array` không phải class nên không dùng từ khóa `new`.",
+      "C": "Sai — dùng `array` phải đi kèm ngoặc tròn `(...)`, không phải ngoặc vuông `[...]`."
+    }
+  },
+  {
+    "id": "ch4-e10",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q39)",
+    "difficulty": "Cơ bản",
+    "question": "Trong ngôn ngữ PHP, ta sử dụng hàm nào để chuyển hướng (redirect) người dùng sang một trang web khác?",
+    "options": {
+      "A": "forward()",
+      "B": "header()",
+      "C": "location()",
+      "D": "redirect()"
+    },
+    "correct": "B",
+    "explanation_correct": "Trong PHP, ta gửi HTTP header `Location` qua hàm **`header(\"Location: url\");`** (trước khi có output HTML) để trình duyệt chuyển hướng (mã 302 mặc định hoặc 301 nếu khai báo thêm).",
+    "explanations_wrong": {
+      "A": "Sai — PHP không có hàm tích hợp `forward()`.",
+      "C": "Sai — PHP không có hàm tích hợp `location()`.",
+      "D": "Sai — PHP gốc không có hàm `redirect()` (một số framework tự viết helper nhưng ngôn ngữ chuẩn dùng `header()`)."
+    }
+  },
+  {
+    "id": "ch4-e11",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q43) & CN HK2 2021-2022 (4b)",
+    "difficulty": "Nâng cao",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$x = 5;\necho $x;\necho \" \";\necho $x++ + $x++ . $x-- - $x--;\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "5 121",
+      "B": "5 131",
+      "C": "5 101",
+      "D": "5 111"
+    },
+    "correct": "D",
+    "explanation_correct": "Theo đáp án chính thức của cả 2 đề thi (2020–2021 & CN 2021–2022):\n- In `5` và dấu cách `' '`.\n- `$x++ + $x++` = `5 + 6` = **`11`** (sau đó `$x = 7`).\n- `$x-- - $x--` = `7 - 6` = **`1`** (sau đó `$x = 5`).\n- Dấu `.` nối chuỗi ghép `11` và `1` → **`5 111`**. (Lưu ý: trong PHP thực tế có thể còn phụ thuộc phiên bản vì `.` cùng độ ưu tiên `+`/`-`, nhưng các đề HCMUT đều chấm theo cách nhóm trái/phải cho ra `11` nối `1` = `111`).",
+    "explanations_wrong": {
+      "A": "Sai — tính sai giá trị post-increment `$x++ + $x++` thành `6 + 6`.",
+      "B": "Sai — nhầm thành `6 + 7 = 13`.",
+      "C": "Sai — nhầm thành `5 + 5 = 10` (quên lần tăng đầu)."
+    }
+  },
+  {
+    "id": "ch4-e12",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2019-2020 (Bài 5b)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\nfunction changeValue($y) {\n  $y = $y + 1;\n}\n$myNumber = 8;\nchangeValue($myNumber);\necho $myNumber;\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "8",
+      "B": "9",
+      "C": "1",
+      "D": "Lỗi"
+    },
+    "correct": "A",
+    "explanation_correct": "Mặc định PHP truyền tham số theo kiểu **tham trị (pass-by-value)**. Việc thay đổi `$y` bên trong hàm không ảnh hưởng đến biến `$myNumber` bên ngoài → in **`8`**.",
+    "explanations_wrong": {
+      "B": "Sai — chỉ in `9` nếu khai báo tham chiếu **`function changeValue(&$y)`**.",
+      "C": "Sai — `$y` ban đầu nhận `8` chứ không phải `0`.",
+      "D": "Sai — hàm hoàn toàn hợp lệ cú pháp."
+    }
+  },
+  {
+    "id": "ch4-e13",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2021-2022 (Bài 5a)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$arr1 = [\"Bk\" => \"1\", \"hcm\" => \"2\"];\n$arr2 = [\"HCM\" => \"3\", \"Bk\" => \"4\", \"MT\" => 5];\necho count($arr1 + $arr2);\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "2"
+    },
+    "correct": "B",
+    "explanation_correct": "Phép hợp mảng `+` giữ lại các key của `$arr1` và chỉ thêm các key **chưa có** từ `$arr2`. Key mảng PHP **phân biệt hoa/thường** nên `\"hcm\"` khác `\"HCM\"`!\nKết quả gồm 4 key: `\"Bk\"` (giá trị `\"1\"`), `\"hcm\"` (`\"2\"`), `\"HCM\"` (`\"3\"`), `\"MT\"` (`5`) → **`count = 4`**.",
+    "explanations_wrong": {
+      "A": "Sai — nhầm tưởng `\"hcm\"` và `\"HCM\"` trùng nhau nên bỏ 1 key.",
+      "C": "Sai — `\"Bk\"` bị trùng giữa 2 mảng nên chỉ giữ lại 1 key (của `$arr1`), không phải 5.",
+      "D": "Sai — 2 chỉ là số phần tử của `$arr1` ban đầu."
+    }
+  },
+  {
+    "id": "ch4-e14",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2021-2022 (Bài 5c)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\ndefine('PI', 3.14159625);\ndefine('_PI', \"3.14159625\");\n$radius = 10;\nif (PI == _PI) {\n  $area = (int)PI * $radius * 2;\n  echo $area;\n} else {\n  echo \"BK.HCM\";\n}\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "BK.HCM",
+      "B": "62.831925",
+      "C": "60",
+      "D": "62"
+    },
+    "correct": "C",
+    "explanation_correct": "`PI == _PI` dùng so sánh lỏng `==` nên `3.14159625 == \"3.14159625\"` là **`true`**. Tiếp theo `(int)PI` ép `PI` thành **`3`** trước khi nhân: `3 * 10 * 2 =` **`60`**.",
+    "explanations_wrong": {
+      "A": "Sai — chỉ vào nhánh `else` nếu dùng so sánh chặt **`===`**.",
+      "B": "Sai — bỏ sót ép kiểu `(int)PI` trước khi nhân.",
+      "D": "Sai — `(int)` chỉ áp lên `PI` (`3`), **không** phải ép kiểu cả tích `(int)(PI * 10 * 2)`!"
+    }
+  },
+  {
+    "id": "ch4-e15",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2021-2022 (Bài 5d)",
+    "difficulty": "Nâng cao",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$a = \"0\";\n$c = $b = empty($a);\n$d = ++$b + $a;\necho $d;\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "Lỗi vì `++$b` với boolean"
+    },
+    "correct": "B",
+    "explanation_correct": "Trong PHP, **`empty(\"0\")` trả về `true`**! Theo tài liệu chính thức PHP (và đáp án HK2 2021–2022): **toán tử `++` không làm thay đổi kiểu boolean `true`** — `$b` vẫn là `true` (khi cộng số sẽ là `1`). Do đó `1 + 0 =` **`1`**!",
+    "explanations_wrong": {
+      "A": "Sai — `empty(\"0\")` là **`true`** (`1`), không phải `false` (`0`).",
+      "C": "Sai — **bẫy cực gắt!** Tưởng `true` thành `1` rồi `++$b` tăng lên `2` — trong PHP toán tử `++` không tăng giá trị boolean `true`!",
+      "D": "Sai — PHP không ném lỗi cú pháp khi dùng `++` trên biến boolean."
+    }
+  },
+  {
+    "id": "ch4-e16",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận CN HK2 2021-2022 (Bài 4a)",
+    "difficulty": "Nâng cao",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$arr = [\"1\", \"2\", 1.5 => \"4\", \"3\"];\n$arr[] = \"7\";\necho $arr[2];\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "4",
+      "B": "3",
+      "C": "7",
+      "D": "2"
+    },
+    "correct": "B",
+    "explanation_correct": "Trong PHP, key số thực **`1.5`** bị cắt phần thập phân ép về số nguyên **`1`**:\n- index `0`: `\"1\"`\n- index `1`: `\"2\"` → bị `1.5 => \"4\"` **ghi đè thành `\"4\"`**!\n- index `2`: `\"3\"`\n- index `3`: `\"7\"`\nVậy `$arr[2]` là **`3`**!",
+    "explanations_wrong": {
+      "A": "Sai — `\"4\"` nằm ở key `1` (do `(int)1.5 === 1`), không phải key `2`.",
+      "C": "Sai — `\"7\"` được thêm vào index tiếp theo là `3`.",
+      "D": "Sai — `\"2\"` ban đầu ở index `1` và đã bị `\"4\"` ghi đè."
+    }
+  },
+  {
+    "id": "ch4-e17",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận CN HK2 2021-2022 (Bài 4d)",
+    "difficulty": "Nâng cao",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$a = true;\n$b = false;\n$truth = $a && $b;\n$pr = $a and $b;\nvar_dump($truth == $pr);\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "bool(true)",
+      "B": "bool(false)",
+      "C": "int(0)",
+      "D": "Lỗi cú pháp"
+    },
+    "correct": "B",
+    "explanation_correct": "**Độ ưu tiên toán tử**: `&&` > **`=`** > `and`!\n- `$truth = $a && $b;` hiểu là `$truth = (true && false)` → **`false`**.\n- `$pr = $a and $b;` hiểu là **`($pr = true) and false`** → `$pr` nhận **`true`**!\n- `var_dump(false == true)` → **`bool(false)`**.",
+    "explanations_wrong": {
+      "A": "Sai — nhầm tưởng `&&` và `and` có cùng độ ưu tiên nên cho cả 2 biến đều là `false`.",
+      "C": "Sai — `var_dump()` với biểu thức so sánh in kiểu `bool(...)`, không in `int(0)`.",
+      "D": "Sai — cú pháp hoàn toàn hợp lệ trong PHP."
+    }
+  },
+  {
+    "id": "ch4-e18",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 5)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$x = 5;\n$y = 10;\nfunction fun() {\n  $y = $GLOBALS['x'] + $GLOBALS['y'];\n}\nfun();\necho \"$y\";\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "15",
+      "B": "10",
+      "C": "5",
+      "D": "0"
+    },
+    "correct": "B",
+    "explanation_correct": "Bên trong hàm `fun()`, biến `$y` bên trái dấu `=` là **biến cục bộ** (chưa khai báo `global $y;` hay gán vào `$GLOBALS['y']`). Do đó `$y` toàn cục vẫn giữ nguyên giá trị **`10`**!",
+    "explanations_wrong": {
+      "A": "Sai — chỉ in `15` nếu viết `$GLOBALS['y'] = $GLOBALS['x'] + $GLOBALS['y'];` hoặc khai báo `global $y;`.",
+      "C": "Sai — `5` là `$x`, không phải `$y`.",
+      "D": "Sai — biến `$y` toàn cục đã được khởi tạo là `10`."
+    }
+  },
+  {
+    "id": "ch4-e19",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 5)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\nfunction show($num) {\n  if ($num == 22) echo \"KH&KT\";\n  if ($num == 28) echo \"May Tinh\";\n  else echo \"TP.HCM\";\n}\n$can = stripos(\"Khoa KH&KT MT, Truong DHBK TP.HCM\", \"DHBK\");\nshow($can);\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "KH&KT",
+      "B": "May Tinh",
+      "C": "TP.HCM",
+      "D": "KH&KTTP.HCM"
+    },
+    "correct": "D",
+    "explanation_correct": "1. Đếm chỉ số bắt đầu từ `0`: chữ `\"DHBK\"` xuất hiện tại vị trí **`22`** → `$can = 22`.\n2. **CẨN THẬN THIẾU `else`**: `if ($num == 22)` đúng nên in **`KH&KT`**. Sau đó PHP **vẫn kiểm tra** câu lệnh `if ($num == 28)` riêng biệt → sai → rơi vào `else` in tiếp **`TP.HCM`** → **`KH&KTTP.HCM`**!",
+    "explanations_wrong": {
+      "A": "Sai — vì dòng thứ 2 là `if` chứ không phải `elseif`, nên `else` vẫn chạy khi `$num != 28`!",
+      "B": "Sai — vị trí của `\"DHBK\"` là `22`, không phải `28`.",
+      "C": "Sai — quên mất `if ($num == 22)` đã in `\"KH&KT\"` trước đó."
+    }
+  },
+  {
+    "id": "ch4-e20",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2022-2023 (Bài 5)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\n$a = 0x386;\n$b = 2;\n$c = ++$a + $b;\necho \"HCMUT_$c0047\";\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "HCMUT_9050047",
+      "B": "HCMUT_",
+      "C": "HCMUT_9040047",
+      "D": "Lỗi cú pháp"
+    },
+    "correct": "B",
+    "explanation_correct": "Trong chuỗi nháy kép, PHP coi toàn bộ **`$c0047`** là tên của **một biến duy nhất** (vì `0`, `4`, `7` đều hợp lệ trong tên biến sau ký tự đầu `$c`). Biến `$c0047` chưa từng tồn tại nên trả chuỗi rỗng + Warning → in **`HCMUT_`**! (Muốn nối giá trị `$c` phải viết `\"HCMUT_{$c}0047\"`).",
+    "explanations_wrong": {
+      "A": "Sai — cần viết `{$c}0047` mới tách được `$c` (`0x386 = 902`, `903 + 2 = 905`).",
+      "C": "Sai — vừa sai tên biến nội suy vừa tính thiếu `++$a`.",
+      "D": "Sai — không phải lỗi cú pháp nghiêm trọng, chỉ Warning biến chưa xác định."
+    }
+  },
+  {
+    "id": "ch4-e21",
+    "chapter": "ch4",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2022-2023 (Bài 5)",
+    "difficulty": "Trung bình",
+    "question": "Đoạn mã PHP bên dưới xuất ra kết quả gì?",
+    "code": "<?php\nfunction check($num) {\n  if ($num == 4) echo \"HCMUT\";\n  else if ($num == 8) echo \"KH&KT May Tinh\";\n  else if ($num == 12) echo \"HT&M May Tinh\";\n  else echo \"Bach Khoa\";\n}\n$can = strpos(\"Khoa KH&KT May Tinh\", \"kt\");\ncheck($can);\n?>",
+    "code_lang": "php",
+    "options": {
+      "A": "KH&KT May Tinh",
+      "B": "HCMUT",
+      "C": "Bach Khoa",
+      "D": "HT&M May Tinh"
+    },
+    "correct": "C",
+    "explanation_correct": "Hàm **`strpos()` phân biệt chữ hoa/thường** (khác `stripos()`). Không có chuỗi `\"kt\"` viết thường trong `\"Khoa KH&KT May Tinh\"` nên `$can = false` → không khớp 4, 8, 12 → rơi vào `else` in **`Bach Khoa`**.",
+    "explanations_wrong": {
+      "A": "Sai — vị trí của `\"KT\"` là `8`, nhưng `strpos` phân biệt hoa/thường nên không tìm thấy `\"kt\"`.",
+      "B": "Sai — `4` không khớp và không tìm thấy `\"kt\"`.",
+      "D": "Sai — vị trí `12` không khớp chuỗi nào liên quan."
+    }
+  },
+  {
+    "id": "ch4-g01",
+    "chapter": "ch4",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch4",
+    "difficulty": "Cơ bản",
+    "question": "Điểm khác biệt chính giữa chuỗi nháy đơn (`'...'`) và chuỗi nháy kép (`\"...\"`) trong PHP là gì?",
+    "options": {
+      "A": "Nháy đơn không hỗ trợ xuống dòng",
+      "B": "Nháy kép tự động nội suy biến (`$var`) và xử lý escape sequence (`\\n`, `\\t`); nháy đơn giữ nguyên văn",
+      "C": "Nháy đơn dùng cho số, nháy kép dùng cho chữ",
+      "D": "Không có bất kỳ khác biệt nào"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 4 (trang 38–47): trong chuỗi **nháy kép**, biến được thay thế bằng giá trị (variable substitution) và hiểu `\\n`, `\\t`, `\\r`; còn chuỗi **nháy đơn** chỉ coi `\\'` và `\\\\` là ký tự escape, giữ nguyên văn `$var` và `\\n`.",
+    "explanations_wrong": {
+      "A": "Sai — cả nháy đơn lẫn nháy kép đều có thể chứa chuỗi nhiều dòng.",
+      "C": "Sai — cả hai đều là kiểu `string`.",
+      "D": "Sai — khác biệt nội suy biến và escape sequence là đặc trưng rất hay gặp của PHP."
+    }
+  },
+  {
+    "id": "ch4-g02",
+    "chapter": "ch4",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch4",
+    "difficulty": "Cơ bản",
+    "question": "Trong PHP, so sánh hàm `var_dump($x)` và `print_r($x)` thì phát biểu nào ĐÚNG?",
+    "options": {
+      "A": "`print_r()` in chi tiết hơn, gồm cả kiểu dữ liệu và độ dài chuỗi",
+      "B": "`var_dump()` hiển thị cả **kiểu dữ liệu**, kích thước/độ dài và giá trị (kể cả `false`/`null`); `print_r()` in gọn hơn để dễ đọc",
+      "C": "Cả hai đều chỉ dùng cho biến kiểu số nguyên",
+      "D": "`var_dump()` trả về mảng đã sắp xếp"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide Chương 4 (trang 32–33): **`var_dump()`** xuất chi tiết hơn (vd `bool(false)`, `string(5) \"Chuck\"`), còn `print_r(false)` không in gì cả.",
+    "explanations_wrong": {
+      "A": "Sai — ngược lại, `var_dump()` mới in kiểu dữ liệu và độ dài.",
+      "C": "Sai — cả hai dùng debug mọi kiểu dữ liệu PHP (mảng, object, chuỗi, bool...).",
+      "D": "Sai — `var_dump()` chỉ xuất thông tin debug chứ không sắp xếp mảng."
+    }
+  },
+  {
+    "id": "ch4-g03",
+    "chapter": "ch4",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch4",
+    "difficulty": "Cơ bản",
+    "question": "Tên biến nào sau đây là **HỢP LỆ** trong PHP?",
+    "options": {
+      "A": "$2php",
+      "B": "$bad-punc",
+      "C": "total",
+      "D": "$largest_so_far"
+    },
+    "correct": "D",
+    "explanation_correct": "Theo Slide Chương 4 (trang 8–9), biến PHP bắt đầu bằng **`$`**, theo sau là chữ cái hoặc `_`, chỉ gồm `a-z`, `A-Z`, `0-9`, `_` → **`$largest_so_far`** hợp lệ.",
+    "explanations_wrong": {
+      "A": "Sai — không được bắt đầu bằng chữ số ngay sau `$`.",
+      "B": "Sai — không được chứa dấu gạch ngang `-` (toán tử trừ).",
+      "C": "Sai — thiếu dấu `$` ở đầu (PHP sẽ hiểu là hằng số)."
+    }
+  },
+  {
+    "id": "ch4-g04",
+    "chapter": "ch4",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch4",
+    "difficulty": "Trung bình",
+    "question": "Trong cú pháp Heredoc của PHP (`<<<_END ... _END;`), quy tắc nào bắt buộc đối với thẻ đóng `_END;`?",
+    "options": {
+      "A": "Phải nằm ở đầu dòng mới và không có khoảng trắng hay comment nào kèm theo",
+      "B": "Phải đặt bên trong dấu ngoặc kép",
+      "C": "Không được phép chứa biến PHP bên trong Heredoc",
+      "D": "Tên tag bắt buộc luôn phải là `EOF`"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide Chương 4 (trang 51): thẻ đóng Heredoc (`_END;`) phải xuất hiện **ngay đầu dòng mới** và là thứ duy nhất trên dòng đó (không comment, không thụt lề theo chuẩn PHP cũ trong slide).",
+    "explanations_wrong": {
+      "B": "Sai — Heredoc không bọc dấu ngoặc kép quanh thẻ đóng.",
+      "C": "Sai — Heredoc hoạt động giống chuỗi **nháy kép** nên **có nội suy biến** `$author`.",
+      "D": "Sai — có thể đặt tên tag tùy ý (`_END`, `EOD`, `HTML`...) miễn mở và đóng khớp nhau."
+    }
+  },
+  {
+    "id": "ch5-e01",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q13)",
+    "difficulty": "Cơ bản",
+    "question": "Hàm tổng hợp (aggregate function) nào trong SQL dùng để trả về **tổng số dòng (rows)** thỏa điều kiện?",
+    "options": {
+      "A": "COUNT()",
+      "B": "SUM()",
+      "C": "TOTAL()",
+      "D": "ROWS()"
+    },
+    "correct": "A",
+    "explanation_correct": "**`COUNT()`** đếm số dòng/giá trị không NULL thỏa điều kiện (ví dụ `SELECT COUNT(*) FROM products`).",
+    "explanations_wrong": {
+      "B": "Sai — `SUM()` tính **tổng giá trị số** của một cột (không đếm số dòng).",
+      "C": "Sai — SQL chuẩn/MySQL không có hàm `TOTAL()`.",
+      "D": "Sai — MySQL không có hàm tổng hợp `ROWS()`."
+    }
+  },
+  {
+    "id": "ch5-e02",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q21) & HK2 2020-2021 (Q2)",
+    "difficulty": "Cơ bản",
+    "question": "Hàm nào trong thư viện `mysqli` trả về số lượng hàng (rows) **bị ảnh hưởng** bởi các câu truy vấn `INSERT`, `UPDATE`, `DELETE`?",
+    "options": {
+      "A": "mysqli_changed_rows()",
+      "B": "mysqli_affected_rows()",
+      "C": "mysqli_new_rows()",
+      "D": "mysqli_num_rows()"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 5 (trang 26): với các truy vấn thay đổi dữ liệu (`INSERT`, `UPDATE`, `DELETE`), dùng **`mysqli_affected_rows($conn)`** để biết số dòng bị tác động.",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại hàm `mysqli_changed_rows()`.",
+      "C": "Sai — không tồn tại hàm `mysqli_new_rows()`.",
+      "D": "Sai — **`mysqli_num_rows($result)`** chỉ dùng cho câu truy vấn **trả về tập kết quả** như `SELECT`, `SHOW`!"
+    }
+  },
+  {
+    "id": "ch5-e03",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q26) & HK2 2020-2021 (Q31)",
+    "difficulty": "Cơ bản",
+    "question": "Trong PHP dùng thư viện `mysqli` theo hướng đối tượng, phát biểu nào dùng để chọn cơ sở dữ liệu `dbname`?",
+    "options": {
+      "A": "mysqli=select_db('dbname');",
+      "B": "mysqli->select_db('dbname');",
+      "C": "$mysqli=select_db('dbname');",
+      "D": "$mysqli->select_db('dbname');"
+    },
+    "correct": "D",
+    "explanation_correct": "Biến PHP phải bắt đầu bằng **`$`** (`$mysqli`) và gọi phương thức của đối tượng dùng toán tử mũi tên **`->`** → **`$mysqli->select_db('dbname');`**.",
+    "explanations_wrong": {
+      "A": "Sai — vừa thiếu `$` trước `mysqli`, vừa dùng sai dấu `=` thay vì `->`.",
+      "B": "Sai — thiếu dấu `$` trước tên biến đối tượng `mysqli`.",
+      "C": "Sai — dùng dấu gán `=` gọi hàm `select_db()` không tồn tại thay vì gọi method qua `->`."
+    }
+  },
+  {
+    "id": "ch5-e04",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q31)",
+    "difficulty": "Trung bình",
+    "question": "Trong đề thi HK1 2021–2022 (211), câu truy vấn MySQL nào được chọn để lấy các sinh viên có `lname` là `'Hoa'` hoặc `'Lan'`, và `age >= 20`?",
+    "options": {
+      "A": "SELECT * FROM students WHERE lname = 'Hoa' AND lname = 'Lan' OR age >= 20",
+      "B": "SELECT * FROM students WHERE lname = 'Lan' AND lname = 'Hoa' AND age >= 20",
+      "C": "SELECT * FROM students WHERE lname = 'Hoa' OR lname = 'Lan' OR age >= 20",
+      "D": "SELECT * FROM students WHERE lname = 'Lan' OR lname = 'Hoa' AND age >= 20"
+    },
+    "correct": "D",
+    "explanation_correct": "Trong 4 lựa chọn của đề 211, chỉ **D** dùng đúng từ khóa logic `OR` (giữa hai tên) và `AND` (với `age >= 20`). **Lưu ý SQL thực tế**: độ ưu tiên `AND` **cao hơn** `OR`, nên để đúng tuyệt đối khi code thực tế bắt buộc phải đặt ngoặc: `WHERE (lname = 'Lan' OR lname = 'Hoa') AND age >= 20`!",
+    "explanations_wrong": {
+      "A": "Sai — 1 cột `lname` trên cùng 1 dòng không thể đồng thời vừa bằng `'Hoa'` vừa bằng `'Lan'` (`AND`).",
+      "B": "Sai — dùng toàn `AND` nên không bao giờ trả về dòng nào.",
+      "C": "Sai — dùng toàn `OR` sẽ trả cả sinh viên tên bất kỳ chỉ cần `age >= 20`."
+    },
+    "tip": "Đi thi trắc nghiệm chọn D theo đúng form đề 211; còn khi viết SQL tự luận luôn bọc ngoặc **`(lname = 'Hoa' OR lname = 'Lan') AND age >= 20`** để không mất điểm!"
+  },
+  {
+    "id": "ch5-e05",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q43)",
+    "difficulty": "Cơ bản",
+    "question": "Trong MySQL, câu truy vấn nào chọn tất cả các bản ghi bảng `students` có cột `name` **bắt đầu bằng** chữ cái `p`?",
+    "options": {
+      "A": "SELECT * FROM students WHERE name LIKE '%p%'",
+      "B": "SELECT * FROM students WHERE name LIKE '_p%'",
+      "C": "SELECT * FROM students WHERE name LIKE 'p%'",
+      "D": "SELECT * FROM students WHERE name LIKE '%p'"
+    },
+    "correct": "C",
+    "explanation_correct": "Trong toán tử `LIKE`, `%` đại diện cho **0 hoặc nhiều ký tự bất kỳ**, `_` đại diện cho **đúng 1 ký tự**. Do đó `'p%'` khớp mọi chuỗi **bắt đầu bằng `p`**.",
+    "explanations_wrong": {
+      "A": "Sai — `'%p%'` khớp chuỗi có **chứa** chữ `p` ở bất kỳ vị trí nào.",
+      "B": "Sai — `'_p%'` khớp chuỗi có chữ **`p` ở vị trí thứ 2**.",
+      "D": "Sai — `'%p'` khớp chuỗi **kết thúc bằng** chữ `p`."
+    }
+  },
+  {
+    "id": "ch5-e06",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q45)",
+    "difficulty": "Cơ bản",
+    "question": "Công cụ nào sau đây thường được sử dụng để quản lý CSDL và các tài khoản trong MySQL?",
+    "options": {
+      "A": "FileZilla",
+      "B": "Windows",
+      "C": "phpMyAdmin",
+      "D": "DB2"
+    },
+    "correct": "C",
+    "explanation_correct": "**phpMyAdmin** là ứng dụng web phổ biến (đi kèm XAMPP/WAMP) để quản trị MySQL: tạo DB/bảng, chạy SQL và quản lý user/phân quyền.",
+    "explanations_wrong": {
+      "A": "Sai — FileZilla là phần mềm truyền tập tin qua giao thức **FTP/SFTP**.",
+      "B": "Sai — Windows là hệ điều hành, không phải công cụ quản trị tài khoản MySQL.",
+      "D": "Sai — DB2 là một **hệ quản trị CSDL khác** của IBM, không phải công cụ quản lý MySQL."
+    }
+  },
+  {
+    "id": "ch5-e07",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q47)",
+    "difficulty": "Cơ bản",
+    "question": "Câu truy vấn MySQL nào đúng để tạo một bảng dữ liệu mới?",
+    "options": {
+      "A": "CREATE TABLE table_name (column_name column_type);",
+      "B": "CREATE table_name (column_type column_name);",
+      "C": "CREATE TABLE table_name (column_type column_name);",
+      "D": "CREATE table_name (column_name column_type);"
+    },
+    "correct": "A",
+    "explanation_correct": "Cú pháp chuẩn DDL tạo bảng trong MySQL: **`CREATE TABLE <tên_bảng> (<tên_cột> <kiểu_dữ_liệu>, ...);`** — tên cột đứng **trước** kiểu dữ liệu.",
+    "explanations_wrong": {
+      "B": "Sai — vừa thiếu từ khóa `TABLE` vừa đảo ngược `column_type` lên trước.",
+      "C": "Sai — đảo ngược vị trí `column_type` đứng trước `column_name`.",
+      "D": "Sai — thiếu từ khóa bắt buộc `TABLE` sau `CREATE`."
+    }
+  },
+  {
+    "id": "ch5-e08",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q54)",
+    "difficulty": "Nâng cao",
+    "question": "Theo đáp án đề thi HK1 2021–2022 (211), từ khóa nào sau đây được coi là không nằm trong câu truy vấn SQL thông thường của giáo trình?",
+    "options": {
+      "A": "FETCH",
+      "B": "REVOKE",
+      "C": "LIKE",
+      "D": "JOIN"
+    },
+    "correct": "A",
+    "explanation_correct": "Đáp án đề 211 chọn **`FETCH`** (lưu ý học thuật: thực tế trong MySQL *stored procedures/cursors* vẫn có câu lệnh `FETCH cursor_name INTO ...`, nhưng trong nhóm lệnh truy vấn SQL chuẩn DQL/DCL cơ bản `LIKE`, `JOIN`, `REVOKE` thì đề chọn `FETCH` — thường sinh viên hay nhầm với `mysqli_fetch_*` của PHP!).",
+    "explanations_wrong": {
+      "B": "Sai — `REVOKE` là từ khóa SQL chuẩn thuộc nhóm DCL (thu hồi quyền truy cập).",
+      "C": "Sai — `LIKE` là toán tử so khớp mẫu chuỗi cực kỳ quen thuộc trong mệnh đề `WHERE`.",
+      "D": "Sai — `JOIN` là từ khóa SQL chuẩn để kết nối dữ liệu từ nhiều bảng."
+    }
+  },
+  {
+    "id": "ch5-e09",
+    "chapter": "ch5",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q60)",
+    "difficulty": "Cơ bản",
+    "question": "Câu truy vấn MySQL nào cập nhật tất cả bản ghi có `name = 'BK'` thành `'BKHCM'` trong bảng `university`?",
+    "options": {
+      "A": "MODIFY university SET name = 'BKHCM' INTO name = 'BK'",
+      "B": "UPDATE university SET name = 'BK' INTO name = 'BKHCM'",
+      "C": "MODIFY university SET name = 'BKHCM' WHERE name = 'BK'",
+      "D": "UPDATE university SET name = 'BKHCM' WHERE name = 'BK'"
+    },
+    "correct": "D",
+    "explanation_correct": "Cú pháp chuẩn DML cập nhật bản ghi: **`UPDATE <bảng> SET <cột> = <giá_trị_mới> WHERE <điều_kiện>;`**.",
+    "explanations_wrong": {
+      "A": "Sai — không có câu lệnh `MODIFY ... INTO` để cập nhật dữ liệu dòng.",
+      "B": "Sai — vừa đảo ngược giá trị mới/cũ vừa dùng sai `INTO` thay cho `WHERE`.",
+      "C": "Sai — phải dùng `UPDATE`, không dùng `MODIFY` (chỉ có `ALTER TABLE ... MODIFY` để sửa cấu trúc cột)."
+    }
+  },
+  {
+    "id": "ch5-g01",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch5",
+    "difficulty": "Trung bình",
+    "question": "Hàm `mysqli_query($conn, $sql)` trả về giá trị gì khi thực thi thành công một câu lệnh `INSERT` hoặc `CREATE TABLE`?",
+    "options": {
+      "A": "Một đối tượng result pointer giống `SELECT`",
+      "B": "Giá trị boolean `TRUE`",
+      "C": "Số nguyên là số dòng bị ảnh hưởng",
+      "D": "Chuỗi `'OK'`"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 5 (trang 17–18): `mysqli_query()` trả về **`TRUE`** cho câu lệnh không trả tập kết quả (`INSERT`, `UPDATE`, `DELETE`, `CREATE TABLE`...), trả **result object/pointer** cho `SELECT`/`SHOW`, và trả **`FALSE`** nếu truy vấn thất bại.",
+    "explanations_wrong": {
+      "A": "Sai — chỉ `SELECT`/`SHOW`/`DESCRIBE` mới trả result object.",
+      "C": "Sai — muốn lấy số dòng bị ảnh hưởng phải gọi riêng `mysqli_affected_rows($conn)`.",
+      "D": "Sai — `mysqli_query()` không trả chuỗi `'OK'`."
+    }
+  },
+  {
+    "id": "ch5-g02",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch5",
+    "difficulty": "Cơ bản",
+    "question": "Điểm khác biệt chính giữa `mysqli_fetch_row($res)` và `mysqli_fetch_assoc($res)` là gì?",
+    "options": {
+      "A": "`mysqli_fetch_row()` trả về mảng chỉ số số (`0, 1, 2...`); `mysqli_fetch_assoc()` trả về mảng kết hợp với key là **tên cột**",
+      "B": "`mysqli_fetch_row()` lấy toàn bộ bảng cùng lúc; `mysqli_fetch_assoc()` chỉ lấy 1 dòng",
+      "C": "`mysqli_fetch_assoc()` chỉ hoạt động với `UPDATE`",
+      "D": "Hai hàm hoàn toàn giống nhau"
+    },
+    "correct": "A",
+    "explanation_correct": "Slide Chương 5 (trang 36 & 39): `mysqli_fetch_row()` trả mảng tuần tự (`$row[0]`), còn `mysqli_fetch_assoc()` trả mảng kết hợp (`$row['firstname']`). Cả hai đều di chuyển con trỏ tới dòng tiếp theo.",
+    "explanations_wrong": {
+      "B": "Sai — cả hai đều chỉ lấy **1 dòng hiện tại** (muốn lấy tất cả phải dùng `while` hoặc `mysqli_fetch_all()`).",
+      "C": "Sai — cả hai chỉ dùng với kết quả trả về từ `SELECT`/`SHOW`.",
+      "D": "Sai — khác nhau rõ ràng về kiểu key của mảng trả về."
+    }
+  },
+  {
+    "id": "ch5-g03",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch5",
+    "difficulty": "Cơ bản",
+    "question": "Nếu thực thi câu lệnh `DELETE FROM students;` mà **bỏ quên mệnh đề `WHERE`**, điều gì sẽ xảy ra?",
+    "options": {
+      "A": "MySQL báo lỗi cú pháp và không xóa gì",
+      "B": "Xóa toàn bộ các dòng dữ liệu trong bảng `students` (nhưng vẫn giữ cấu trúc bảng)",
+      "C": "Xóa luôn cả bảng `students` khỏi database",
+      "D": "Chỉ xóa dòng đầu tiên"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 5 (trang 22), bỏ `WHERE` trong `DELETE FROM` sẽ **xóa toàn bộ bản ghi** trong bảng, nhưng cấu trúc bảng (cột, khóa) vẫn còn nguyên.",
+    "explanations_wrong": {
+      "A": "Sai — `DELETE FROM table_name;` là cú pháp SQL hợp lệ (trừ khi bật safe-update mode trong GUI client).",
+      "C": "Sai — xóa cả cấu trúc bảng là lệnh **`DROP TABLE students;`**.",
+      "D": "Sai — không có `LIMIT 1` thì không chỉ xóa 1 dòng."
+    }
+  },
+  {
+    "id": "ch5-g04",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch5",
+    "difficulty": "Cơ bản",
+    "question": "Khi tạo bảng MySQL, bộ từ khóa nào thường đi kèm nhau cho cột khóa chính `id` để tự sinh mã duy nhất tăng dần?",
+    "options": {
+      "A": "PRIMARY KEY, AUTO_INCREMENT, NOT NULL",
+      "B": "FOREIGN KEY, UNIQUE_PLUS, EMPTY",
+      "C": "MAIN KEY, SERIAL_AUTO, ALLOW NULL",
+      "D": "INDEX_KEY, INCREMENT_BY, REQUIRED"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide Chương 5 (trang 55): `PRIMARY KEY`, `AUTO_INCREMENT` và `NOT NULL` là bộ ba từ khóa chuẩn để khai báo khóa chính tự tăng không rỗng trong MySQL.",
+    "explanations_wrong": {
+      "B": "Sai — `UNIQUE_PLUS` và `EMPTY` không phải từ khóa SQL hợp lệ.",
+      "C": "Sai — không có `MAIN KEY` hay `SERIAL_AUTO` trong MySQL.",
+      "D": "Sai — không có `INDEX_KEY`, `INCREMENT_BY`, `REQUIRED` trong MySQL."
+    }
+  },
+  {
+    "id": "ch5-g05",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch5",
+    "difficulty": "Trung bình",
+    "question": "Hàm `mysqli_info($conn)` trả về thông tin chi tiết cho nhóm truy vấn nào sau đây?",
+    "options": {
+      "A": "Chỉ `SELECT *`",
+      "B": "Các truy vấn như `UPDATE`, `ALTER TABLE`, `LOAD DATA INFILE`, `INSERT INTO ... VALUES (...), (...)`",
+      "C": "Chỉ `DROP DATABASE`",
+      "D": "Chỉ `SHOW TABLES`"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide Chương 5 (trang 30) nêu rõ 5 dạng câu lệnh mà `mysqli_info()` trả chuỗi thông tin (những dạng khác trả chuỗi rỗng): `INSERT INTO...SELECT`, `INSERT INTO...VALUES (...),(...)`, `LOAD DATA INFILE`, `ALTER TABLE`, và `UPDATE`.",
+    "explanations_wrong": {
+      "A": "Sai — với `SELECT`, `mysqli_info()` trả chuỗi rỗng (dùng `mysqli_num_rows()`).",
+      "C": "Sai — `DROP DATABASE` không nằm trong nhóm định dạng hỗ trợ của `mysqli_info()`.",
+      "D": "Sai — `SHOW TABLES` không trả thông tin qua `mysqli_info()`."
+    }
+  },
+  {
+    "id": "ch5-g06",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch5",
+    "difficulty": "Cơ bản",
+    "question": "Để kiểm tra tên lỗi và mã lỗi của thao tác `mysqli` vừa thất bại, ta dùng cặp hàm nào?",
+    "options": {
+      "A": "`mysqli_error()` và `mysqli_errno()`",
+      "B": "`mysqli_msg()` và `mysqli_code()`",
+      "C": "`mysqli_fail()` và `mysqli_trace()`",
+      "D": "`mysqli_status()` và `mysqli_debug()`"
+    },
+    "correct": "A",
+    "explanation_correct": "Slide Chương 5 (trang 11): `mysqli_errno($conn)` trả mã số lỗi (trả `0` nếu không lỗi), `mysqli_error($conn)` trả thông điệp mô tả lỗi dạng chuỗi.",
+    "explanations_wrong": {
+      "B": "Sai — không tồn tại hàm `mysqli_msg()`/`mysqli_code()`.",
+      "C": "Sai — không tồn tại hàm `mysqli_fail()`/`mysqli_trace()`.",
+      "D": "Sai — không tồn tại hàm `mysqli_status()`/`mysqli_debug()`."
+    }
+  },
+  {
+    "id": "ch5-g07",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch5",
+    "difficulty": "Cơ bản",
+    "question": "Vì sao người ta khuyên dùng thư viện `mysqli` thay cho `mysql_*` cũ?",
+    "options": {
+      "A": "Tăng tốc độ, bảo mật tốt hơn, hỗ trợ cả procedural và OOP, tương thích MySQL hiện đại",
+      "B": "`mysqli` không cần cài MySQL server",
+      "C": "`mysqli` chạy trực tiếp bên trong trình duyệt bằng JavaScript",
+      "D": "`mysqli` cho phép viết HTML mà không cần PHP"
+    },
+    "correct": "A",
+    "explanation_correct": "Slide Chương 5 (trang 4): `mysqli` (*MySQL Improved*) ra đời từ PHP 5, thay thế `mysql_*` cũ (đã bị gỡ bỏ từ PHP 7!), cải thiện tốc độ, bảo mật (hỗ trợ prepared statements) và hỗ trợ cả hướng thủ tục lẫn OOP.",
+    "explanations_wrong": {
+      "B": "Sai — vẫn phải có MySQL/MariaDB server đang chạy.",
+      "C": "Sai — `mysqli` là PHP extension chạy phía server.",
+      "D": "Sai — `mysqli` là thư viện PHP, không phải thay thế PHP."
+    }
+  }
+]

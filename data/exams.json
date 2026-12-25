@@ -1,0 +1,102 @@
+[
+  {
+    "id": "exam_official_form_1",
+    "title": "Đề chuẩn format cuối kỳ #1 (40 câu · 7 điểm)",
+    "tag": "Đúng format thi mới",
+    "duration_min": 60,
+    "official_points": 7.0,
+    "description": "Khớp đúng thông báo thi 90 phút (40 câu trắc nghiệm = 7đ + 3đ tự luận). Phủ đủ HTML/CSS + Layout, JS Form/DOM/jQuery/AJAX/Fetch, PHP Form/MySQL, Cookie/Session/Web Services, SEO, Web Security & Lab 01–04.",
+    "question_ids": [
+      "ch0-l01", "ch0-l02", "ch0-e01", "ch0-e02",
+      "ch1-e01", "ch1-e02", "ch1-e03", "ch1-e04", "ch1-l01", "ch1-l02",
+      "ch2-e01", "ch2-e02", "ch2-e03", "ch2-e05", "ch2-e11", "ch2-l01", "ch2-l02", "ch2-l03",
+      "ch3-e01", "ch3-e02", "ch3-l01", "ch3-l02", "ch3-e19",
+      "ch4-e01", "ch4-e02", "ch4-l01", "ch4-l02",
+      "ch5-e01", "ch5-e02", "ch5-e05", "ch5-l01",
+      "ch6-e01", "ch6-l01", "ch6-l02", "ch6-l03", "ch6-l04",
+      "ch7-l01", "ch8-l01", "ch9-e01", "ch11-e01"
+    ]
+  },
+  {
+    "id": "exam_official_form_2",
+    "title": "Đề chuẩn format cuối kỳ #2 (40 câu · 7 điểm · Nâng cao)",
+    "tag": "Nâng cao · Format mới",
+    "duration_min": 60,
+    "official_points": 7.0,
+    "description": "40 câu độ khó trung bình–cao kết hợp các bẫy đọc code 2019–2023, Fetch API, HttpOnly/Secure, PDO, Directory Listing, CSS @media order, MVC/.htaccess và OWASP.",
+    "question_ids": [
+      "ch0-l02", "ch0-l03", "ch1-e13", "ch1-e14", "ch1-e22",
+      "ch2-e12", "ch2-e13", "ch2-e15", "ch2-e20", "ch2-l04",
+      "ch3-e05", "ch3-e06", "ch3-e10", "ch3-e14", "ch3-e17", "ch3-e18", "ch3-e23", "ch3-l02",
+      "ch4-e05", "ch4-e08", "ch4-e11", "ch4-e13", "ch4-e15", "ch4-e16", "ch4-e17", "ch4-l03",
+      "ch5-e04", "ch5-e08", "ch6-e06", "ch6-l02", "ch6-l05", "ch6-l06",
+      "ch7-e04", "ch7-e13", "ch7-e14", "ch7-l01", "ch7-l03",
+      "ch8-l02", "ch10-g07", "ch11-g01"
+    ]
+  },
+  {
+    "id": "exam_251f",
+    "title": "Đề thật HK1 2025–2026 (251F Official)",
+    "tag": "Đề thật gần nhất",
+    "duration_min": 45,
+    "description": "Trọn bộ 30 câu trắc nghiệm từ file WebPretype_251F_VNese__official.pdf (đã Việt hóa sát nghĩa, giữ nguyên toàn bộ mã nguồn). Đề gốc 90 phút gồm 30 MCQ + 3 tự luận.",
+    "question_ids": [
+      "ch1-e01", "ch1-e02", "ch2-e01", "ch2-e02", "ch2-e03", "ch2-e04",
+      "ch3-e01", "ch3-e02", "ch4-e01", "ch4-e02", "ch7-e01", "ch7-e02",
+      "ch5-e01", "ch9-e01", "ch9-e02", "ch2-e05", "ch2-e06", "ch4-e03",
+      "ch1-e03", "ch11-e01", "ch2-e07", "ch6-e01", "ch8-e01", "ch1-e04",
+      "ch7-e03", "ch0-e01", "ch0-e02", "ch3-e03", "ch6-e02", "ch10-e01"
+    ]
+  },
+  {
+    "id": "exam_211",
+    "title": "Đề thật HK1 2021–2022 (CO3049 – Đề CK 211)",
+    "tag": "Đề thật",
+    "duration_min": 60,
+    "description": "Trọn bộ 60 câu trắc nghiệm từ đề thi Moodle cuối kỳ HK1 2021–2022 (Đề CK 211.pdf), bao phủ đầy đủ HTML, CSS, JS, PHP, MySQL, DOM/jQuery/AJAX, Cookie/Session, JSON/HTTP, SEO và Web Security.",
+    "question_ids": [
+      "ch1-e06", "ch1-e01", "ch6-e04", "ch7-e04", "ch2-e08", "ch4-e04",
+      "ch2-e10", "ch2-e11", "ch1-e09", "ch3-e04", "ch9-e03", "ch1-e10",
+      "ch1-e11", "ch4-e06", "ch2-e13", "ch4-e07", "ch7-e05", "ch8-e02",
+      "ch6-e05", "ch1-e14", "ch5-e02", "ch11-e02", "ch9-e04", "ch6-e06",
+      "ch9-e05", "ch5-e03", "ch4-e09", "ch2-e16", "ch7-e06", "ch11-e03",
+      "ch5-e04", "ch6-e07", "ch7-e07", "ch2-e17", "ch9-e06", "ch3-e05",
+      "ch3-e06", "ch3-e07", "ch4-e10", "ch1-e03", "ch7-e03", "ch8-e03",
+      "ch5-e05", "ch1-e08", "ch5-e06", "ch6-e08", "ch5-e07", "ch6-e09",
+      "ch4-e08", "ch7-e08", "ch3-e11", "ch3-e12", "ch8-e04", "ch5-e08",
+      "ch3-e10", "ch11-e04", "ch8-e05", "ch11-e05", "ch8-e06", "ch5-e09"
+    ]
+  },
+  {
+    "id": "exam_2021_hk2",
+    "title": "Đề thật HK2 2020–2021 (Mã đề 1589/2024)",
+    "tag": "Đề thật",
+    "duration_min": 50,
+    "description": "Trọn bộ 50 câu trắc nghiệm từ file dethi_LTW_HK2_2020_2021.pdf (50 phút). Chú ý câu Q13 (@media đặt trước body) cực kỳ dễ sập bẫy!",
+    "question_ids": [
+      "ch6-e03", "ch5-e02", "ch4-e05", "ch9-e04", "ch7-e09", "ch7-e05",
+      "ch1-e05", "ch7-e10", "ch4-e06", "ch2-e16", "ch7-e08", "ch6-e06",
+      "ch2-e12", "ch1-e07", "ch1-e08", "ch7-e11", "ch3-e05", "ch2-e19",
+      "ch7-e12", "ch2-e10", "ch3-e13", "ch2-e14", "ch1-e12", "ch6-e10",
+      "ch4-e08", "ch6-e05", "ch6-e11", "ch1-e13", "ch11-e03", "ch9-e05",
+      "ch5-e03", "ch7-e03", "ch6-e12", "ch2-e09", "ch11-e02", "ch3-e07",
+      "ch1-e03", "ch3-e04", "ch8-e04", "ch6-e04", "ch2-e18", "ch3-e24",
+      "ch4-e11", "ch8-e03", "ch9-e06", "ch3-e08", "ch1-e11", "ch3-e09",
+      "ch9-e07", "ch1-e02"
+    ]
+  },
+  {
+    "id": "exam_mock_1",
+    "title": "Đề tổng hợp Bách Khoa #1 (Cơ bản & Thực hành)",
+    "tag": "Đề tự tạo",
+    "duration_min": 45,
+    "description": "30 câu cân bằng đủ 12 chương theo đúng cấu trúc lý thuyết trên lớp & đề 251F.",
+    "question_ids": [
+      "ch0-g03", "ch0-g04", "ch1-g01", "ch1-g02", "ch1-e22", "ch2-g01",
+      "ch2-g02", "ch2-g03", "ch2-e12", "ch3-g01", "ch3-g02", "ch3-g03",
+      "ch4-g01", "ch4-g02", "ch4-g03", "ch4-g04", "ch5-g01", "ch5-g02",
+      "ch5-g03", "ch5-g04", "ch6-g01", "ch6-g03", "ch7-g01", "ch7-g02",
+      "ch8-g01", "ch8-g02", "ch9-g01", "ch10-g01", "ch10-g03", "ch11-g01"
+    ]
+  }
+]

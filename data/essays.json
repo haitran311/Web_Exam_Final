@@ -1,0 +1,347 @@
+[
+  {
+    "id": "es-01",
+    "category": "PHP & MySQL (Viết code)",
+    "title": "Kết nối MySQL & hiển thị bảng sản phẩm `products` ra HTML `<table>`",
+    "source_ref": "HK1 2025-2026 (251F - Câu 31) · Lab 03 Phần 2 Bài 2",
+    "priority": "Cực cao",
+    "points": "1.5–3.0đ",
+    "prompt": "Viết chương trình PHP kết nối cơ sở dữ liệu MySQL và truy xuất bảng `products` gồm các cột: `id`, `name` (product name), `price`. Yêu cầu:\n1. Thiết lập kết nối MySQL bằng `mysqli` (tự giả định thông số host/user/pass/db).\n2. Thực thi câu truy vấn `SELECT` lấy toàn bộ bản ghi bảng `products`.\n3. Hiển thị dữ liệu dưới dạng bảng HTML (`<table>`) có viền (`border`).\n4. Mỗi dòng hiển thị `id`, `name`, `price` (escape an toàn chống XSS).",
+    "rubric": [
+      "Kết nối DB (`mysqli_connect`) + kiểm tra lỗi kết nối (`if (!$conn) die(...)`) — 0.5–0.75đ",
+      "Thiết lập UTF-8 (`mysqli_set_charset`) & chạy `mysqli_query($conn, \"SELECT ...\")` — 0.5đ",
+      "Vòng lặp `while ($row = mysqli_fetch_assoc($result))` xuất `<table><tr><th>/<td>` — 0.75–1.0đ",
+      "Escape HTML bằng `htmlspecialchars()` + giải phóng kết quả & đóng kết nối `mysqli_close($conn)` — 0.25–0.5đ"
+    ],
+    "answer_code": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Danh sách sản phẩm</title>\n</head>\n<body>\n  <h2>Danh sách sản phẩm</h2>\n  <table border=\"1\" cellpadding=\"8\" cellspacing=\"0\">\n    <thead>\n      <tr>\n        <th>ID</th>\n        <th>Tên sản phẩm</th>\n        <th>Giá</th>\n      </tr>\n    </thead>\n    <tbody>\n<?php\n$servername = \"localhost\";\n$username   = \"root\";\n$password   = \"\";\n$dbname     = \"shop\";\n\n// 1. Kết nối MySQL\n$conn = mysqli_connect($servername, $username, $password, $dbname);\nif (!$conn) {\n  die(\"Kết nối thất bại: \" . mysqli_connect_error());\n}\nmysqli_set_charset($conn, \"utf8mb4\");\n\n// 2. Truy vấn dữ liệu\n$sql = \"SELECT id, name, price FROM products\";\n$result = mysqli_query($conn, $sql);\n\nif ($result && mysqli_num_rows($result) > 0) {\n  // 3 & 4. Lặp từng dòng và xuất ra HTML table\n  while ($row = mysqli_fetch_assoc($result)) {\n    $id    = htmlspecialchars($row[\"id\"]);\n    $name  = htmlspecialchars($row[\"name\"]);\n    $price = htmlspecialchars($row[\"price\"]);\n    echo \"<tr><td>{$id}</td><td>{$name}</td><td>{$price}</td></tr>\";\n  }\n  mysqli_free_result($result);\n} else {\n  echo \"<tr><td colspan='3'>Chưa có sản phẩm nào.</td></tr>\";\n}\n\nmysqli_close($conn);\n?>\n    </tbody>\n  </table>\n</body>\n</html>",
+    "code_lang": "php",
+    "explanation": "Đây là **dạng câu ăn điểm chắc chắn nhất** trong đề thi cuối kỳ CO3049 (gần như năm nào cũng chiếm 2.5–3 điểm!).\n- **Bước 1**: Dùng `mysqli_connect($host, $user, $pass, $db)` (chọn DB luôn ở tham số thứ 4 hoặc tách riêng `mysqli_select_db($conn, $db)` đều được). Luôn kiểm tra `if (!$conn)` bằng `mysqli_connect_error()` — nhớ **KHÔNG** viết `mysqli_error($conn)` khi `$conn` đang `false`!\n- **Bước 2**: `mysqli_set_charset($conn, \"utf8mb4\")` (hoặc `mysqli_query($conn, \"SET NAMES 'utf8'\")`) để hiển thị đúng tiếng Việt có dấu.\n- **Bước 3**: `mysqli_query($conn, $sql)` trả về result object với `SELECT`; dùng `while ($row = mysqli_fetch_assoc($result))` để lấy từng dòng theo tên cột (`$row['id']`, `$row['name']`, `$row['price']`).\n- **Bước 4**: Dùng `htmlspecialchars()` trước khi in ra HTML để tránh ký tự đặc biệt/XSS, sau đó `mysqli_free_result($result)` và `mysqli_close($conn)`.",
+    "traps": [
+      "Nhầm `mysql_connect` / `mysql_query` cũ (đã bị xóa từ PHP 7!) thay vì **`mysqli_connect` / `mysqli_query`**.",
+      "Quên truyền tham số `$conn` làm **tham số ĐẦU TIÊN** cho `mysqli_query($conn, $sql)` và `mysqli_close($conn)`.",
+      "Viết sai `mysqli_fetch_assoc($result)` thành `mysqli_fetch_assoc($conn)` (phải truyền `$result`, không phải `$conn`!).",
+      "Quên `border=\"1\"` trên `<table>` (đề 251F yêu cầu rõ *visible border*!)."
+    ]
+  },
+  {
+    "id": "es-02",
+    "category": "PHP & MySQL (Viết code)",
+    "title": "Form Thêm dữ liệu (`INSERT`), Validate rỗng & giữ lại giá trị đã nhập đúng",
+    "source_ref": "HK1 2019-2020 (Bài 6) · HK2 2019-2020 (Bài 6) · CN HK2 2021-2022 (Bài 5)",
+    "priority": "Cực cao",
+    "points": "2.5–3.0đ",
+    "prompt": "Cho CSDL `news`, bảng `articles(id, title, author, content)` (`id` tự tăng). Viết trang PHP:\n- **6a**: Hiển thị tất cả bài viết từ `articles`.\n- **6b**: Tạo `<form method=\"POST\">` có ô `Tiêu đề` (`text`), `Tác giả` (`text`), `Nội dung` (`textarea`), nút `Thêm bài viết` (`submit`) và `Nhập lại` (`reset`).\n- **6c**: Kiểm tra không trường nào rỗng; nếu thiếu dữ liệu thì hiện thông báo **`Lỗi dữ liệu`** và **giữ lại những thông tin đúng đã nhập trước đó** (kèm lưu ý tương tự với `<select>` `selected` và `<input type=\"radio\">` `checked` ở đề HK2 2019–2020!).",
+    "rubric": [
+      "Kiểm tra `$_SERVER['REQUEST_METHOD'] == 'POST'` (hoặc `isset($_POST['submit'])`) — 0.5đ",
+      "Validate `trim(...) != ''` cho đủ 3 trường và bật biến cờ `$error` — 0.5đ",
+      "Thực thi `INSERT` an toàn bằng Prepared Statement (`mysqli_prepare` + `bind_param`) hoặc `mysqli_real_escape_string` — 1.0đ",
+      "Giữ lại giá trị trong `value=\"...\"` / nội dung `<textarea>` khi lỗi (`htmlspecialchars`) — 0.5đ",
+      "Ghi đúng `selected` cho `<option>` và `checked` cho `<input type=\"radio\">` nếu đề có — 0.5đ"
+    ],
+    "answer_code": "<?php\n$error = \"\";\n$success = \"\";\n$title = \"\";\n$author = \"\";\n$content = \"\";\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n  $title   = trim($_POST[\"title\"] ?? \"\");\n  $author  = trim($_POST[\"author\"] ?? \"\");\n  $content = trim($_POST[\"content\"] ?? \"\");\n\n  if ($title === \"\" || $author === \"\" || $content === \"\") {\n    $error = \"Lỗi dữ liệu\";\n  } else {\n    $conn = mysqli_connect(\"localhost\", \"root\", \"123456\", \"news\");\n    if (!$conn) {\n      die(\"Kết nối thất bại: \" . mysqli_connect_error());\n    }\n    mysqli_set_charset($conn, \"utf8mb4\");\n\n    // An toàn chống SQL Injection bằng Prepared Statement\n    $stmt = mysqli_prepare($conn, \"INSERT INTO articles (title, author, content) VALUES (?, ?, ?)\");\n    mysqli_stmt_bind_param($stmt, \"sss\", $title, $author, $content);\n    if (mysqli_stmt_execute($stmt)) {\n      $success = \"Thêm bài viết thành công!\";\n      $title = $author = $content = \"\"; // xóa form sau khi thêm thành công\n    } else {\n      $error = \"Lỗi SQL: \" . mysqli_error($conn);\n    }\n    mysqli_stmt_close($stmt);\n    mysqli_close($conn);\n  }\n}\n?>\n<!DOCTYPE html>\n<html lang=\"vi\">\n<head><meta charset=\"UTF-8\"><title>Thêm bài viết</title></head>\n<body>\n  <h2>Thêm bài viết</h2>\n  <?php if ($error !== \"\"): ?>\n    <p style=\"color:red;\"><?php echo htmlspecialchars($error); ?></p>\n  <?php elseif ($success !== \"\"): ?>\n    <p style=\"color:green;\"><?php echo htmlspecialchars($success); ?></p>\n  <?php endif; ?>\n\n  <form action=\"\" method=\"POST\">\n    <div>\n      <label for=\"title\">Tiêu đề:</label><br>\n      <input type=\"text\" id=\"title\" name=\"title\" value=\"<?php echo htmlspecialchars($title); ?>\">\n    </div>\n    <div>\n      <label for=\"author\">Tác giả:</label><br>\n      <input type=\"text\" id=\"author\" name=\"author\" value=\"<?php echo htmlspecialchars($author); ?>\">\n    </div>\n    <div>\n      <label for=\"content\">Nội dung:</label><br>\n      <textarea id=\"content\" name=\"content\" rows=\"5\" cols=\"30\"><?php echo htmlspecialchars($content); ?></textarea>\n    </div>\n    <button type=\"submit\">Thêm bài viết</button>\n    <button type=\"reset\">Nhập lại</button>\n  </form>\n</body>\n</html>\n\n<!-- Mẹo giữ trạng thái khi đề có <select> hoặc <input type=\"radio\">:\n<option value=\"2025\" <?php echo ($year == 2025) ? 'selected' : ''; ?>>2025</option>\n<input type=\"radio\" name=\"rating\" value=\"5\" <?php echo ($rating == 5) ? 'checked' : ''; ?>> 5\n-->",
+    "code_lang": "php",
+    "explanation": "Cần lưu ý **2 chi tiết ăn điểm cộng** khi viết trên giấy:\n1. **`<textarea>` KHÔNG có thuộc tính `value`**! Giá trị cũ phải đặt **giữa cặp thẻ** `<textarea>...</textarea>`.\n2. **Phân biệt `selected` vs `checked`**: `<option>` dùng **`selected`**, còn `<input type=\"radio\">` và `checkbox` dùng **`checked`** (nhìn vào đáp án đề CN 2021–2022 gốc còn ghi nhầm `selected` cho radio — đừng mắc lỗi đó!).\n3. Dùng **Prepared Statement** (`mysqli_prepare` + `mysqli_stmt_bind_param`) vừa đúng chuẩn vừa thể hiện hiểu biết về bảo mật chống SQL Injection (nếu viết nhanh trên giấy quên tên hàm bind, tối thiểu dùng `mysqli_real_escape_string($conn, $var)` trước khi ghép SQL và nêu rõ bảng cột `(title, author, content)` để không lỗi `AUTO_INCREMENT`!).",
+    "traps": [
+      "Viết `INSERT INTO articles VALUES ('', ...)` trên MySQL strict mode có thể báo lỗi `Incorrect integer value '' for column 'id'` — tốt nhất ghi rõ danh sách cột: **`INSERT INTO articles (title, author, content) VALUES (?, ?, ?)`**!",
+      "Đặt `value=\"...\"` trên thẻ `<textarea>` là **SAI** — phải đặt ở giữa `<textarea>...</textarea>`.",
+      "Đặt `selected` trên thẻ radio là **SAI** — radio/checkbox dùng **`checked`**."
+    ]
+  },
+  {
+    "id": "es-03",
+    "category": "PHP & MySQL (Viết code)",
+    "title": "Form Đăng ký thành viên: Validate độ dài, Email, Mật khẩu & kiểm tra trùng DB",
+    "source_ref": "HK1 2022-2023 (Bài 6) · Lab 03 Phần 1 Bài 7",
+    "priority": "Cao",
+    "points": "3.0đ",
+    "prompt": "Viết trang đăng ký thành viên với DB `portal`, bảng `users(username, full_name, email, password, gender)`. Khi nhấn Submit:\n1. Kiểm tra `username` dài 3–20 ký tự, `full_name` dài 5–50 ký tự, `email` đúng định dạng, `password` không rỗng và trùng `re_password`.\n2. Kiểm tra `username` hoặc `email` đã tồn tại trong bảng `users` hay chưa.\n3. Nếu hợp lệ & chưa trùng → lưu mật khẩu đã **hash** vào `users` và thông báo `Đăng ký thành công`; ngược lại báo `Lỗi dữ liệu`.",
+    "rubric": [
+      "Form HTML đủ trường `text`, `email`, `password`, `radio` (`gender`), `submit` — 0.5đ",
+      "Kết nối `mysqli_connect` + kiểm tra lỗi — 0.5đ",
+      "Hàm validate dùng `strlen()` / `mb_strlen()`, `filter_var($email, FILTER_VALIDATE_EMAIL)`, `$pw === $repw` — 0.5đ",
+      "Truy vấn `SELECT id FROM users WHERE username = ? OR email = ?` + `mysqli_num_rows($res) > 0` — 0.5đ",
+      "`INSERT` dùng `password_hash($pw, PASSWORD_DEFAULT)` + hiển thị thông báo — 1.0đ"
+    ],
+    "answer_code": "<?php\n$msg = \"\";\nif (isset($_POST[\"submit\"])) {\n  $username = trim($_POST[\"username\"] ?? \"\");\n  $fullname = trim($_POST[\"full_name\"] ?? \"\");\n  $email    = trim($_POST[\"email\"] ?? \"\");\n  $password = $_POST[\"password\"] ?? \"\";\n  $repass   = $_POST[\"re_password\"] ?? \"\";\n  $gender   = $_POST[\"gender\"] ?? \"1\";\n\n  $valid = (\n    strlen($username) >= 3 && strlen($username) <= 20 &&\n    mb_strlen($fullname, \"UTF-8\") >= 5 && mb_strlen($fullname, \"UTF-8\") <= 50 &&\n    filter_var($email, FILTER_VALIDATE_EMAIL) &&\n    strlen($password) > 0 && $password === $repass\n  );\n\n  if (!$valid) {\n    $msg = \"Lỗi dữ liệu\";\n  } else {\n    $conn = mysqli_connect(\"localhost\", \"root\", \"\", \"portal\");\n    if (!$conn) die(\"Connection failed: \" . mysqli_connect_error());\n    mysqli_set_charset($conn, \"utf8mb4\");\n\n    // Kiểm tra trùng username hoặc email\n    $check = mysqli_prepare($conn, \"SELECT 1 FROM users WHERE username = ? OR email = ?\");\n    mysqli_stmt_bind_param($check, \"ss\", $username, $email);\n    mysqli_stmt_execute($check);\n    mysqli_stmt_store_result($check);\n\n    if (mysqli_stmt_num_rows($check) > 0) {\n      $msg = \"Lỗi dữ liệu (username hoặc email đã tồn tại)\";\n    } else {\n      $hash = password_hash($password, PASSWORD_DEFAULT);\n      $ins = mysqli_prepare(\n        $conn,\n        \"INSERT INTO users (username, full_name, email, password, gender) VALUES (?, ?, ?, ?, ?)\"\n      );\n      mysqli_stmt_bind_param($ins, \"sssss\", $username, $fullname, $email, $hash, $gender);\n      $msg = mysqli_stmt_execute($ins) ? \"Đăng ký thành công\" : \"Lỗi lưu dữ liệu\";\n      mysqli_stmt_close($ins);\n    }\n    mysqli_stmt_close($check);\n    mysqli_close($conn);\n  }\n}\n?>",
+    "code_lang": "php",
+    "explanation": "- **Điểm nhấn bảo mật**: đáp án đề 2022 cũ dùng `md5()` (đã lỗi thời, dễ bị rainbow table!), khi đi thi hiện nay Hai nên dùng **`password_hash($password, PASSWORD_DEFAULT)`** (bcrypt/Argon2) — vừa đạt điểm tối đa phần PHP vừa ghi điểm phần Web Security!\n- Dùng **`filter_var($email, FILTER_VALIDATE_EMAIL)`** là cách kiểm tra email chuẩn nhất trong PHP (nhanh hơn regex, không sai cú pháp!).\n- Dùng `mb_strlen($fullname, \"UTF-8\")` để đếm đúng số ký tự tiếng Việt có dấu (vì `strlen()` đếm theo byte!).",
+    "traps": [
+      "Quên `mysqli_stmt_store_result($stmt)` trước khi gọi `mysqli_stmt_num_rows($stmt)` (sẽ luôn trả về `0`!).",
+      "Dùng `md5()` không salt (được chấp nhận ở đáp án cũ 2022 nhưng kém an toàn hơn `password_hash()`)."
+    ]
+  },
+  {
+    "id": "es-04",
+    "category": "PHP & MySQL (Viết code)",
+    "title": "Trang thi trắc nghiệm PHP + MySQL (Đọc câu hỏi & Chấm điểm `$_POST`)",
+    "source_ref": "HK2 2021-2022 (Bài 6) · HK2 2022-2023 (Bài 6)",
+    "priority": "Cao",
+    "points": "2.5đ",
+    "prompt": "Cho DB `tracnghiem`, bảng `cauhoi(id, cauhoi, luachon_a, luachon_b, luachon_c, luachon_d, dapan)` (cột `dapan` lưu `'A'`, `'B'`, `'C'`, `'D'`). Viết trang PHP:\n- Chưa nhấn `Nộp bài`: truy vấn toàn bộ câu hỏi và hiển thị dưới dạng bài trắc nghiệm (`<input type=\"radio\">`).\n- Đã nhấn `Nộp bài`: đối chiếu từng câu với cột `dapan` và hiển thị `Kết quả: X/Y đáp án đúng`.",
+    "rubric": [
+      "Kết nối MySQL + `SELECT * FROM cauhoi` — 1.0đ",
+      "Render radio đúng `name=\"traloi_<id>\"` (khác nhau giữa các câu, giống nhau trong 1 câu!) — 0.5đ",
+      "Khi `isset($_POST['submit'])`, duyệt lại các dòng và cộng `$total` khi trùng `$row['dapan']` — 1.0đ"
+    ],
+    "answer_code": "<?php\n$conn = mysqli_connect(\"localhost\", \"root\", \"\", \"tracnghiem\");\nif (!$conn) die(\"Kết nối lỗi: \" . mysqli_connect_error());\nmysqli_set_charset($conn, \"utf8mb4\");\n\n$result = mysqli_query($conn, \"SELECT * FROM cauhoi\");\nif (isset($_POST[\"submit\"])) {\n  $total = 0;\n  $count = 0;\n  while ($row = mysqli_fetch_assoc($result)) {\n    $count++;\n    $key = \"traloi_\" . $row[\"id\"];\n    if (isset($_POST[$key]) && $_POST[$key] === $row[\"dapan\"]) {\n      $total++;\n    }\n  }\n  echo \"<p><strong>Kết quả: {$total}/{$count} đáp án đúng</strong></p>\";\n} else {\n  echo '<form method=\"POST\" action=\"\">';\n  $i = 1;\n  while ($row = mysqli_fetch_assoc($result)) {\n    $id = $row[\"id\"];\n    echo \"<p>Câu {$i}. \" . htmlspecialchars($row[\"cauhoi\"]) . \"</p>\";\n    foreach ([\"A\" => \"luachon_a\", \"B\" => \"luachon_b\", \"C\" => \"luachon_c\", \"D\" => \"luachon_d\"] as $opt => $col) {\n      $txt = htmlspecialchars($row[$col]);\n      echo \"<label><input type='radio' name='traloi_{$id}' value='{$opt}'> {$opt}. {$txt}</label><br>\";\n    }\n    $i++;\n  }\n  echo '<br><input type=\"submit\" name=\"submit\" value=\"Nộp bài\"></form>';\n}\nmysqli_close($conn);\n?>",
+    "code_lang": "php",
+    "explanation": "- **Mẹo cực sạch**: dùng **`name=\"traloi_{$row['id']}\"`** thay vì biến đếm `$i` để tránh lệch thứ tự nếu có câu hỏi mới được thêm/xóa giữa lúc người dùng làm bài!\n- Nhớ kiểm tra **`isset($_POST[$key])`** trước khi so sánh, vì nếu người dùng bỏ trống 1 câu thì key đó **không tồn tại** trong `$_POST`.",
+    "traps": [
+      "Đặt cùng 1 `name` cho TẤT CẢ các câu hỏi → cả bài chỉ chọn được đúng 1 đáp án!",
+      "Quên `htmlspecialchars()` khi in lựa chọn (vì câu hỏi môn LTW thường chứa thẻ `<h1>`, `<img>` — không escape sẽ bị trình duyệt nuốt mất hoặc render thẻ thật!)."
+    ]
+  },
+  {
+    "id": "es-05",
+    "category": "PHP & MySQL (Viết code)",
+    "title": "Xác thực đăng nhập Session + Remember Me (`login.php`, `info.php`, `logout.php`) & CRUD REST JSON",
+    "source_ref": "Lab 04 Phần 1 Bài 4 & Phần 2 Bài 2",
+    "priority": "Trung bình – Cao",
+    "points": "Ôn bổ sung từ Lab",
+    "prompt": "Từ bài **Lab 04**:\n1. Viết logic cốt lõi 3 file **`login.php`**, **`info.php`**, **`logout.php`** sử dụng **PHP Session** (kèm cookie Remember Me có cờ `HttpOnly` & hủy session sạch khi logout).\n2. Viết mẫu **API GET trả JSON** danh sách sản phẩm kèm HTTP header & status code.",
+    "rubric": [
+      "`session_start()` đứng đầu MỌI file trước mọi output HTML",
+      "`info.php` kiểm tra `!isset($_SESSION['user'])` → `header('Location: login.php'); exit;`",
+      "`logout.php` xóa `$_SESSION = []`, xóa cookie session & remember cookie, gọi `session_destroy()`",
+      "REST endpoint đặt `header('Content-Type: application/json')`, `http_response_code(...)`, `echo json_encode(...)`"
+    ],
+    "answer_code": "<?php\n// ===== login.php (rút gọn logic chính) =====\nsession_start();\nif (isset($_SESSION[\"user\"])) {\n  header(\"Location: info.php\");\n  exit;\n}\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n  $u = trim($_POST[\"username\"] ?? \"\");\n  $p = $_POST[\"password\"] ?? \"\";\n  // Kiểm tra user/password với DB (password_verify!)\n  if ($u === \"admin\" && $p === \"123456\") { // demo\n    $_SESSION[\"user\"] = $u;\n    if (!empty($_POST[\"remember\"])) {\n      // Thực tế phải lưu random token đã hash trong DB, KHÔNG lưu password!\n      setcookie(\"remember_user\", $u, [\n        \"expires\" => time() + 86400 * 7,\n        \"path\" => \"/\",\n        \"httponly\" => true,\n        \"samesite\" => \"Lax\",\n      ]);\n    }\n    header(\"Location: info.php\");\n    exit;\n  }\n}\n\n// ===== info.php =====\nsession_start();\nif (!isset($_SESSION[\"user\"])) {\n  header(\"Location: login.php\");\n  exit;\n}\necho \"Xin chào, \" . htmlspecialchars($_SESSION[\"user\"]);\n\n// ===== logout.php =====\nsession_start();\n$_SESSION = [];\nif (ini_get(\"session.use_cookies\")) {\n  $params = session_get_cookie_params();\n  setcookie(session_name(), \"\", time() - 42000, $params[\"path\"], $params[\"domain\"], $params[\"secure\"], $params[\"httponly\"]);\n}\nsetcookie(\"remember_user\", \"\", time() - 3600, \"/\");\nsession_destroy();\nheader(\"Location: login.php\");\nexit;\n\n// ===== api/products.php (REST JSON) =====\nheader(\"Content-Type: application/json; charset=UTF-8\");\nhttp_response_code(200);\necho json_encode([\"status\" => \"ok\", \"data\" => [[\"id\" => 1, \"name\" => \"Laptop\", \"price\" => 15000000]]]);",
+    "code_lang": "php",
+    "explanation": "- **Luôn gọi `exit;` ngay sau `header(\"Location: ...\")`**! Nếu quên `exit;`, server vẫn chạy tiếp phần code/HTML bên dưới dù đã gửi header chuyển hướng.\n- **Bảo mật Remember Me**: trong bài tập lớn/thực tế, tạo token ngẫu nhiên bằng `bin2hex(random_bytes(32))`, lưu bản hash của token vào DB rồi gửi token thô vào cookie `HttpOnly` + `Secure` (KHÔNG lưu username/password plaintext trong cookie!).\n- Khi đăng xuất phải thực hiện đủ 3 bước: `$_SESSION = []` + xóa cookie session (`time() - 42000`) + `session_destroy()`.",
+    "traps": [
+      "Quên `exit;` sau `header(\"Location: login.php\")` ở `info.php` → vẫn lộ nội dung trang bảo vệ!",
+      "Quên gọi `session_start()` trước khi đọc/xóa `$_SESSION` ở `logout.php`."
+    ]
+  },
+  {
+    "id": "es-06",
+    "category": "JavaScript, Form & DOM",
+    "title": "HTML Form + `script.js`: Máy tính 2 số (`+ - * /`), kiểm tra số thực & `alert(\"Lỗi dữ liệu\")`",
+    "source_ref": "HK1 2019-2020 (Bài 3) · Lab 02 Phần 2 Bài 2",
+    "priority": "Cực cao",
+    "points": "2.0đ",
+    "prompt": "Tạo trang `bai3.html` liên kết `script.js` thực hiện phép tính trên 2 số `a`, `b` (`<select>` chọn `+`, `-`, `*`, `/`), nút `Tính` và `Xoá`:\n- **3a**: Nhấn `Tính` thực hiện phép tính; nhấn `Xoá` đặt lại trạng thái ban đầu.\n- **3b**: Nếu cả 2 ô là số thực hợp lệ (và không chia cho 0) thì hiển thị dạng `Kết quả: 2 + 4 = 6`.\n- **3c**: Nếu dữ liệu không hợp lệ thì hiện hộp thoại `alert(\"Lỗi dữ liệu\")`.",
+    "rubric": [
+      "HTML Form đúng đủ 2 input `a`, `b`, thẻ `<select>` 4 `<option>`, nút `Tính` (`button`/`submit` có `preventDefault`) & `Xoá` (`reset`) — 0.75đ",
+      "Liên kết ngoài `<script src=\"script.js\"></script>` đúng — 0.25đ",
+      "Lấy giá trị, ép số (`Number`/`parseFloat`), kiểm tra rỗng / `isNaN()` / chia 0 → `alert(\"Lỗi dữ liệu\")` — 0.5đ",
+      "Tính đúng 4 phép tính và xuất vào DOM (`textContent`/`innerHTML`) — 0.5đ"
+    ],
+    "answer_code": "<!-- bai3.html -->\n<!DOCTYPE html>\n<html lang=\"vi\">\n<head><meta charset=\"UTF-8\"><title>Phép tính</title></head>\n<body>\n  <h3>Phép tính</h3>\n  <form id=\"calcForm\">\n    <p>Nhập số a: <input type=\"text\" id=\"numA\"></p>\n    <p>Nhập số b: <input type=\"text\" id=\"numB\"></p>\n    <p>Chọn phép tính:\n      <select id=\"op\">\n        <option value=\"+\">+</option>\n        <option value=\"-\">-</option>\n        <option value=\"*\">*</option>\n        <option value=\"/\">/</option>\n      </select>\n    </p>\n    <p><strong>Kết quả:</strong> <span id=\"result\"></span></p>\n    <button type=\"button\" onclick=\"tinh()\">Tính</button>\n    <button type=\"reset\" onclick=\"xoaKetQua()\">Xoá</button>\n  </form>\n  <script src=\"script.js\"></script>\n</body>\n</html>\n\n// script.js\nfunction tinh() {\n  const rawA = document.getElementById(\"numA\").value.trim();\n  const rawB = document.getElementById(\"numB\").value.trim();\n  const op = document.getElementById(\"op\").value;\n\n  const a = Number(rawA);\n  const b = Number(rawB);\n\n  if (rawA === \"\" || rawB === \"\" || isNaN(a) || isNaN(b) || (op === \"/\" && b === 0)) {\n    alert(\"Lỗi dữ liệu\");\n    return;\n  }\n\n  let res;\n  switch (op) {\n    case \"+\": res = a + b; break;\n    case \"-\": res = a - b; break;\n    case \"*\": res = a * b; break;\n    case \"/\": res = a / b; break;\n  }\n  document.getElementById(\"result\").textContent = `${a} ${op} ${b} = ${res}`;\n}\n\nfunction xoaKetQua() {\n  document.getElementById(\"result\").textContent = \"\";\n}",
+    "code_lang": "html",
+    "explanation": "- **Bẫy `isNaN(\"\")`!!** Trong JavaScript, `Number(\"\")` trả về **`0`** và `isNaN(\"\")` trả về **`false`**! Do đó BẮT BUỘC phải kiểm tra thêm **`rawA === \"\" || rawB === \"\"`**!\n- Dùng **`Number(rawA)`** chặt hơn `parseFloat(rawA)` vì `parseFloat(\"12abc\")` trả `12` (lọt lỗi!), còn `Number(\"12abc\")` trả `NaN` (bắt đúng lỗi!).\n- Dùng `type=\"button\"` (hoặc `event.preventDefault()` trên `submit`) để bấm `Tính` không làm trang web tự reload mất kết quả!",
+    "traps": [
+      "Quên kiểm tra chuỗi rỗng `rawA === \"\"` khiến ô trống bị hiểu thành số `0`.",
+      "Dùng `<button>` mặc định trong `<form>` (mặc định là `type=\"submit\"`!) khiến trang tự refresh mất kết quả vừa hiện.",
+      "Quên bắt trường hợp chia cho `0` (`op === \"/\" && b === 0`)."
+    ]
+  },
+  {
+    "id": "es-07",
+    "category": "JavaScript, Form & DOM",
+    "title": "Tìm số lớn nhất từ 3 ô nhập liệu theo thời gian thực (`oninput`)",
+    "source_ref": "HK2 2021-2022 (Bài 3)",
+    "priority": "Cao",
+    "points": "2.0đ",
+    "prompt": "Viết trang HTML + CSS + JavaScript gồm 3 ô `<input type=\"number\">` (Số #1, Số #2, Số #3). Mỗi khi người dùng thay đổi giá trị bất kỳ ô nào, tự động cập nhật số lớn nhất vào dòng `Kết quả:` (không cần bấm nút).",
+    "rubric": [
+      "3 ô `<input type=\"number\" id=... oninput=\"max_nums();\">` — 1.0đ",
+      "Lấy `.value`, xử lý trường hợp ô trống/chuyển số và gọi `Math.max(...)` — 1.0đ"
+    ],
+    "answer_code": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n  <meta charset=\"UTF-8\">\n  <style>\n    body { margin: 50px; font-family: Arial, sans-serif; }\n    h4 { margin: 10px 0 4px 0; }\n  </style>\n</head>\n<body>\n  <h3>Tìm số lớn nhất</h3>\n  <h4>Số #1</h4>\n  <input type=\"number\" id=\"so_1\" oninput=\"max_nums();\">\n  <h4>Số #2</h4>\n  <input type=\"number\" id=\"so_2\" oninput=\"max_nums();\">\n  <h4>Số #3</h4>\n  <input type=\"number\" id=\"so_3\" oninput=\"max_nums();\">\n  <p><strong>Kết quả: </strong><span id=\"result\"></span></p>\n\n  <script>\n    function max_nums() {\n      const vals = [\"so_1\", \"so_2\", \"so_3\"]\n        .map(id => document.getElementById(id).value.trim())\n        .filter(v => v !== \"\")\n        .map(Number);\n      document.getElementById(\"result\").textContent =\n        vals.length > 0 ? Math.max(...vals) : \"\";\n    }\n  </script>\n</body>\n</html>",
+    "code_lang": "html",
+    "explanation": "- Sự kiện **`oninput`** kích hoạt ngay lập tức mỗi khi gõ/thay đổi số (nhạy hơn `onchange` vốn chỉ chạy khi blur ra ngoài ô!).\n- Dùng `filter(v => v !== \"\")` để tránh lỗi tinh tế: nếu người dùng mới gõ `-5` ở ô 1 và ô 2 còn trống, `Math.max(\"-5\", \"\", \"\")` trong JS sẽ ép `\"\"` thành `0` và trả sai là `0` thay vì `-5`!",
+    "traps": [
+      "Trong đề gốc có lỗi typo `<h3>Tìm số lớn nhất</h1>` — khi viết bài nhớ đóng đúng **`</h3>`**!",
+      "Dùng `Math.max(s1, s2, s3)` trực tiếp khi có ô trống sẽ bị coi ô trống là `0` → sai với toàn số âm!"
+    ]
+  },
+  {
+    "id": "es-08",
+    "category": "JavaScript, Form & DOM",
+    "title": "To-Do List DOM Manipulation & Fetch API (Lab 02 & Thông báo CK)",
+    "source_ref": "Lab 02 Phần 2 Bài 1 · Thông báo thi cuối kỳ (DOM, AJAX, Fetch)",
+    "priority": "Cao",
+    "points": "Ôn trọng tâm Lab & Fetch",
+    "prompt": "Viết đoạn JavaScript:\n1. **To-Do List DOM**: Thêm `<li>` kèm nút `Xóa` (`createElement`, `appendChild`), click `<li>` gạch ngang hoàn thành (`classList.toggle`), click nút `Xóa` không kích hoạt gạch ngang (`stopPropagation`, `remove`).\n2. **Fetch API**: Gửi `GET` lấy danh sách JSON từ `/api/products.php` (có bắt lỗi HTTP `!res.ok`) và `POST` gửi JSON mới lên server.",
+    "rubric": [
+      "Dùng đúng `createElement`, `appendChild`, `classList.toggle`, `stopPropagation`, `remove`",
+      "Dùng `async/await` hoặc `.then()`, kiểm tra `if (!res.ok) throw new Error(...)`, `res.json()`",
+      "Khi `POST` JSON có đủ `method: 'POST'`, `headers: {'Content-Type': 'application/json'}`, `body: JSON.stringify(...)`"
+    ],
+    "answer_code": "// 1. To-Do List bằng DOM thuần (Lab 02)\nfunction addTask() {\n  const input = document.getElementById(\"taskInput\");\n  const text = input.value.trim();\n  if (!text) return;\n\n  const li = document.createElement(\"li\");\n  li.textContent = text + \" \";\n  li.addEventListener(\"click\", () => {\n    li.classList.toggle(\"completed\");\n  });\n\n  const delBtn = document.createElement(\"button\");\n  delBtn.textContent = \"Xóa\";\n  delBtn.addEventListener(\"click\", (event) => {\n    event.stopPropagation(); // chặn bubble lên li!\n    li.remove();\n  });\n\n  li.appendChild(delBtn);\n  document.getElementById(\"taskList\").appendChild(li);\n  input.value = \"\";\n}\n\n// 2. Fetch API GET & POST JSON (theo thông báo thi CK)\nasync function loadProducts() {\n  try {\n    const res = await fetch(\"/api/products.php\");\n    if (!res.ok) throw new Error(\"HTTP error: \" + res.status);\n    const data = await res.json();\n    console.log(data);\n  } catch (err) {\n    console.error(\"Lỗi tải dữ liệu:\", err);\n  }\n}\n\nasync function createProduct(product) {\n  const res = await fetch(\"/api/products.php\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify(product),\n  });\n  if (!res.ok) throw new Error(\"HTTP error: \" + res.status);\n  return await res.json();\n}",
+    "code_lang": "javascript",
+    "explanation": "- **To-Do List**: Dùng `textContent` (thay vì `innerHTML`) khi chèn nội dung user nhập giúp tránh luôn lỗ hổng **XSS**!\n- **Fetch API**: Nhớ `fetch()` **không tự reject** với mã `404`/`500`, nên luôn kiểm tra `if (!res.ok) throw ...` trước khi gọi `await res.json()`.",
+    "traps": [
+      "Quên `event.stopPropagation()` trên nút `Xóa` khiến sự kiện nổi bọt lên `<li>`.",
+      "Truyền thẳng object `body: product` thay vì `JSON.stringify(product)` trong `fetch()`."
+    ]
+  },
+  {
+    "id": "es-09",
+    "category": "HTML5 & CSS3 (Layout & Lỗi W3C)",
+    "title": "Dạng Bài 1 đề cũ: Tìm & sửa 4 lỗi W3C HTML5 / CSS3 phổ biến",
+    "source_ref": "HK1 2019-2020 · HK2 2019-2020 · HK2 2021-2022 · HK1 2022-2023",
+    "priority": "Cực cao",
+    "points": "1.0đ",
+    "prompt": "Tổng hợp các đoạn mã HTML5 bị lỗi điển hình nhất trong các đề thi 2019–2023. Hãy chỉ ra đủ **4 lỗi** trong đoạn mã sau và sửa lại đúng chuẩn W3C Validator:",
+    "code": "<!DOCTYPE html>\n<html>\n  <header>\n    <title>Trường ĐH Bách Khoa</title>\n    <link src=\"style.css\" type=\"text/css\" rel=\"stylesheet\" />\n    <style>.wrapper { bg-color: yellow; }</style>\n  </header>\n  <body>\n    <div class=\"wrapper\">\n      <h1>Khoa KH&amp;KT Máy Tính</h2>\n      <p><a href=\"https://cse.hcmut.edu.vn\" target=\"blank\">Trang chủ</a>\n    </div>\n    </p>\n  </body>\n</html>",
+    "code_lang": "html",
+    "rubric": [
+      "Chỉ ra đúng lỗi & cách sửa `<header>` → `<head>` (0.25đ)",
+      "Chỉ ra đúng lỗi `<link src=...>` → `<link href=...>` (0.25đ)",
+      "Chỉ ra đúng lỗi CSS `bg-color` / `bgcolor` → `background-color` (0.25đ)",
+      "Chỉ ra đúng lỗi lệch thẻ `<h1>...</h2>`, lồng chéo `<p><div></div></p>`, hoặc `target=\"blank\"` → `target=\"_blank\"` (mỗi ý 0.25đ)"
+    ],
+    "answer_code": "<!DOCTYPE html>\n<html lang=\"vi\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Trường ĐH Bách Khoa</title>\n    <link href=\"style.css\" type=\"text/css\" rel=\"stylesheet\">\n    <style>.wrapper { background-color: yellow; }</style>\n  </head>\n  <body>\n    <div class=\"wrapper\">\n      <h1>Khoa KH&amp;KT Máy Tính</h1>\n      <p><a href=\"https://cse.hcmut.edu.vn\" target=\"_blank\">Trang chủ</a></p>\n    </div>\n  </body>\n</html>",
+    "explanation": "Checklist **7 lỗi W3C ruột** của giảng viên HCMUT (luôn quét theo thứ tự này là trúng 100%!):\n1. **`<!DOCTYPE html>`** thừa khoảng trắng hoặc thiếu.\n2. **`<title>` / `<meta>` / `<link>`** đặt *ngoài* `<head>` hoặc đặt nhầm trong **`<header>`**.\n3. **`<link>`** viết sai `src=` (phải là **`href=`**) hoặc `type=\"stylesheet\"` (phải có **`rel=\"stylesheet\"`** và `type=\"text/css\"`).\n4. **Sai thuộc tính CSS**: `bg-color` / `bgcolor` (phải là **`background-color`**).\n5. **Lệch thẻ đóng**: `<h1>...</h2>`, `<li>...<li>` (thiếu `/`).\n6. **Lồng chéo thẻ (overlapping)**: `<div><p>...</div></p>` → đóng thẻ mở sau trước.\n7. **`target=\"blank\"`** thiếu gạch dưới (phải là **`target=\"_blank\"`**) và `<a href=\"...\">` (không có thẻ `<href>`!).",
+    "traps": [
+      "Lưu ý: `<a href=\"//cse.hcmut.edu.vn\">` là **protocol-relative URL hợp lệ**, KHÔNG phải lỗi!"
+    ]
+  },
+  {
+    "id": "es-10",
+    "category": "HTML5 & CSS3 (Layout & Lỗi W3C)",
+    "title": "Dạng Bài 4 đề cũ: Viết HTML5 + CSS3 Layout 2–3 cột căn giữa màn hình",
+    "source_ref": "HK1 2019-2020 (Bài 4) · HK2 2019-2020 (Bài 4) · CN 2021-2022 (Bài 3) · 2022-2023 (Bài 4)",
+    "priority": "Cực cao",
+    "points": "2.0–2.5đ",
+    "prompt": "Viết mã `bai4.html` và `style.css` dựng layout chuẩn theo đúng mẫu đề **HK1 2019–2020**:\n- Khung nội dung `.container` rộng `700px`, **căn giữa màn hình**.\n- Header: tiêu đề `<h1>` căn giữa + ảnh `banner.jpg` kích thước `700px × 200px`.\n- Thân gồm 2 cột: trái `200px` (`border-right: 1px solid black`) chứa menu `<ul>`, phải `500px` chứa tiêu đề `Mô hình đào tạo` và bảng `<table>` 3 cột (`Đại học`, `Sau đại học`, `CT Liên kết quốc tế`).",
+    "rubric": [
+      "HTML cấu trúc rõ ràng (`container`, `header`, `main`, `left`, `right`) & link file `style.css` đúng — 0.5–0.75đ",
+      "Viết đúng `<ul><li><a>` cho menu & `<img>` — 0.5đ",
+      "Viết đúng `<table><tr><th>/<td>` có `border` — 0.5đ",
+      "CSS căn giữa (`margin: 0 auto`), chia cột (`float: left` + `clear: both` HOẶC `display: flex`), `box-sizing: border-box` — 0.5–0.75đ"
+    ],
+    "answer_code": "<!-- bai4.html -->\n<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Bài 4 - Layout</title>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\">\n</head>\n<body>\n  <div class=\"container\">\n    <header class=\"header\">\n      <h1>Trường Đại Học Bách Khoa ĐHQG HCM</h1>\n      <img class=\"banner\" src=\"banner.jpg\" alt=\"Banner Bách Khoa\">\n    </header>\n    <div class=\"main\">\n      <nav class=\"col-left\">\n        <ul>\n          <li><a href=\"#\">Trang chủ</a></li>\n          <li><a href=\"#\">Giới thiệu</a></li>\n          <li><a href=\"#\">Tin tức</a></li>\n          <li><a href=\"#\">Liên hệ</a></li>\n        </ul>\n      </nav>\n      <section class=\"col-right\">\n        <h2>Mô hình đào tạo</h2>\n        <table border=\"1\">\n          <tr>\n            <th>Đại học</th>\n            <th>Sau đại học</th>\n            <th>CT Liên kết quốc tế</th>\n          </tr>\n          <tr>\n            <td>Website: www.aao.hcmut.edu.vn</td>\n            <td>Website: www.pgs.hcmut.edu.vn</td>\n            <td>Website: oisp.hcmut.edu.vn</td>\n          </tr>\n        </table>\n      </section>\n    </div>\n  </div>\n</body>\n</html>\n\n/* style.css (cách hiện đại Flexbox — sạch & không lo quên clear:both!) */\n* { box-sizing: border-box; }\n.container { width: 700px; margin: 0 auto; }\nh1, h2 { text-align: center; }\n.banner { width: 700px; height: 200px; display: block; }\n.main { display: flex; margin-top: 16px; }\n.col-left { width: 200px; border-right: 1px solid #000; padding-right: 12px; }\n.col-right { width: 500px; padding-left: 16px; }\n.col-right table { width: 100%; border-collapse: collapse; text-align: center; }\n\n/* (Hoặc cách float cổ điển trong đáp án cũ:\n   .col-left { width: 199px; float: left; border-right: 1px solid #000; }\n   .col-right { width: 500px; float: left; }\n   .main::after { content: ''; display: block; clear: both; } ) */",
+    "code_lang": "html",
+    "explanation": "- **Mẹo tính width không bị rớt cột**: nếu dùng `float` mà quên `box-sizing: border-box`, tổng `200px + 500px + 1px (border-right) = 701px > 700px` sẽ làm **cột phải bị rớt xuống dòng dưới**! (Đó là lý do đáp án gốc 2022 phải viết `498px + 2px border + 200px = 700px`!). Dùng `box-sizing: border-box;` hoặc **`display: flex;`** giải quyết triệt để lỗi này!\n- Đối với biến thể **top navbar** (CN 2021–2022): logo `float: left`, menu `float: right` với `li { display: inline-block; margin-left: 30px; }` (hoặc `.header { display: flex; justify-content: space-between; align-items: center; }`).",
+    "traps": [
+      "Quên `clear: both` sau các cột `float` khiến container/footer bị sụp chiều cao hoặc trôi lên trên.",
+      "Cộng thừa `border`/`padding` vượt quá `width` của `.container`."
+    ]
+  },
+  {
+    "id": "es-11",
+    "category": "HTML5 & CSS3 (Layout & Lỗi W3C)",
+    "title": "Viết tài liệu HTML5 kèm CSS Responsive (`@media` max-width: 768px)",
+    "source_ref": "HK2 2021-2022 (Bài 2) · HK2 2022-2023 (Bài 1)",
+    "priority": "Trung bình – Cao",
+    "points": "1.0đ",
+    "prompt": "Viết tài liệu HTML5 đầy đủ đáp ứng 4 yêu cầu:\n1. Khai báo `meta viewport` và font mặc định `Arial, sans-serif` cho toàn trang.\n2. Khi độ rộng màn hình `<= 768px`, màu nền `body` đổi thành màu đỏ (`red`).\n3. Tiêu đề `<h1>`, `<h2>` màu xanh dương (`blue`).\n4. Mỗi mục `<li>` có đường viền dưới dày `2px` màu vàng (`yellow`).",
+    "rubric": [
+      "Khung chuẩn `<!DOCTYPE html>`, `<meta charset=\"utf-8\">`, `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` — 0.25đ",
+      "`* { font-family: Arial, sans-serif; }` — 0.25đ",
+      "`@media only screen and (max-width: 768px) { body { background-color: red; } }` đặt **SAU** style `body` mặc định — 0.25đ",
+      "`h1, h2 { color: blue; }` và `li { border-bottom: 2px solid yellow; }` — 0.25đ"
+    ],
+    "answer_code": "<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Bài 2 - Responsive</title>\n  <style>\n    * { font-family: Arial, sans-serif; }\n    body { background-color: white; }\n    @media only screen and (max-width: 768px) {\n      body { background-color: red; }\n    }\n    h1, h2 { color: blue; }\n    li { border-bottom: 2px solid yellow; }\n  </style>\n</head>\n<body>\n  <h1>Bộ môn Hệ thống &amp; Mạng máy tính</h1>\n  <article id=\"teaching-list\">\n    <h2>Giảng dạy</h2>\n    <ul>\n      <li>Mạng máy tính</li>\n      <li>Hệ điều hành</li>\n      <li>Lập trình web</li>\n    </ul>\n  </article>\n</body>\n</html>",
+    "code_lang": "html",
+    "explanation": "Chú ý **2 điểm nhỏ rất dễ mất 0.25đ**:\n- Viết đúng **`&amp;`** thay cho dấu `&` trần bên trong nội dung HTML.\n- Đặt block **`@media`** **SAU** rule `body { background-color: white; }` để không bị ghi đè!",
+    "traps": [
+      "Quên `<meta name=\"viewport\" ...>` — nếu thiếu, trên điện thoại thực tế trình duyệt sẽ thu nhỏ trang kiểu desktop ~980px nên media query 768px không kích hoạt đúng.",
+      "Đặt `body { background-color: white; }` *sau* `@media` → nền trắng luôn thắng!"
+    ]
+  },
+  {
+    "id": "es-12",
+    "category": "Lý thuyết & Đọc code (Tự luận)",
+    "title": "So sánh phương thức `GET` và `POST` trong HTML Form, HTTP & PHP",
+    "source_ref": "HK1 2025-2026 (251F - Câu 32)",
+    "priority": "Cực cao",
+    "points": "1.5–2.0đ",
+    "prompt": "Giải thích sự khác biệt giữa phương thức **`GET`** và **`POST`** trong HTML Form. Nêu rõ khi nào nên dùng mỗi phương thức. Viết ví dụ minh họa ngắn ở góc độ **HTTP Request** và **PHP** cách dữ liệu được gửi và nhận.",
+    "rubric": [
+      "Phân biệt vị trí truyền dữ liệu (URL query string vs HTTP Request Body), hiển thị, giới hạn độ dài, bookmark/cache/idempotency — 0.75đ",
+      "Trường hợp nên dùng (`GET`: tìm kiếm, lọc, phân trang; `POST`: đăng nhập, đăng ký, upload file, CRUD ghi DB) — 0.5đ",
+      "Minh họa đúng HTTP Request (`GET /search.php?q=web` vs `POST /login.php` + body) và PHP (`$_GET['q']` vs `$_POST['user']`) — 0.75đ"
+    ],
+    "answer_code": "<!-- HTTP Request GET -->\nGET /search.php?q=ltw&page=1 HTTP/1.1\nHost: localhost\n\n<!-- HTTP Request POST -->\nPOST /login.php HTTP/1.1\nHost: localhost\nContent-Type: application/x-www-form-urlencoded\nContent-Length: 23\n\nusername=hai&pass=12345\n\n<?php\n// Nhận dữ liệu GET\n$q = $_GET[\"q\"] ?? \"\";\n// Nhận dữ liệu POST\n$user = $_POST[\"username\"] ?? \"\";\n$pass = $_POST[\"pass\"] ?? \"\";\n?>",
+    "code_lang": "php",
+    "explanation": "**Bảng so sánh nhanh để trình bày sạch đẹp trên giấy thi**:\n- **Nơi đặt dữ liệu**: `GET` nối vào **URL** sau dấu `?` (`?key=val&...`); `POST` nằm trong **HTTP Request Body**.\n- **Hiển thị & lưu lịch sử**: `GET` lộ trên thanh địa chỉ, bookmark được, lưu trong browser history/server log; `POST` không hiện trên URL, không bookmark được.\n- **Dung lượng & kiểu dữ liệu**: `GET` bị giới hạn độ dài URL (vài KB, chỉ ASCII/URL-encoded); `POST` dung lượng lớn hơn nhiều, **hỗ trợ upload file nhị phân** với `enctype=\"multipart/form-data\"`.\n- **Bản chất HTTP**: `GET` *an toàn/idempotent* (chỉ đọc dữ liệu, không làm thay đổi trạng thái server); `POST` dùng tạo/thay đổi dữ liệu.\n- **Lưu ý bảo mật quan trọng**: `POST` **KHÔNG tự động mã hóa** dữ liệu! Muốn bảo mật đường truyền cả GET lẫn POST đều bắt buộc dùng **HTTPS**!",
+    "traps": [
+      "Đừng viết '`POST` bảo mật vì dữ liệu được mã hóa' — sai! `POST` chỉ *ẩn khỏi URL*, ai sniff HTTP vẫn đọc được plaintext nếu không có **HTTPS**!"
+    ]
+  },
+  {
+    "id": "es-13",
+    "category": "Lý thuyết & Đọc code (Tự luận)",
+    "title": "Giải thích kiến trúc MVC (Model – View – Controller) trong phát triển Web",
+    "source_ref": "HK1 2025-2026 (251F - Câu 33) · Slide PHP-MVC.pdf",
+    "priority": "Cao",
+    "points": "1.5đ",
+    "prompt": "Giải thích kiến trúc **MVC (Model–View–Controller)** trong phát triển ứng dụng web. Mô tả rõ vai trò cụ thể của từng thành phần và vẽ/mô tả luồng xử lý một HTTP request (vd xem danh sách sách trong Slide `PHP-MVC.pdf`).",
+    "rubric": [
+      "Khái niệm tách biệt mối quan tâm (Separation of Concerns), dễ bảo trì/mở rộng/làm việc nhóm — 0.25đ",
+      "Vai trò **Model** (dữ liệu, nghiệp vụ, CSDL) — 0.35đ",
+      "Vai trò **View** (hiển thị giao diện presentation) — 0.35đ",
+      "Vai trò **Controller** (nhận request, điều phối Model ↔ View) + luồng xử lý — 0.55đ"
+    ],
+    "answer_code": "Cấu trúc thư mục mẫu (theo Slide PHP-MVC.pdf):\n├── index.php                  # Entry point: new Controller()->invoke()\n├── model/\n│   ├── Book.php               # Entity dữ liệu\n│   └── Model.php              # getBookList(), getBook($title) — truy vấn DB\n├── view/\n│   ├── booklist.php           # Hiển thị bảng danh sách sách\n│   └── viewbook.php           # Hiển thị chi tiết 1 cuốn sách\n└── controller/\n    └── Controller.php         # Điều phối: đọc $_GET['book'], gọi Model, include View\n\nLuồng xử lý:\nClient ──HTTP Request──▶ index.php ──▶ Controller\nController ──yêu cầu dữ liệu──▶ Model ──trả dữ liệu──▶ Controller\nController ──truyền dữ liệu──▶ View ──HTML response──▶ Client",
+    "code_lang": "text",
+    "explanation": "- **Model**: quản lý dữ liệu, quy tắc nghiệp vụ và toàn bộ thao tác CSDL (`SELECT`/`INSERT`/`UPDATE`/`DELETE`). Độc lập với giao diện HTML.\n- **View**: tầng trình bày (**presentation**), nhận dữ liệu từ Controller và render thành HTML/JSON trả về người dùng. Không chứa logic SQL hay nghiệp vụ phức tạp.\n- **Controller**: cầu nối điều phối trung gian, nhận input từ HTTP request (`$_GET`/`$_POST`), yêu cầu Model xử lý/lấy dữ liệu, sau đó chọn View phù hợp để trả response.\n- **Lợi ích**: tách biệt code giúp **frontend & backend làm song song**, dễ tái sử dụng Model/View, dễ kiểm thử và bảo trì.",
+    "traps": [
+      "Không nói View truy cập trực tiếp database để chạy SQL (vi phạm nguyên tắc MVC)."
+    ]
+  },
+  {
+    "id": "es-14",
+    "category": "Lý thuyết & Đọc code (Tự luận)",
+    "title": "Tổng hợp Bảng Trace nhanh các bẫy đọc code JS & PHP (2019–2023)",
+    "source_ref": "Tổng hợp Bài 3 (JS) & Bài 5 (PHP) các đề 2019–2023",
+    "priority": "Cao",
+    "points": "1.0–2.0đ (có thể ra cả MCQ lẫn Tự luận!)",
+    "prompt": "Ghi nhớ nhanh kết quả và nguyên nhân của **8 mẫu code bẫy kinh điển nhất** từng xuất hiện trong các đề thi HK1/HK2 2019–2023.",
+    "rubric": [
+      "Hiểu rõ cơ chế chứ không học vẹt số (vì đề thi có thể đổi hằng số/tên biến!)"
+    ],
+    "answer_code": "// === JAVASCRIPT TRAPS ===\n// 1. this.x vs closure x (HK2 2019-2020): -> 10 rồi 4\nvar x = \"10\";\nfunction f() { var x = \"4\"; console.log(this.x); function g(){ console.log(x); } g(); }\nf(); // this === window -> \"10\"; g() đọc lexical scope f -> \"4\"\n\n// 2. Sparse array (mọi năm!): -> 21\nvar arr = [1,2,,3,4,,]; arr[20] = 5; console.log(arr.length); // max_index + 1\n\n// 3. Switch thiếu break (2019-2020 & CN 2021-2022): fall-through cộng/nối xuyên xuống default\n// 4. reverse().slice(1).shift() (CN 2021-2022): [5..1] -> [1..5] -> [2..5] -> 2\n// 5. parseInt('0LTWeb') + 2019 (HK1 2022-2023): 0 + 2019 = 2019\n// 6. Regex /[^ht\\siT]/g (2 năm liên tiếp!): ^ trong [] là PHỦ ĐỊNH, phân biệt hoa/thường!\n\n// === PHP TRAPS ===\n// 7. session_destroy() (4 đề liên tiếp!): KHÔNG xóa $_SESSION trong request hiện tại!\n// 8. $a = true; $b = false; $truth = $a && $b; $pr = $a and $b;\n//    -> $truth = false, $pr = true (do '=' ưu tiên CAO hơn 'and'!)",
+    "code_lang": "javascript",
+    "explanation": "Trước khi đi thi, Hai đọc kỹ 8 dòng này:\n- **JS**: `this` khi gọi hàm thường = `window`; gán `this = obj` → **SyntaxError**; object gán/so sánh theo **tham chiếu**; `typeof [] === \"object\"`; `parseInt(\"12px\") === 12`, `parseInt(\"x12\") === NaN`; `a.sort()` mặc định xếp theo **chuỗi**!\n- **PHP**: tên biến **phân biệt hoa thường** (`$op2` ≠ `$Op2`), **tên key mảng cũng phân biệt hoa thường** (`\"hcm\"` ≠ `\"HCM\"`); `\"HCMUT_$c0047\"` đọc nhầm biến `$c0047`; key float `1.5` ép về `1`; **`empty(\"0\") === true`** và `++$bool` không tăng boolean `true`; **`strpos()` phân biệt hoa thường**, `stripos()` thì không; **`session_destroy()`** không xóa mảng `$_SESSION` hiện tại!",
+    "traps": [
+      "Nếu đề PHP/JS hỏi thêm **'giải thích tại sao'**: các đề 2022–2023 **trừ 50% điểm** nếu chỉ ghi mỗi output mà không giải thích!"
+    ]
+  },
+  {
+    "id": "es-15",
+    "category": "JavaScript, Form & DOM",
+    "title": "Validate Form Đăng ký thành viên bằng JS thuần (không dùng HTML5 validator)",
+    "source_ref": "Lab 02 Phần 2 Bài 3",
+    "priority": "Trung bình – Cao",
+    "points": "Ôn bổ sung từ Lab 02",
+    "prompt": "Viết hàm JavaScript `validateRegister(event)` kiểm tra form đăng ký (không dùng thuộc tính `required`/`minlength` của HTML5):\n- `firstName`, `lastName`: độ dài 2–30 ký tự.\n- `email`: đúng định dạng `<sth>@<sth>.<sth>`.\n- `password`: độ dài 2–30 ký tự.\n- `terms`: checkbox đồng ý điều khoản phải được tích.\nNếu hợp lệ hiển thị `Complete!`, nếu sai hiển thị danh sách lỗi.",
+    "rubric": [
+      "Dùng `event.preventDefault()` chặn gửi form mặc định khi validate lỗi",
+      "Lấy `.value.trim()` cho text, `.checked` cho checkbox",
+      "Regex email cơ bản `/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/`",
+      "Gom mảng `errors[]` và hiển thị rõ ràng; hợp lệ thì hiện `Complete!`"
+    ],
+    "answer_code": "<form id=\"regForm\" novalidate onsubmit=\"validateRegister(event)\">\n  <input type=\"text\" id=\"firstName\" placeholder=\"First name\">\n  <input type=\"text\" id=\"lastName\" placeholder=\"Last name\">\n  <input type=\"text\" id=\"email\" placeholder=\"Email\">\n  <input type=\"password\" id=\"password\" placeholder=\"Password\">\n  <label><input type=\"checkbox\" id=\"terms\"> Đồng ý điều khoản</label>\n  <button type=\"submit\">Submit</button>\n  <button type=\"reset\">Reset</button>\n  <div id=\"msg\"></div>\n</form>\n\n<script>\nfunction validateRegister(event) {\n  event.preventDefault();\n  const fn = document.getElementById(\"firstName\").value.trim();\n  const ln = document.getElementById(\"lastName\").value.trim();\n  const em = document.getElementById(\"email\").value.trim();\n  const pw = document.getElementById(\"password\").value;\n  const ok = document.getElementById(\"terms\").checked;\n\n  const errors = [];\n  if (fn.length < 2 || fn.length > 30) errors.push(\"First name phải từ 2–30 ký tự\");\n  if (ln.length < 2 || ln.length > 30) errors.push(\"Last name phải từ 2–30 ký tự\");\n  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em)) errors.push(\"Email không đúng định dạng\");\n  if (pw.length < 2 || pw.length > 30) errors.push(\"Password phải từ 2–30 ký tự\");\n  if (!ok) errors.push(\"Bạn phải đồng ý điều khoản\");\n\n  const msg = document.getElementById(\"msg\");\n  msg.textContent = errors.length ? errors.join(\" | \") : \"Complete!\";\n}\n</script>",
+    "code_lang": "html",
+    "explanation": "- Thêm thuộc tính **`novalidate`** trên `<form>` để tắt popup validate mặc định của HTML5.\n- Nhớ dùng **`.checked`** (kiểu boolean) cho checkbox/radio, **không** dùng `.value` để kiểm tra đã tích hay chưa!",
+    "traps": [
+      "Quên `event.preventDefault()` khiến form tự reload ngay sau khi báo lỗi.",
+      "Dùng `document.getElementById('terms').value` (luôn trả `'on'` dù chưa tích!) thay vì **`.checked`**."
+    ]
+  },
+  {
+    "id": "es-16",
+    "category": "PHP & MySQL (Viết code)",
+    "title": "PHP File I/O (`tasks.txt`) & Bảng cửu chương 7×7 (Lab 03 Phần 1)",
+    "source_ref": "Lab 03 Phần 1 Bài 4 & Bài 5",
+    "priority": "Trung bình",
+    "points": "Ôn bổ sung từ Lab 03",
+    "prompt": "1. Dùng 2 vòng lặp lồng nhau xuất bảng HTML `7 × 7` với ô hàng `i` cột `j` có giá trị `i * j`.\n2. Viết logic đọc/thêm/xóa công việc lưu trong file **`tasks.txt`** (mỗi dòng 1 task).",
+    "rubric": [
+      "2 vòng `for` từ `1` đến `7` xuất `<table><tr><td>($i * $j)</td></tr></table>`",
+      "`file_exists()`, `file_get_contents()`, `explode(\"\\n\", ...)`, `array_push()`, `array_splice()`, `implode(\"\\n\", ...)`, `file_put_contents()`",
+      "Làm sạch đầu vào bằng `trim()` + escape `htmlspecialchars()`"
+    ],
+    "answer_code": "<?php\n// 1. Bảng cửu chương 7x7\necho \"<table border='1' cellpadding='6'>\";\nfor ($i = 1; $i <= 7; $i++) {\n  echo \"<tr>\";\n  for ($j = 1; $j <= 7; $j++) {\n    echo \"<td>\" . ($i * $j) . \"</td>\";\n  }\n  echo \"</tr>\";\n}\necho \"</table>\";\n\n// 2. To-Do List lưu bằng tasks.txt (Lab 03)\n$file = \"tasks.txt\";\nif (!file_exists($file)) {\n  file_put_contents($file, \"\");\n}\n$content = trim(file_get_contents($file));\n$tasks = ($content === \"\") ? [] : explode(\"\\n\", $content);\n\n// Thêm công việc (POST)\nif (isset($_POST[\"new_task\"])) {\n  $task = trim($_POST[\"new_task\"]);\n  if ($task !== \"\") {\n    array_push($tasks, $task);\n    file_put_contents($file, implode(\"\\n\", $tasks));\n  }\n}\n\n// Xóa công việc (GET ?action=delete&id=X)\nif (isset($_GET[\"action\"], $_GET[\"id\"]) && $_GET[\"action\"] === \"delete\" && is_numeric($_GET[\"id\"])) {\n  $idx = (int)$_GET[\"id\"];\n  if ($idx >= 0 && $idx < count($tasks)) {\n    array_splice($tasks, $idx, 1);\n    file_put_contents($file, implode(\"\\n\", $tasks));\n  }\n}\n?>",
+    "code_lang": "php",
+    "explanation": "- Điểm tinh tế khi đọc file rỗng: nếu viết `explode(\"\\n\", \"\")` trực tiếp, PHP sẽ trả về mảng `[0 => \"\"]` (1 phần tử rỗng giả!). Do đó luôn viết `($content === \"\") ? [] : explode(\"\\n\", $content)`.\n- Luôn escape bằng `htmlspecialchars()` **khi xuất ra HTML** để tránh lưu chuỗi bị double-escape (`&amp;amp;`) trong file text.",
+    "traps": [
+      "Dùng `unset($tasks[$idx])` thay vì `array_splice($tasks, $idx, 1)` — `unset` giữ lỗ hổng chỉ số mảng!"
+    ]
+  }
+]

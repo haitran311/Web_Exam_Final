@@ -1,0 +1,1253 @@
+[
+  {
+    "id": "ch0-e01",
+    "chapter": "ch0",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q26)",
+    "difficulty": "Cơ bản",
+    "question": "Trong ngữ cảnh thiết kế web, mockup là gì?",
+    "options": {
+      "A": "Một phiên bản đang chạy thật của website",
+      "B": "Một nguyên mẫu (prototype) website đầy đủ chức năng tương tác",
+      "C": "Một bản biểu diễn trực quan tĩnh của thiết kế website (bố cục, nội dung, màu sắc, chức năng dự kiến...)",
+      "D": "Một phương pháp kiểm thử thông qua tương tác trực tiếp với người dùng"
+    },
+    "correct": "C",
+    "explanation_correct": "Mockup là bản mô phỏng giao diện **tĩnh** (static visual representation) có độ chi tiết cao (màu sắc, font, bố cục, nội dung mẫu), giúp thống nhất giao diện trước khi lập trình thật.",
+    "explanations_wrong": {
+      "A": "Sai — phiên bản đang chạy thật là sản phẩm đã triển khai (production/live website), không phải mockup.",
+      "B": "Sai — bản mẫu có thể nhấn/tương tác và mô phỏng luồng chức năng là **prototype**, không phải mockup tĩnh.",
+      "D": "Sai — phương pháp kiểm thử qua tương tác người dùng là **usability testing** (kiểm thử khả dụng)."
+    },
+    "tip": "Phân biệt nhanh: Wireframe (phác thảo khung nét) → Mockup (giao diện tĩnh đầy đủ màu sắc) → Prototype (bản mẫu tương tác)."
+  },
+  {
+    "id": "ch0-e02",
+    "chapter": "ch0",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q27)",
+    "difficulty": "Cơ bản",
+    "question": "Relative URI (đường dẫn tương đối) được dùng để làm gì?",
+    "options": {
+      "A": "Tham chiếu đến tài nguyên nằm trên một máy chủ hoặc tên miền hoàn toàn khác",
+      "B": "Tham chiếu đến tài nguyên dựa trên vị trí hoặc thư mục của tập tin hiện tại",
+      "C": "Định nghĩa đường dẫn cố định luôn bắt đầu bằng giao thức và tên miền gốc",
+      "D": "Kết nối bảo mật đến một API gateway bên ngoài"
+    },
+    "correct": "B",
+    "explanation_correct": "Relative URI không ghi lại scheme và domain, trình duyệt sẽ ghép đường dẫn đó với **thư mục chứa file hiện tại** (ví dụ `images/logo.png`, `../index.html`, `./pub.html`).",
+    "explanations_wrong": {
+      "A": "Sai — tham chiếu đến server/domain khác bắt buộc phải dùng **Absolute URI** (ví dụ `https://other.com/page`).",
+      "C": "Sai — mô tả này chính là định nghĩa của **Absolute URI** đầy đủ (hoặc gần giống root-relative URL nếu bắt đầu bằng `/`).",
+      "D": "Sai — kết nối bảo mật tới API gateway liên quan đến HTTPS/OAuth/API key, không phải khái niệm Relative URI."
+    }
+  },
+  {
+    "id": "ch0-g01",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Cơ bản",
+    "question": "Ai là người đề xuất hệ thống World Wide Web (WWW) tại CERN năm 1989?",
+    "options": {
+      "A": "Brendan Eich",
+      "B": "Rasmus Lerdorf",
+      "C": "Tim Berners-Lee",
+      "D": "Vint Cerf"
+    },
+    "correct": "C",
+    "explanation_correct": "Tim Berners-Lee đề xuất WWW năm 1989 tại CERN sử dụng hyperlinks, phát triển trình duyệt đầu tiên năm 1990 và web server đầu tiên năm 1991. Ông cũng dẫn dắt tổ chức W3C.",
+    "explanations_wrong": {
+      "A": "Sai — Brendan Eich là người sáng tạo ra ngôn ngữ **JavaScript** năm 1995.",
+      "B": "Sai — Rasmus Lerdorf là cha đẻ của ngôn ngữ **PHP** năm 1994.",
+      "D": "Sai — Vint Cerf (cùng Bob Kahn) nổi tiếng với thiết kế bộ giao thức **TCP/IP** cho Internet, không phải WWW."
+    }
+  },
+  {
+    "id": "ch0-g02",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Trung bình",
+    "question": "Trong định dạng chuẩn của URL `<scheme>://<server-domain-name>/<pathname>`, thành phần `<scheme>` cho biết điều gì?",
+    "options": {
+      "A": "Tên máy chủ lưu trữ tài nguyên",
+      "B": "Giao thức (protocol) được sử dụng để truy xuất tài nguyên",
+      "C": "Đường dẫn thư mục con chứa file trên máy chủ",
+      "D": "Định dạng MIME của trang web trả về"
+    },
+    "correct": "B",
+    "explanation_correct": "`<scheme>` xác định **giao thức** mà client sử dụng (ví dụ `http`, `https`, `ftp`, `file`).",
+    "explanations_wrong": {
+      "A": "Sai — tên máy chủ được biểu diễn bởi `<server-domain-name>` (ví dụ `cse.hcmut.edu.vn`).",
+      "C": "Sai — vị trí file trên máy chủ được biểu diễn bởi `<pathname>` (ví dụ `/site/vi/Category`).",
+      "D": "Sai — định dạng MIME (như `text/html`) nằm trong HTTP header `Content-Type`, không nằm ở `<scheme>`."
+    }
+  },
+  {
+    "id": "ch0-g03",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Trung bình",
+    "question": "Khi người dùng nhấp vào một hyperlink `http://example.com/about`, trình tự các bước xảy ra ở tầng mạng là gì?",
+    "options": {
+      "A": "Mở kết nối TCP cổng 80 → Hỏi DNS lấy IP → Hiển thị HTML → Server gửi file",
+      "B": "Tách domain → Hỏi DNS lấy địa chỉ IP → Mở kết nối TCP tới cổng 80 và gửi HTTP request → Nhận phản hồi và hiển thị",
+      "C": "Tách domain → Gửi HTTP request qua FTP → Đóng trình duyệt → Nhận IP từ DNS",
+      "D": "Hỏi W3C xác thực URL → Mở kết nối MySQL → Tải file qua cổng 21"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 0 (trang 18): tách domain từ URL → truy vấn **DNS** để đổi domain thành địa chỉ IP → mở kết nối **TCP** tới cổng 80 (HTTP) / 443 (HTTPS) và gửi request → server gửi file về → trình duyệt hiển thị.",
+    "explanations_wrong": {
+      "A": "Sai — không thể mở kết nối TCP trước khi có địa chỉ IP từ DNS, và cũng không thể hiển thị trước khi nhận file.",
+      "C": "Sai — HTTP không chạy qua FTP, và việc phân giải DNS luôn phải xảy ra trước khi gửi request.",
+      "D": "Sai — W3C không kiểm duyệt mọi request thời gian thực, và cổng 21 là FTP chứ không phải HTTP."
+    }
+  },
+  {
+    "id": "ch0-g04",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu nào sau đây là ĐÚNG về tính 'stateless' (phi trạng thái) của giao thức HTTP?",
+    "options": {
+      "A": "Server tự động ghi nhớ lịch sử duyệt web của từng người dùng giữa các HTTP request",
+      "B": "Mỗi HTTP request độc lập và server không tự biết request mới có đến từ cùng một người dùng với request trước hay không",
+      "C": "HTTP/1.1 có persistent connection nên đã loại bỏ hoàn toàn nhu cầu sử dụng Cookie và Session",
+      "D": "HTTP chỉ có thể truyền tải văn bản thuần, không truyền được hình ảnh"
+    },
+    "correct": "B",
+    "explanation_correct": "HTTP vốn là giao thức **stateless** — server không tự lưu thông tin phiên giữa các request. Vì vậy ta mới cần **Cookies** hoặc **Sessions** để duy trì trạng thái (như đăng nhập, giỏ hàng).",
+    "explanations_wrong": {
+      "A": "Sai — đây là mô tả của giao thức *stateful*, trái ngược hoàn toàn với HTTP.",
+      "C": "Sai — HTTP/1.1 persistent connection chỉ giữ lại kết nối TCP để giảm độ trễ truyền nhiều tài nguyên, chứ không định danh người dùng quay lại (hơn nữa IP có thể bị cấp lại).",
+      "D": "Sai — HTTP truyền được mọi dữ liệu nhị phân (ảnh, video, JSON, PDF...) thông qua `Content-Type` MIME."
+    }
+  },
+  {
+    "id": "ch0-g05",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Cơ bản",
+    "question": "Phần mềm nào sau đây là một **Web Server**, KHÔNG phải Web Browser?",
+    "options": {
+      "A": "Google Chrome",
+      "B": "Safari",
+      "C": "Nginx",
+      "D": "Mozilla Firefox"
+    },
+    "correct": "C",
+    "explanation_correct": "**Nginx** (cùng với Apache, IIS) là ứng dụng Web Server chạy ở phía máy chủ để nhận HTTP request, đọc tài nguyên hoặc chuyển xử lý backend rồi trả response về client.",
+    "explanations_wrong": {
+      "A": "Sai — Google Chrome là trình duyệt web (client).",
+      "B": "Sai — Safari là trình duyệt web (client).",
+      "D": "Sai — Mozilla Firefox là trình duyệt web (client)."
+    }
+  },
+  {
+    "id": "ch0-g06",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Cơ bản",
+    "question": "Cổng mặc định (default port) của giao thức HTTP và HTTPS lần lượt là?",
+    "options": {
+      "A": "21 và 22",
+      "B": "80 và 443",
+      "C": "25 và 110",
+      "D": "8080 và 3306"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 0 và Web Security: HTTP mặc định chạy ở cổng **80**, còn HTTPS (SSL/TLS) chạy ở cổng **443**.",
+    "explanations_wrong": {
+      "A": "Sai — cổng 21 là FTP, cổng 22 là SSH.",
+      "C": "Sai — cổng 25 là SMTP, cổng 110 là POP3 (dịch vụ email).",
+      "D": "Sai — 8080 chỉ là cổng thay thế phổ biến khi dev; 3306 là cổng mặc định của MySQL."
+    }
+  },
+  {
+    "id": "ch0-g07",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Trung bình",
+    "question": "Tổ chức quốc tế nào chịu trách nhiệm xây dựng và phát triển các chuẩn Web (như HTML, CSS, DOM)?",
+    "options": {
+      "A": "W3C (World Wide Web Consortium)",
+      "B": "MySQL AB",
+      "C": "ARPA",
+      "D": "CERN"
+    },
+    "correct": "A",
+    "explanation_correct": "**W3C** (World Wide Web Consortium) là tổ chức quốc tế do Tim Berners-Lee dẫn dắt, ban hành các khuyến nghị/chuẩn Web như HTML, CSS, DOM, XML...",
+    "explanations_wrong": {
+      "B": "Sai — MySQL AB là công ty từng phát triển hệ quản trị CSDL MySQL (sau thuộc Oracle).",
+      "C": "Sai — ARPA là cơ quan tài trợ nghiên cứu ARPANET/Internet từ thập niên 1960.",
+      "D": "Sai — CERN là trung tâm nghiên cứu hạt nhân nơi WWW được đề xuất lần đầu, không phải cơ quan ban hành chuẩn Web."
+    }
+  },
+  {
+    "id": "ch0-g08",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch0",
+    "difficulty": "Trung bình",
+    "question": "Bộ giao thức nền tảng giúp các máy tính giao tiếp với nhau trên Internet là gì?",
+    "options": {
+      "A": "SMTP/IMAP",
+      "B": "TCP/IP",
+      "C": "HTML/CSS",
+      "D": "XML/JSON"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 0 (trang 7), bộ giao thức truyền thông nền tảng của Internet là **TCP/IP** (Transmission Control Protocol / Internet Protocol).",
+    "explanations_wrong": {
+      "A": "Sai — SMTP và IMAP chỉ là các giao thức tầng ứng dụng phục vụ gửi/nhận email.",
+      "C": "Sai — HTML và CSS là ngôn ngữ đánh dấu và định dạng trang web, không phải giao thức mạng.",
+      "D": "Sai — XML và JSON là định dạng trao đổi dữ liệu."
+    }
+  },
+  {
+    "id": "ch1-e01",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q1) & HK1 2021-2022 (211 - Q2)",
+    "difficulty": "Cơ bản",
+    "question": "Để upload một tập tin (file) sử dụng HTML Form, ta phải dùng phần tử `<form>` kèm thuộc tính `enctype` có giá trị nào?",
+    "options": {
+      "A": "text/file",
+      "B": "multimedia/form-data",
+      "C": "text",
+      "D": "multipart/form-data"
+    },
+    "correct": "D",
+    "explanation_correct": "Khi form có `<input type=\"file\">`, bắt buộc phải đặt `method=\"POST\"` và **`enctype=\"multipart/form-data\"`** để dữ liệu nhị phân của file được đóng gói thành nhiều phần (multipart) gửi lên server.",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại giá trị `enctype=\"text/file\"` trong chuẩn HTML.",
+      "B": "Sai — bẫy chữ 'multimedia' thay cho 'multipart'; giá trị chuẩn là `multipart/form-data`.",
+      "C": "Sai — giá trị `text` không hợp lệ (chỉ có `text/plain`, và kiểu này không upload file nhị phân được)."
+    },
+    "tip": "Nhớ 3 giá trị enctype hợp lệ của HTML `<form>`: `application/x-www-form-urlencoded` (mặc định), `multipart/form-data` (upload file), `text/plain`."
+  },
+  {
+    "id": "ch1-e02",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q2) & HK2 2020-2021 (Q50)",
+    "difficulty": "Cơ bản",
+    "question": "Trong tài liệu HTML, cho liên kết bên dưới. Phát biểu nào ĐÚNG khi người dùng nhấp vào liên kết này?",
+    "code": "<a href=\"index.html\" target=\"_blank\" id=\"target\">Liên kết</a>",
+    "code_lang": "html",
+    "options": {
+      "A": "Tài liệu liên kết được mở ra trong cửa sổ cha",
+      "B": "Tài liệu liên kết được mở ra trong một tab mới (hoặc cửa sổ mới)",
+      "C": "Tài liệu liên kết được mở ra trong tab hiện tại",
+      "D": "Tài liệu liên kết được mở ra trong phần tử iframe có id là target"
+    },
+    "correct": "B",
+    "explanation_correct": "Giá trị `target=\"_blank\"` (có dấu gạch dưới `_`) chỉ định trình duyệt mở tài liệu `index.html` trong một **tab mới hoặc cửa sổ mới**.",
+    "explanations_wrong": {
+      "A": "Sai — mở trong cửa sổ/frame cha là giá trị `target=\"_parent\"`.",
+      "C": "Sai — mở trong tab hiện tại là giá trị mặc định `target=\"_self\"`.",
+      "D": "Sai — thuộc tính `id=\"target\"` chỉ là định danh phần tử `<a>`, không liên quan đến `target=\"_blank\"` (muốn mở trong iframe phải đặt `name` của iframe và trỏ `target` vào `name` đó)."
+    }
+  },
+  {
+    "id": "ch1-e03",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q19) & HK1 2021-2022 (211 - Q40) & HK2 2020-2021 (Q37)",
+    "difficulty": "Cơ bản",
+    "question": "Loại phương thức (method) nào của HTML Form nối dữ liệu người dùng vào địa chỉ URL, cách địa chỉ trang web bằng dấu chấm hỏi (`?`)?",
+    "options": {
+      "A": "PUT",
+      "B": "GET",
+      "C": "POST",
+      "D": "GET và PUT"
+    },
+    "correct": "B",
+    "explanation_correct": "Phương thức **`GET`** mã hóa dữ liệu form thành query string và gắn vào cuối URL sau dấu `?`, ví dụ `welcome.php?name=jo&age=39`.",
+    "explanations_wrong": {
+      "A": "Sai — HTML `<form>` chuẩn chỉ hỗ trợ `GET` và `POST` (và `dialog`), không hỗ trợ `PUT` trực tiếp.",
+      "C": "Sai — **`POST`** đặt dữ liệu trong phần **HTTP Request Body**, không hiển thị trên URL.",
+      "D": "Sai — vì `PUT` không nối dữ liệu kiểu HTML form lên query string."
+    }
+  },
+  {
+    "id": "ch1-e04",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q24)",
+    "difficulty": "Cơ bản",
+    "question": "Thuộc tính HTML nào được sử dụng để gộp ô theo chiều **ngang** qua nhiều cột trong bảng (`<table>`)?",
+    "options": {
+      "A": "rowspan",
+      "B": "colspan",
+      "C": "merge-col",
+      "D": "span-width"
+    },
+    "correct": "B",
+    "explanation_correct": "**`colspan`** (column span) gộp 1 ô `<td>`/`<th>` kéo dài sang nhiều **cột** theo chiều ngang (ví dụ `<td colspan=\"2\">`).",
+    "explanations_wrong": {
+      "A": "Sai — `rowspan` gộp ô theo chiều **dọc** qua nhiều **hàng (rows)**.",
+      "C": "Sai — `merge-col` không phải thuộc tính HTML hợp lệ.",
+      "D": "Sai — `span-width` không tồn tại trong HTML."
+    }
+  },
+  {
+    "id": "ch1-e05",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q7)",
+    "difficulty": "Cơ bản",
+    "question": "Trong HTML5, thuộc tính `alt` của phần tử `<img>` định nghĩa văn bản sẽ được hiển thị khi nào?",
+    "options": {
+      "A": "Hình ảnh không được chia sẻ",
+      "B": "Hình ảnh không được hiển thị (tải lỗi hoặc người dùng tắt ảnh)",
+      "C": "Hình ảnh được chia sẻ",
+      "D": "Hình ảnh được hiển thị bình thường"
+    },
+    "correct": "B",
+    "explanation_correct": "`alt` (alternative text) cung cấp văn bản thay thế khi **hình ảnh không thể tải/hiển thị**, đồng thời giúp trình đọc màn hình (accessibility) và Google Bot hiểu nội dung ảnh (SEO).",
+    "explanations_wrong": {
+      "A": "Sai — HTML `<img>` không có khái niệm trạng thái 'chia sẻ' ảnh.",
+      "C": "Sai — tương tự A, không liên quan đến chia sẻ ảnh.",
+      "D": "Sai — khi ảnh hiển thị bình thường, trình duyệt hiện ảnh chứ không hiện chữ `alt` (chú thích khi rê chuột là thuộc tính `title`)."
+    }
+  },
+  {
+    "id": "ch1-e06",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q1)",
+    "difficulty": "Trung bình",
+    "question": "Trong CSS3, phần tử `<img>` có giá trị thuộc tính `display` mặc định là?",
+    "options": {
+      "A": "block",
+      "B": "flex",
+      "C": "inline-block",
+      "D": "inline"
+    },
+    "correct": "D",
+    "explanation_correct": "Theo chuẩn HTML/CSS và đáp án đề thi HK1 2021–2022 (211), `<img>` có giá trị `display` mặc định là **`inline`** (dù nó là *replaced element* nên trình duyệt vẫn cho phép thiết lập `width` và `height`).",
+    "explanations_wrong": {
+      "A": "Sai — `<img>` không tự động xuống dòng như `<div>` hay `<p>` (`block`).",
+      "B": "Sai — `flex` không bao giờ là giá trị `display` mặc định của bất kỳ thẻ HTML nào.",
+      "C": "Sai — đây là **bẫy rất nhiều bạn nhầm!** Vì `<img>` chỉnh được `width/height` nên nhiều người tưởng nó là `inline-block`, nhưng trong User Agent stylesheet chuẩn `<img>` là `display: inline` (replaced element)."
+    },
+    "tip": "Bẫy kinh điển của đề 211 Q1: cả `<img>` và `<em>` đều có `display` mặc định là `inline`!"
+  },
+  {
+    "id": "ch1-e07",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q14)",
+    "difficulty": "Cơ bản",
+    "question": "Trong HTML5, phần tử `<em>` có kiểu hiển thị (`display`) mặc định là?",
+    "options": {
+      "A": "inline-block",
+      "B": "flex",
+      "C": "block",
+      "D": "inline"
+    },
+    "correct": "D",
+    "explanation_correct": "`<em>` (emphasis — nhấn mạnh, thường in nghiêng) là thẻ định dạng văn bản nội dòng nên có `display` mặc định là **`inline`**.",
+    "explanations_wrong": {
+      "A": "Sai — `inline-block` không phải kiểu mặc định của `<em>`.",
+      "B": "Sai — không có thẻ HTML nào mặc định là `flex`.",
+      "C": "Sai — thẻ `<em>` không xuống dòng mới trước/sau như thẻ `block` (`<p>`, `<div>`)."
+    }
+  },
+  {
+    "id": "ch1-e08",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q44) & HK2 2020-2021 (Q15)",
+    "difficulty": "Cơ bản",
+    "question": "Trong tài liệu HTML, các liên kết `<a>` ở trạng thái đã viếng thăm (`:visited`) có màu chữ mặc định là?",
+    "options": {
+      "A": "Đen (#000000)",
+      "B": "Xanh dương (#0000FF)",
+      "C": "Đỏ (#FF0000)",
+      "D": "Tím (#660099)"
+    },
+    "correct": "D",
+    "explanation_correct": "Màu mặc định của thẻ `<a>` trên trình duyệt: chưa thăm (`:link`) màu xanh dương `#0000FF`, **đã thăm (`:visited`) màu tím** (đề ghi `#660099`), đang nhấn (`:active`) màu đỏ `#FF0000`.",
+    "explanations_wrong": {
+      "A": "Sai — màu đen là màu văn bản thường, không phải liên kết.",
+      "B": "Sai — `#0000FF` (xanh dương) là trạng thái **chưa viếng thăm (`:link`)**.",
+      "C": "Sai — `#FF0000` (đỏ) là trạng thái **đang nhấn giữ chuột (`:active`)**."
+    }
+  },
+  {
+    "id": "ch1-e09",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q9)",
+    "difficulty": "Cơ bản",
+    "question": "Chọn cách khai báo đúng nhất trong HTML5 để tạo liên kết gửi địa chỉ e-mail?",
+    "options": {
+      "A": "<mail>example@email.com</mail>",
+      "B": "<a href=\"example@email.com\">example@email.com</a>",
+      "C": "<href=\"mailto:example@email.com\">",
+      "D": "<a href=\"mailto:example@email.com\">example@email.com</a>"
+    },
+    "correct": "D",
+    "explanation_correct": "Liên kết email dùng thẻ `<a>` với thuộc tính `href` bắt đầu bằng scheme **`mailto:`**.",
+    "explanations_wrong": {
+      "A": "Sai — không có thẻ `<mail>` trong chuẩn HTML5.",
+      "B": "Sai — thiếu tiền tố `mailto:`, trình duyệt sẽ hiểu đây là **đường dẫn file tương đối** tên `example@email.com` trên cùng server!",
+      "C": "Sai — sai cú pháp hoàn toàn, `href` là thuộc tính của thẻ `<a>`, không phải tên thẻ."
+    }
+  },
+  {
+    "id": "ch1-e10",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q12)",
+    "difficulty": "Cơ bản",
+    "question": "Các thẻ HTML nào sau đây được sử dụng để tạo phần tử danh sách đổ xuống (drop-down list)?",
+    "options": {
+      "A": "<input type=\"select\">",
+      "B": "<select> và <option>",
+      "C": "<datalist> và <option>",
+      "D": "<list> và <option>"
+    },
+    "correct": "B",
+    "explanation_correct": "Cặp thẻ chuẩn để tạo menu thả xuống (drop-down list) là **`<select>`** chứa các phần tử **`<option>`**.",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại `<input type=\"select\">` trong HTML.",
+      "C": "Sai — `<datalist>` chỉ tạo danh sách **gợi ý tự động hoàn thành (autocomplete)** đi kèm `<input list=\"...\">`, không phải drop-down list chuẩn.",
+      "D": "Sai — không có thẻ `<list>` trong HTML."
+    }
+  },
+  {
+    "id": "ch1-e11",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q13) & HK2 2020-2021 (Q47)",
+    "difficulty": "Cơ bản",
+    "question": "Thuộc tính trong các phần tử HTML5 dùng để định nghĩa CSS inline là?",
+    "options": {
+      "A": "type",
+      "B": "define",
+      "C": "link",
+      "D": "style"
+    },
+    "correct": "D",
+    "explanation_correct": "Thuộc tính toàn cục **`style`** dùng để viết quy tắc CSS inline trực tiếp trong thẻ mở, ví dụ `<p style=\"color: red;\">`.",
+    "explanations_wrong": {
+      "A": "Sai — `type` dùng để khai báo loại dữ liệu/MIME (như `<input type=\"text\">`, `<style type=\"text/css\">`).",
+      "B": "Sai — không có thuộc tính `define` trong HTML.",
+      "C": "Sai — `<link>` là **thẻ** dùng để nhúng file CSS ngoài (external), không phải thuộc tính inline."
+    }
+  },
+  {
+    "id": "ch1-e12",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q23) & Quiz bổ sung",
+    "difficulty": "Cơ bản",
+    "question": "Thẻ HTML nào sau đây được dùng để tạo ra một ô kiểm (checkbox)?",
+    "options": {
+      "A": "<checkbox>",
+      "B": "<input type=\"check\">",
+      "C": "<check>",
+      "D": "<input type=\"checkbox\">"
+    },
+    "correct": "D",
+    "explanation_correct": "Checkbox được tạo bằng thẻ `<input>` với thuộc tính `type=\"checkbox\"`.",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại thẻ `<checkbox>` trong chuẩn HTML.",
+      "B": "Sai — giá trị `check` không hợp lệ, phải viết đầy đủ `checkbox`.",
+      "C": "Sai — không tồn tại thẻ `<check>` trong HTML."
+    }
+  },
+  {
+    "id": "ch1-e13",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q28)",
+    "difficulty": "Nâng cao",
+    "question": "Đếm số lỗi cú pháp/chuẩn HTML5 trong tài liệu bên dưới (theo đề thi HK2 2020–2021):",
+    "code": "<! DOCTYPE html>\n<html>\n  <head>\n    <title>Khoa KH&amp; KT Máy Tính</title>\n  </head>\n  <body style=\"margin: 50px\">\n    <section>\n      <link href=\"style.css\" type=\"stylesheet\" title=\"center\"/>\n      <h2>\n        Hệ thống &amp; Mạng máy Tính/h2>\n        Bộ môn Hệ thống và Mạng máy tính ra đời khi khoa mới thành lập</p>\n      <h3 class=\"center\">\n        Liên hệ\n      </h2>\n      <p class=\"center\">Nhà A3, Khoa Khoa học và Kỹ thuật Máy tính, Trường ĐHBK</p>\n      <p class=\"center\" style=\"font-weight:bold\" Điện thoại: (+84 828) 865-8689</p>\n    </section>\n  </body>\n  </htal\n<!DOCTYPE>",
+    "code_lang": "html",
+    "options": {
+      "A": "2 lỗi",
+      "B": "3 lỗi",
+      "C": "4 lỗi (hoặc nhiều hơn — đáp án đề gốc chọn 4 lỗi)",
+      "D": "1 lỗi"
+    },
+    "correct": "C",
+    "explanation_correct": "Đoạn mã có hàng loạt lỗi nghiêm trọng: (1) `<! DOCTYPE html>` thừa dấu cách sau `!`, (2) `<link ...>` đặt sai chỗ trong `<section>` và thiếu `rel=\"stylesheet\"` (`type=\"stylesheet\"`), (3) thiếu `<` ở `/h2>`, thiếu `<p>` mở, (4) `<h3>...</h2>` lệch thẻ đóng, thiếu `>` ở `<p ... style=\"font-weight:bold\"`, `</htal` và `<!DOCTYPE>` thừa cuối file. Trong 4 lựa chọn (1, 2, 3, 4 lỗi), đáp án đúng duy nhất là **C**.",
+    "explanations_wrong": {
+      "A": "Sai — số lỗi thực tế nhiều hơn 2 rất nhiều.",
+      "B": "Sai — số lỗi thực tế vượt quá 3.",
+      "D": "Sai — chỉ riêng 3 thẻ cuối (`<p ... Điện thoại`, `</htal`, `<!DOCTYPE>`) đã là 3 lỗi rõ ràng."
+    }
+  },
+  {
+    "id": "ch1-e14",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q20)",
+    "difficulty": "Nâng cao",
+    "question": "Trong đề thi HK1 2021–2022 (211), tài liệu HTML5 bên dưới bị đánh dấu đáp án đúng là bao nhiêu lỗi?",
+    "code": "<!DOCTYPE html>\n<html>\n  <head>\n    <title>Khoa KH&amp;KT Máy Tính</title>\n    <link href=\"style.css\" type=\"stylesheet\" title=\"center\" />\n  </head>\n  <body style=\"margin: 50px\">\n    <section>\n      <h2>Hệ thống &amp; Mạng máy Tính</h2>\n      <p>Bộ môn Hệ thống và Mạng máy tính ra đời khi Khoa mới thành lập</p>\n      <h3 class=\"center\">Liên hệ</h3>\n      <p class=\"center\">Nhà A3, Khoa Khoa học và Kỹ thuật Máy tính, Trường ĐHBK</p>\n      <p class=\"center\" style=\"font-weight:bold\">Điện thoại: (+84 028) 865-8689</p>\n    </section>\n  </body>\n</html>",
+    "code_lang": "html",
+    "options": {
+      "A": "1 lỗi",
+      "B": "3 lỗi",
+      "C": "Không có lỗi",
+      "D": "2 lỗi"
+    },
+    "correct": "A",
+    "explanation_correct": "Đáp án Moodle của đề 211 ghi nhận **1 lỗi**: thẻ `<link href=\"style.css\" type=\"stylesheet\" title=\"center\" />` dùng sai `type=\"stylesheet\"` (thiếu `rel=\"stylesheet\"` và đúng ra là `type=\"text/css\"`). Lưu ý khi xem ảnh đề gốc 211 trang 22, dòng cuối `<p class=\"center\" style=\"font-weight:bold\"Điện thoại:...` còn thiếu dấu `>` (có thể do lỗi gõ đề), nên khi đi thi nhớ soi thật kỹ cả `<link>` lẫn dấu đóng `>`!",
+    "explanations_wrong": {
+      "B": "Sai — các thẻ `<h2>`, `<p>`, `<h3>`, `<section>`, `<head>`, `<body>` đều đóng mở hợp lệ, không tới 3 lỗi.",
+      "C": "Sai — thẻ `<link>` chắc chắn sai vì thiếu thuộc tính `rel=\"stylesheet\"` và giá trị `type=\"stylesheet\"` không phải MIME type hợp lệ.",
+      "D": "Sai — theo bản sửa chuẩn ở đây (chỉ lỗi `<link>`) và đáp án gốc của đề 211 là **1 lỗi**."
+    },
+    "tip": "Mẹo đọc đề W3C Validator: luôn kiểm tra `<link>` (`href` + `rel=\"stylesheet\"` + `type=\"text/css\"`), `<title>` nằm trong `<head>`, không lồng chéo `<p><div>`, và đủ `>` / thẻ đóng."
+  },
+  {
+    "id": "ch1-e15",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Quiz bổ sung LTW",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã HTML nào thực hiện việc thêm màu nền vàng cho trang web?",
+    "options": {
+      "A": "<body style=\"color:yellow;\">",
+      "B": "<body style=\"background-color:yellow;\">",
+      "C": "<body bg=\"yellow\">",
+      "D": "<background>yellow</background>"
+    },
+    "correct": "B",
+    "explanation_correct": "Dùng thuộc tính `style` với thuộc tính CSS **`background-color: yellow;`** để đặt màu nền cho `<body>` chuẩn HTML5.",
+    "explanations_wrong": {
+      "A": "Sai — `color` chỉ đổi **màu chữ**, không phải màu nền.",
+      "C": "Sai — không có thuộc tính `bg` (HTML4 cũ là `bgcolor`, đã bị loại bỏ trong HTML5).",
+      "D": "Sai — không tồn tại thẻ `<background>` trong HTML."
+    }
+  },
+  {
+    "id": "ch1-e16",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Quiz bổ sung LTW",
+    "difficulty": "Cơ bản",
+    "question": "Thẻ HTML nào dùng để chèn hình ảnh vào trang web?",
+    "options": {
+      "A": "<img src=\"image.gif\">",
+      "B": "<image src=\"image.gif\">",
+      "C": "<img href=\"image.gif\">",
+      "D": "<img>image.gif</img>"
+    },
+    "correct": "A",
+    "explanation_correct": "Chèn ảnh dùng thẻ rỗng `<img>` với thuộc tính **`src`** trỏ tới URL/đường dẫn file ảnh.",
+    "explanations_wrong": {
+      "B": "Sai — tên thẻ HTML chuẩn là `<img>`, không phải `<image>` (chỉ SVG mới có `<image>`).",
+      "C": "Sai — `<img>` dùng `src`, không dùng `href` (`href` dành cho `<a>` và `<link>`).",
+      "D": "Sai — `<img>` là thẻ rỗng (void element), không nhận nội dung tên file ở giữa cặp thẻ đóng/mở."
+    }
+  },
+  {
+    "id": "ch1-e17",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Quiz bổ sung LTW",
+    "difficulty": "Cơ bản",
+    "question": "Phần tử HTML nào biểu thị tiêu đề có kích thước/mức quan trọng lớn nhất?",
+    "options": {
+      "A": "<h1>",
+      "B": "<head>",
+      "C": "<heading>",
+      "D": "<h6>"
+    },
+    "correct": "A",
+    "explanation_correct": "HTML có 6 cấp tiêu đề từ **`<h1>` (lớn/quan trọng nhất)** giảm dần tới `<h6>` (nhỏ nhất).",
+    "explanations_wrong": {
+      "B": "Sai — `<head>` là phần chứa metadata của tài liệu, không hiển thị trên trang.",
+      "C": "Sai — không tồn tại thẻ `<heading>` trong HTML.",
+      "D": "Sai — `<h6>` là tiêu đề **nhỏ nhất**, ngược với yêu cầu câu hỏi."
+    }
+  },
+  {
+    "id": "ch1-e18",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Quiz bổ sung LTW",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn HTML nào đúng để tạo một liên kết tới `http://www.timoday.edu.vn`?",
+    "options": {
+      "A": "<a href=\"http://www.timoday.edu.vn\">Tìm ở đây</a>",
+      "B": "<a name=\"http://www.timoday.edu.vn\">Tìm ở đây</a>",
+      "C": "<a url=\"http://www.timoday.edu.vn\">Tìm ở đây</a>",
+      "D": "<a>http://www.timoday.edu.vn</a>"
+    },
+    "correct": "A",
+    "explanation_correct": "Thẻ `<a>` dùng thuộc tính **`href`** để chỉ định URL đích, văn bản hiển thị nằm giữa `<a>...</a>`.",
+    "explanations_wrong": {
+      "B": "Sai — thuộc tính `name` (cũ, thay bằng `id`) chỉ dùng đánh dấu vị trí neo (anchor), không tạo siêu liên kết đi ra ngoài.",
+      "C": "Sai — không tồn tại thuộc tính `url` trên thẻ `<a>`.",
+      "D": "Sai — thiếu `href`, nên đây chỉ là thẻ neo không bấm đi đâu được."
+    }
+  },
+  {
+    "id": "ch1-e19",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Quiz bổ sung LTW",
+    "difficulty": "Cơ bản",
+    "question": "Những phần tử HTML nào dùng để định nghĩa cấu trúc cơ bản của một bảng?",
+    "options": {
+      "A": "<table><tr><td>",
+      "B": "<table><tr><tt>",
+      "C": "<table><head><tfoot>",
+      "D": "<thead><body><tr>"
+    },
+    "correct": "A",
+    "explanation_correct": "Cấu trúc bảng cơ bản gồm: **`<table>`** (khung bảng) → **`<tr>`** (table row — dòng) → **`<td>`** (table data — ô dữ liệu) hoặc `<th>` (ô tiêu đề).",
+    "explanations_wrong": {
+      "B": "Sai — `<tt>` là thẻ cũ (teletype text), không phải thẻ ô bảng.",
+      "C": "Sai — phần đầu bảng phải là `<thead>`, không phải `<head>` (vốn thuộc gốc HTML).",
+      "D": "Sai — phần thân bảng phải là `<tbody>` (không phải `<body>`), và thiếu thẻ `<table>`."
+    }
+  },
+  {
+    "id": "ch1-e20",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Quiz bổ sung LTW",
+    "difficulty": "Cơ bản",
+    "question": "Phần tử HTML nào định nghĩa văn bản sẽ hiển thị trên thanh tiêu đề (hoặc tab) của trình duyệt?",
+    "options": {
+      "A": "<meta>",
+      "B": "<title>",
+      "C": "<head>",
+      "D": "Tất cả đều sai"
+    },
+    "correct": "B",
+    "explanation_correct": "**`<title>`** (đặt bên trong `<head>`) quy định tên tài liệu hiển thị trên tab/thanh tiêu đề trình duyệt và trong kết quả tìm kiếm Google.",
+    "explanations_wrong": {
+      "A": "Sai — `<meta>` chứa metadata như `charset`, `description`, `viewport`, không hiện trên thanh tiêu đề tab.",
+      "C": "Sai — `<head>` chỉ là thẻ bao chứa `<title>`, `<meta>`, `<link>`, `<style>`, bản thân nó không định nghĩa text tiêu đề.",
+      "D": "Sai — vì B (`<title>`) hoàn toàn đúng."
+    }
+  },
+  {
+    "id": "ch1-e21",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Quiz bổ sung LTW",
+    "difficulty": "Cơ bản",
+    "question": "Phần tử HTML nào thực hiện xuống dòng mới (line break) mà không tạo đoạn văn mới?",
+    "options": {
+      "A": "<lb>",
+      "B": "<br>",
+      "C": "<break>",
+      "D": "<p>"
+    },
+    "correct": "B",
+    "explanation_correct": "**`<br>`** (break) là thẻ rỗng dùng để ngắt dòng ngay trong đoạn văn mà không thêm khoảng trống lớn giữa các đoạn.",
+    "explanations_wrong": {
+      "A": "Sai — không có thẻ `<lb>` trong HTML.",
+      "C": "Sai — không có thẻ `<break>` trong HTML.",
+      "D": "Sai — `<p>` tạo một **đoạn văn (paragraph) mới** (block element có margin trên/dưới), không đơn thuần xuống dòng."
+    }
+  },
+  {
+    "id": "ch1-e22",
+    "chapter": "ch1",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 1)",
+    "difficulty": "Trung bình",
+    "question": "Phát biểu nào sau đây chỉ ra ĐÚNG các lỗi chuẩn HTML5/CSS3 trong đoạn mã sau?",
+    "code": "<!DOCTYPE html>\n<html>\n  <header>\n    <title>Trường Đại Học Bách Khoa</title>\n    <style>.wrapper { bg-color: yellow; }</style>\n  </header>\n  <body>\n    <div class=\"wrapper\">\n      <p><a href=\"//cse.hcmut.edu.vn\" target=\"blank\">Trang chủ</a>\n    </div>\n    </p>\n  </body>\n</html>",
+    "code_lang": "html",
+    "options": {
+      "A": "Chỉ có 1 lỗi là thẻ `//cse.hcmut.edu.vn` thiếu `https:`",
+      "B": "Dùng `<header>` thay `<head>`, CSS sai `bg-color`, lồng chéo `<div>` và `<p>`, `target=\"blank\"` thiếu dấu gạch dưới `_`",
+      "C": "`<title>` phải đặt trong `<body>`, `href` không được dùng `//`",
+      "D": "Thiếu thẻ đóng `</style>` và thẻ `</a>` không hợp lệ trong `<p>`"
+    },
+    "correct": "B",
+    "explanation_correct": "Đúng y chang đáp án chấm HK1 2022–2023: (1) dùng `<header>` thay vì **`<head>`**; (2) CSS không có `bg-color`, phải là **`background-color`**; (3) lồng chéo `<p>...</div></p>` phải đóng `</p>` trước `</div>`; (4) mở tab mới phải là **`target=\"_blank\"`**.",
+    "explanations_wrong": {
+      "A": "Sai — `//cse.hcmut.edu.vn` là **protocol-relative URL** hoàn toàn hợp lệ (tự dùng http/https theo trang hiện tại), còn 4 lỗi thật thì A lại bỏ sót.",
+      "C": "Sai — `<title>` bắt buộc đặt trong **`<head>`**, không đặt trong `<body>`.",
+      "D": "Sai — thẻ `</style>` đã có đủ, và thẻ `<a>` đặt trong `<p>` là hoàn toàn hợp lệ."
+    }
+  },
+  {
+    "id": "ch1-g01",
+    "chapter": "ch1",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch1 & Form đề 251F",
+    "difficulty": "Trung bình",
+    "question": "Giả sử trang web hiện tại đang ở `http://domain.com/news/index.html`. Đường dẫn `<a href=\"../index.html\">` sẽ trỏ tới URL nào?",
+    "options": {
+      "A": "http://domain.com/news/index.html",
+      "B": "http://domain.com/index.html",
+      "C": "http://domain.com/news/../news/index.html",
+      "D": "http://index.html"
+    },
+    "correct": "B",
+    "explanation_correct": "`../` lùi lên **1 cấp thư mục cha** so với `/news/`, tức là thư mục gốc `/` → **`http://domain.com/index.html`** (theo Slide Chương 1 trang 28).",
+    "explanations_wrong": {
+      "A": "Sai — `./index.html` mới trỏ tới chính thư mục hiện tại `/news/index.html`.",
+      "C": "Sai — trình duyệt chuẩn hóa `..` về thư mục cha, không giữ `/news/` rồi chèn thêm `/news/`.",
+      "D": "Sai — `../` không bao giờ ghi đè phần tên miền `domain.com`."
+    }
+  },
+  {
+    "id": "ch1-g02",
+    "chapter": "ch1",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch1-2",
+    "difficulty": "Cơ bản",
+    "question": "Nhóm thẻ nào sau đây là các **Semantic Content Elements** được giới thiệu mới trong HTML5?",
+    "options": {
+      "A": "<font>, <center>, <big>, <marquee>",
+      "B": "<header>, <nav>, <article>, <aside>, <section>, <footer>",
+      "C": "<head>, <body>, <html>, <title>",
+      "D": "<div>, <span>, <b>, <i>"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide HTML (cont) trang 6 liệt kê rõ các phần tử ngữ nghĩa mới của HTML5: `<header>`, `<nav>`, `<article>`, `<aside>`, `<section>`, `<footer>`, `<summary>`, `<details>`.",
+    "explanations_wrong": {
+      "A": "Sai — đây đều là các thẻ trình bày (presentational) cũ bị loại bỏ/deprecated trong HTML5.",
+      "C": "Sai — đây là các thẻ khung cấu trúc cơ bản có từ HTML đời đầu.",
+      "D": "Sai — `<div>`/`<span>` là thẻ vô nghĩa (non-semantic), còn `<b>`/`<i>` chỉ định dạng chữ, không phải semantic layout của HTML5."
+    }
+  },
+  {
+    "id": "ch2-e01",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q3)",
+    "difficulty": "Trung bình",
+    "question": "Cho đoạn HTML và CSS bên dưới. Chữ `Hello World` sẽ có màu gì?",
+    "code": "div p { color: red; }\np.special { color: blue; }\n\n<div>\n  <p class=\"special\">Hello World</p>\n</div>",
+    "code_lang": "html",
+    "options": {
+      "A": "Đỏ (Red)",
+      "B": "Xanh dương (Blue)",
+      "C": "Không xác định (Undefined)",
+      "D": "Tím (Purple)"
+    },
+    "correct": "B",
+    "explanation_correct": "So sánh độ ưu tiên (**Specificity** theo bộ `(ID, Class, Tag)`):\n- `div p` = `(0, 0, 2)` (2 thẻ tag).\n- `p.special` = `(0, 1, 1)` (1 class + 1 thẻ tag).\nVì 1 class thắng bất kỳ số lượng tag nào, **`p.special` thắng → Blue**.",
+    "explanations_wrong": {
+      "A": "Sai — `div p` có specificity `(0,0,2)` thấp hơn `p.special` `(0,1,1)` nên bị ghi đè.",
+      "C": "Sai — trình duyệt luôn phân giải được theo quy tắc cascade/specificity, không có kết quả undefined.",
+      "D": "Sai — CSS không trộn màu đỏ và xanh dương thành tím."
+    }
+  },
+  {
+    "id": "ch2-e02",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q4)",
+    "difficulty": "Cơ bản",
+    "question": "Đoạn mã CSS `div > p { color: red; }` có tác dụng gì?",
+    "options": {
+      "A": "Tô màu đỏ cho tất cả thẻ `<p>` nằm bên trong thẻ `<div>` ở mọi cấp độ",
+      "B": "Chỉ tô màu đỏ cho thẻ `<p>` là con trực tiếp (direct child) của thẻ `<div>`",
+      "C": "Tô màu đỏ cho tất cả thẻ `<div>` có chứa ít nhất một thẻ `<p>`",
+      "D": "Không có tác dụng gì"
+    },
+    "correct": "B",
+    "explanation_correct": "Ký hiệu `>` là **child combinator**, chỉ chọn phần tử `<p>` nằm **trực tiếp một cấp** bên trong `<div>` (không chọn cháu/chắt).",
+    "explanations_wrong": {
+      "A": "Sai — chọn mọi cấp độ bên trong (descendant) là dấu cách **`div p`**, không phải `div > p`.",
+      "C": "Sai — CSS selector luôn áp dụng style cho phần tử ngoài cùng bên phải (`p`), không phải `div`.",
+      "D": "Sai — `div > p` là cú pháp CSS hoàn toàn hợp lệ."
+    }
+  },
+  {
+    "id": "ch2-e03",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q5)",
+    "difficulty": "Cơ bản",
+    "question": "Điểm khác biệt chính giữa `visibility: hidden` và `display: none` trong CSS là gì?",
+    "options": {
+      "A": "Cả hai đều xóa hoàn toàn phần tử khỏi DOM và khỏi bố cục (layout)",
+      "B": "`visibility: hidden` ẩn phần tử nhưng vẫn giữ chỗ trong layout; `display: none` loại bỏ hoàn toàn phần tử khỏi layout",
+      "C": "`display: none` chỉ ẩn phần chữ, còn `visibility: hidden` ẩn cả khung hộp",
+      "D": "Hai thuộc tính giống hệt nhau và có thể thay thế cho nhau"
+    },
+    "correct": "B",
+    "explanation_correct": "`visibility: hidden` làm phần tử vô hình nhưng **vẫn chiếm không gian** (để lại khoảng trống), trong khi `display: none` **loại bỏ phần tử khỏi luồng bố cục** nên các phần tử sau sẽ dồn lên chiếm chỗ. Cả hai đều không xóa node khỏi DOM!",
+    "explanations_wrong": {
+      "A": "Sai — cả hai không xóa phần tử khỏi cây DOM (JavaScript vẫn truy cập được), và `visibility: hidden` không xóa khỏi layout.",
+      "C": "Sai — cả hai đều tác động lên toàn bộ hộp phần tử chứ không chỉ riêng chữ.",
+      "D": "Sai — hành vi chiếm chỗ trong layout khác nhau hoàn toàn."
+    }
+  },
+  {
+    "id": "ch2-e04",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q6)",
+    "difficulty": "Trung bình",
+    "question": "Nếu cả External Stylesheet và Internal Stylesheet cùng định nghĩa một thuộc tính cho cùng phần tử với **độ ưu tiên (specificity) bằng nhau**, rule nào sẽ được áp dụng?",
+    "options": {
+      "A": "External stylesheet luôn được ưu tiên hơn",
+      "B": "Stylesheet được nạp/khai báo đầu tiên trong file HTML sẽ ưu tiên hơn",
+      "C": "Trình duyệt chọn ngẫu nhiên",
+      "D": "Internal stylesheet luôn ưu tiên hơn"
+    },
+    "correct": "D",
+    "explanation_correct": "Chú ý **ngữ cảnh chuẩn của câu hỏi trong đề 251F**: trong tài liệu chuẩn, `<link>` (external) thường đặt trước `<style>` (internal), nên quy tắc **'khai báo sau thắng'** khiến **Internal** áp dụng; tuy nhiên về bản chất CSS Cascade nếu `<link>` được đặt *sau* `<style>` thì `<link>` mới thắng! Theo đáp án đề 251F Q6 và giáo trình nhập môn, **D** là đáp án chính (kèm lưu ý thực tế thứ tự nạp).",
+    "explanations_wrong": {
+      "A": "Sai — external không bao giờ mặc định thắng internal khi specificity bằng nhau.",
+      "B": "Sai — ngược lại! Trong CSS Cascade, rule được nạp **SAU** (last rule) mới ghi đè rule nạp trước.",
+      "C": "Sai — CSS là thuật toán xác định (deterministic), không bao giờ chọn ngẫu nhiên."
+    },
+    "tip": "Nếu gặp câu hỏi mẹo ghi rõ `<style>` đặt *trước* `<link>`, nhớ quy tắc gốc W3C: **cùng specificity thì cái nạp SAU thắng**."
+  },
+  {
+    "id": "ch2-e05",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q16)",
+    "difficulty": "Cơ bản",
+    "question": "Khi cả bộ chọn ID và Class cùng áp dụng cho một phần tử như bên dưới, style nào được dùng?",
+    "code": "#title { color: Red; }\n.title { color: Blue; }\n\n<h1 id=\"title\" class=\"title\">Welcome to Web Programming!</h1>",
+    "code_lang": "html",
+    "options": {
+      "A": "Class style (Blue)",
+      "B": "ID style (Red)",
+      "C": "Cả hai đều bị bỏ qua",
+      "D": "Phụ thuộc vào thứ tự khai báo"
+    },
+    "correct": "B",
+    "explanation_correct": "`#title` là ID selector có specificity **`(1, 0, 0)`**, cao hơn `.title` là class selector **`(0, 1, 0)`**, nên màu **Red** được áp dụng bất kể thứ tự.",
+    "explanations_wrong": {
+      "A": "Sai — class có độ ưu tiên thấp hơn ID nên bị ghi đè.",
+      "C": "Sai — trình duyệt luôn chọn rule có specificity cao nhất.",
+      "D": "Sai — thứ tự khai báo chỉ dùng để phân thắng thua khi specificity **bằng nhau**."
+    }
+  },
+  {
+    "id": "ch2-e06",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q17)",
+    "difficulty": "Cơ bản",
+    "question": "Nếu không khai báo bất kỳ CSS nào, màu chữ mặc định của các thẻ tiêu đề (`<h1>`–`<h6>`) là gì?",
+    "options": {
+      "A": "#000000 (chỉ định cứng từ chuẩn HTML)",
+      "B": "#FFFFFF",
+      "C": "Kế thừa từ màu nền của thẻ `<html>`",
+      "D": "Do user agent stylesheet của trình duyệt quy định (thường là màu đen)"
+    },
+    "correct": "D",
+    "explanation_correct": "Chuẩn HTML không ép cứng mã màu hex, mà màu chữ mặc định của văn bản/tiêu đề do **User Agent Stylesheet** của từng trình duyệt quy định (thông thường là màu đen `#000000`).",
+    "explanations_wrong": {
+      "A": "Sai — A kém chính xác hơn D (đề 251F cố tình tách riêng A và D để kiểm tra hiểu biết về user agent stylesheet).",
+      "B": "Sai — `#FFFFFF` là màu trắng (trùng nền mặc định nên sẽ không đọc được!).",
+      "C": "Sai — màu chữ (`color`) không kế thừa từ `background-color` của `<html>`."
+    }
+  },
+  {
+    "id": "ch2-e07",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q21)",
+    "difficulty": "Cơ bản",
+    "question": "Trong framework Bootstrap, class `.container-fluid` có chức năng gì?",
+    "options": {
+      "A": "Tạo container có chiều rộng cố định theo pixel",
+      "B": "Ngăn trang web tự co giãn trên thiết bị di động",
+      "C": "Ép mọi nội dung căn giữa cứng với margin rất lớn",
+      "D": "Tạo container toàn chiều rộng (full-width), trải dài hết bề ngang của viewport"
+    },
+    "correct": "D",
+    "explanation_correct": "Trong Bootstrap, **`.container-fluid`** luôn có `width: 100%`, phủ kín toàn bộ chiều rộng màn hình (viewport) ở mọi kích thước breakpoint.",
+    "explanations_wrong": {
+      "A": "Sai — container có `max-width` cố định theo từng breakpoint là `.container` (thường).",
+      "B": "Sai — Bootstrap thiết kế mobile-first, `.container-fluid` vẫn responsive mượt trên mobile.",
+      "C": "Sai — nội dung trải rộng toàn viewport chứ không bị ép lề lớn."
+    }
+  },
+  {
+    "id": "ch2-e08",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q5)",
+    "difficulty": "Cơ bản",
+    "question": "Thuộc tính CSS nào sau đây dùng để tạo hiệu ứng chữ **in đậm (bold)**?",
+    "options": {
+      "A": "font-variant",
+      "B": "font-family",
+      "C": "font-weight",
+      "D": "font-style"
+    },
+    "correct": "C",
+    "explanation_correct": "**`font-weight`** quy định độ dày/đậm của chữ (`normal`, `bold`, hoặc số `100`–`900`).",
+    "explanations_wrong": {
+      "A": "Sai — `font-variant` dùng để bật chữ in hoa nhỏ (`small-caps`).",
+      "B": "Sai — `font-family` dùng để chọn phông chữ (Arial, Inter, monospace...).",
+      "D": "Sai — `font-style` dùng để tạo chữ **in nghiêng (`italic` / `oblique`)**."
+    }
+  },
+  {
+    "id": "ch2-e09",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q34)",
+    "difficulty": "Cơ bản",
+    "question": "Thuộc tính CSS nào sau đây dùng để tạo hiệu ứng chữ **in nghiêng (italic)**?",
+    "options": {
+      "A": "font-style",
+      "B": "font-weight",
+      "C": "font-variant",
+      "D": "font-family"
+    },
+    "correct": "A",
+    "explanation_correct": "**`font-style: italic;`** (hoặc `oblique` / `normal`) tạo hiệu ứng chữ in nghiêng.",
+    "explanations_wrong": {
+      "B": "Sai — `font-weight` dùng cho độ đậm (`bold`).",
+      "C": "Sai — `font-variant` dùng cho `small-caps`.",
+      "D": "Sai — `font-family` dùng để chọn tên phông chữ."
+    }
+  },
+  {
+    "id": "ch2-e10",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q7) & HK2 2020-2021 (Q20)",
+    "difficulty": "Cơ bản",
+    "question": "Muốn các phần tử block xếp chồng lên nhau thành nhiều lớp, ta dùng thuộc tính CSS nào để quy định thứ tự các lớp?",
+    "options": {
+      "A": "x-index",
+      "B": "s-index",
+      "C": "d-index",
+      "D": "z-index"
+    },
+    "correct": "D",
+    "explanation_correct": "**`z-index`** quy định thứ tự xếp chồng theo trục Z (phần tử có `z-index` lớn hơn nằm phía trên). Lưu ý chỉ có hiệu lực trên phần tử positioned (`relative`/`absolute`/`fixed`/`sticky`) hoặc flex/grid item.",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại thuộc tính `x-index` trong CSS.",
+      "B": "Sai — không tồn tại thuộc tính `s-index` trong CSS.",
+      "C": "Sai — không tồn tại thuộc tính `d-index` trong CSS."
+    }
+  },
+  {
+    "id": "ch2-e11",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q8)",
+    "difficulty": "Trung bình",
+    "question": "Cho đoạn CSS3 bên dưới. Phát biểu nào là ĐÚNG NHẤT?",
+    "code": "body {\n  background-color: red;\n}\n@media screen and (max-width: 992px) {\n  body {\n    background-color: blue;\n  }\n}",
+    "code_lang": "css",
+    "options": {
+      "A": "Màu nền là màu xanh (blue) trên tất cả kích thước màn hình",
+      "B": "Màu nền là màu đỏ (red) trên tất cả kích thước màn hình",
+      "C": "Màu nền là màu xanh (blue) khi thiết bị có độ rộng màn hình 640px",
+      "D": "Màu nền là màu xanh (blue) khi thiết bị có độ rộng màn hình 1024px"
+    },
+    "correct": "C",
+    "explanation_correct": "Quy tắc `@media` đặt **SAU** `body { background-color: red; }` với cùng specificity `(0,0,1)`. Với độ rộng **640px ≤ 992px**, media query thỏa điều kiện nên ghi đè thành màu **blue**.",
+    "explanations_wrong": {
+      "A": "Sai — trên màn hình rộng > 992px (vd 1024px, 1440px), điều kiện `max-width: 992px` sai nên nền là **red**.",
+      "B": "Sai — trên màn hình ≤ 992px, rule màu `blue` đặt sau sẽ ghi đè màu `red`.",
+      "D": "Sai — 1024px **lớn hơn** 992px nên không thỏa `max-width: 992px`, màu nền vẫn là **red**."
+    },
+    "tip": "So sánh ngay với câu `ch2-e12` (đề HK2 2020–2021)! Đảo thứ tự `@media` lên trước là kết quả đổi hoàn toàn!"
+  },
+  {
+    "id": "ch2-e12",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q13)",
+    "difficulty": "Nâng cao",
+    "question": "Cho đoạn CSS3 bên dưới (CẨN THẬN THỨ TỰ!). Phát biểu nào là ĐÚNG NHẤT?",
+    "code": "@media screen and (max-width: 992px) {\n  body {\n    background-color: blue;\n  }\n}\nbody {\n  background-color: red;\n}",
+    "code_lang": "css",
+    "options": {
+      "A": "Màu nền là màu xanh (blue) trên tất cả kích thước màn hình",
+      "B": "Màu nền là màu xanh (blue) khi độ rộng màn hình là 1024px",
+      "C": "Màu nền là màu đỏ (red) trên tất cả kích thước màn hình",
+      "D": "Màu nền là màu xanh (blue) khi độ rộng màn hình là 640px"
+    },
+    "correct": "C",
+    "explanation_correct": "**BẪY THỨ TỰ!** `@media` **không** làm tăng specificity! Cả hai rule đều chọn `body` (specificity `(0,0,1)`). Do `body { background-color: red; }` nằm **SAU**, nó luôn ghi đè rule trong `@media` → nền **red trên mọi kích thước màn hình**.",
+    "explanations_wrong": {
+      "A": "Sai — rule màu `red` nằm sau luôn ghi đè màu `blue`.",
+      "B": "Sai — 1024px vốn còn không thỏa `max-width: 992px` và cũng bị rule `red` phía sau đè.",
+      "D": "Sai — dù 640px thỏa `max-width: 992px` nhưng rule `body { background-color: red; }` khai báo **sau** vẫn thắng!"
+    }
+  },
+  {
+    "id": "ch2-e13",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q15)",
+    "difficulty": "Nâng cao",
+    "question": "Cho mã HTML5 và CSS3 bên dưới (đề 211), dòng chữ `Môn học Lập trình web` có màu gì?",
+    "code": "<style>\n  .text span { color: red }\n  h1 span { color: black }\n  p span { color: yellow !important; }\n  div.text { color: blue !important; }\n  span.text { color: green }\n  h1 > span { color: orange }\n</style>\n<h1>\n  <div>\n    <p>\n      <span class=\"text\">Môn học Lập trình web</span>\n    </p>\n  </div>\n</h1>",
+    "code_lang": "html",
+    "options": {
+      "A": "Màu xanh lá cây (green)",
+      "B": "Màu vàng (yellow)",
+      "C": "Màu đỏ (red)",
+      "D": "Màu cam (orange)"
+    },
+    "correct": "B",
+    "explanation_correct": "Kiểm tra từng rule xem có **match** `<span class=\"text\">` không:\n- `.text span`: không match (cha không có class `.text`).\n- `h1 span`: match, `(0,0,2)` không `!important`.\n- `p span`: match, `(0,0,2)` **CÓ `!important`** → **THẮNG**!\n- `div.text`: không match (không có `div` nào mang class `text`).\n- `span.text`: match, `(0,1,1)` nhưng không có `!important`.\n- `h1 > span`: không match (`span` không phải con trực tiếp của `h1`).",
+    "explanations_wrong": {
+      "A": "Sai — `span.text` có specificity cao hơn `p span` nhưng **không có `!important`** nên thua `p span { color: yellow !important; }`.",
+      "C": "Sai — `.text span` không hề khớp vì thẻ `<span>` chính nó mới có class `text`, không có phần tử cha nào có class `text`.",
+      "D": "Sai — `h1 > span` yêu cầu `span` là con trực tiếp của `h1`, nhưng ở đây giữa chúng có `<div>` và `<p>`."
+    }
+  },
+  {
+    "id": "ch2-e14",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q22)",
+    "difficulty": "Nâng cao",
+    "question": "Cho mã HTML5 và CSS3 bên dưới (không có `!important`), chữ `Môn học Lập trình web` có màu gì?",
+    "code": "<style>\n  .text span { color: red }\n  span { color: blue }\n  h1 { color: green }\n  h1 span { color: black }\n  p span { color: yellow }\n  span.text { color: green }\n  h1 > span { color: orange }\n</style>\n<h1><div><p><span class=\"text\">Môn học Lập trình web</span></p></div></h1>",
+    "code_lang": "html",
+    "options": {
+      "A": "Màu xanh lá cây (green)",
+      "B": "Màu đỏ (red)",
+      "C": "Màu cam (orange)",
+      "D": "Màu xanh dương (blue)"
+    },
+    "correct": "A",
+    "explanation_correct": "Lọc các selector match thẻ `<span class=\"text\">`: `span` `(0,0,1)`, `h1 span` `(0,0,2)`, `p span` `(0,0,2)`, và **`span.text` `(0,1,1)`**. Không có `!important`, nên `span.text` thắng vì có 1 class → **green**.",
+    "explanations_wrong": {
+      "B": "Sai — `.text span` không khớp vì không có tổ tiên nào có class `.text`.",
+      "C": "Sai — `h1 > span` không khớp do `span` không phải con trực tiếp của `h1`.",
+      "D": "Sai — `span` chỉ có specificity `(0,0,1)`, thấp hơn `span.text` `(0,1,1)`."
+    }
+  },
+  {
+    "id": "ch2-e15",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK1 2022-2023 (Bài 2)",
+    "difficulty": "Nâng cao",
+    "question": "Dòng chữ `Môn học Lập trình web` trong đoạn mã đề HK1 2022–2023 sau sẽ hiển thị màu gì?",
+    "code": "<style>\n  .text span { color: red !important }\n  span { color: blue }\n  h1 > div * { color: green !important }\n  h1 span { color: yellow }\n  p .span { color: black !important }\n  span.text { color: red }\n  h1 > div > span { color: orange }\n</style>\n<h1><div><p style=\"color: red\"><span class=\"text\">Môn học Lập trình web</span></p></div></h1>",
+    "code_lang": "html",
+    "options": {
+      "A": "Đỏ (red)",
+      "B": "Đen (black)",
+      "C": "Xanh lá cây (green)",
+      "D": "Cam (orange)"
+    },
+    "correct": "C",
+    "explanation_correct": "Các rule có `!important`:\n- `.text span`: không match.\n- `p .span`: không match (`.span` có dấu chấm là **class** `span`, không phải thẻ `<span>`!).\n- **`h1 > div *`**: **match** (dấu `*` chọn mọi phần tử bên trong `div` là con trực tiếp của `h1`) → **`green !important` thắng!**",
+    "explanations_wrong": {
+      "A": "Sai — `span.text` không có `!important`, `.text span` không match, và `style=\"color: red\"` đặt trên thẻ `<p>` chỉ là kế thừa (bị rule áp trực tiếp vào `span` ghi đè).",
+      "B": "Sai — `p .span` tìm phần tử có **`class=\"span\"`**, không khớp thẻ `<span>` có `class=\"text\"`.",
+      "D": "Sai — `h1 > div > span` không match vì còn thẻ `<p>` chen giữa `div` và `span`."
+    }
+  },
+  {
+    "id": "ch2-e16",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q28) & HK2 2020-2021 (Q10)",
+    "difficulty": "Cơ bản",
+    "question": "Trong CSS3, đơn vị nào định nghĩa giá trị **tương đối với kích thước chữ của phần tử gốc (`<html>`)**?",
+    "options": {
+      "A": "ch",
+      "B": "rem",
+      "C": "em",
+      "D": "px"
+    },
+    "correct": "B",
+    "explanation_correct": "**`rem`** viết tắt của *root em* — luôn tính tương đối theo `font-size` của phần tử gốc **`<html>`**.",
+    "explanations_wrong": {
+      "A": "Sai — `ch` tương đối với chiều rộng ký tự số `'0'` của phông chữ hiện tại.",
+      "C": "Sai — `em` tương đối với `font-size` của phần tử hiện tại/cha (dễ bị cộng dồn khi lồng nhiều cấp).",
+      "D": "Sai — `px` là đơn vị tuyệt đối (1px = 1/96 inch theo chuẩn CSS)."
+    }
+  },
+  {
+    "id": "ch2-e17",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q34)",
+    "difficulty": "Trung bình",
+    "question": "Bộ chọn CSS nào đúng để chọn các thẻ `<a>` có thuộc tính `href` **bắt đầu bằng** chuỗi `https`?",
+    "options": {
+      "A": "a > [href^=https]",
+      "B": "a[href$=https]",
+      "C": "a[href*=https]",
+      "D": "a[href^=https]"
+    },
+    "correct": "D",
+    "explanation_correct": "Attribute selector `[attr^=val]` dùng ký hiệu **`^=`** để khớp giá trị **bắt đầu bằng** `val` → `a[href^=https]`.",
+    "explanations_wrong": {
+      "A": "Sai — có dấu `>` nghĩa là chọn phần tử **con** nằm trong `<a>` có thuộc tính `href`.",
+      "B": "Sai — `$=` là **kết thúc bằng** (ends with).",
+      "C": "Sai — `*=` là **chứa chuỗi con** ở bất kỳ vị trí nào (contains)."
+    },
+    "tip": "Nhớ giống Regex: `^` đầu chuỗi, `$` cuối chuỗi, `*` chứa bất kỳ đâu."
+  },
+  {
+    "id": "ch2-e18",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q41)",
+    "difficulty": "Trung bình",
+    "question": "Bộ chọn CSS nào đúng để chọn các thẻ `<div>` có thuộc tính `attr` **kết thúc bằng** chuỗi `value`?",
+    "options": {
+      "A": "div[attr$=value]",
+      "B": "div[attr^=value]",
+      "C": "div > [attr*=value]",
+      "D": "div[attr*=value]"
+    },
+    "correct": "A",
+    "explanation_correct": "Toán tử **`$=`** trong attribute selector khớp các phần tử có giá trị thuộc tính **kết thúc bằng** `value`.",
+    "explanations_wrong": {
+      "B": "Sai — `^=` khớp **bắt đầu bằng** `value`.",
+      "C": "Sai — chọn phần tử **con** của `<div>` có `attr` **chứa** `value`.",
+      "D": "Sai — `*=` khớp **chứa** `value` ở bất kỳ vị trí nào."
+    }
+  },
+  {
+    "id": "ch2-e19",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q18)",
+    "difficulty": "Cơ bản",
+    "question": "Cú pháp CSS nào sau đây là **KHÔNG ĐÚNG**?",
+    "options": {
+      "A": "P { line-height: 250%; }",
+      "B": "* { margin: 5px; }",
+      "C": "h1, h2, h3 { color: black; }",
+      "D": "# { padding: 10px; }"
+    },
+    "correct": "D",
+    "explanation_correct": "ID selector bắt buộc phải có tên định danh sau dấu `#` (ví dụ `#header { padding: 10px; }`). Viết trơ trọi `# { ... }` là **lỗi cú pháp** (thêm nữa trong đề gốc còn đóng bằng `)` thay vì `}`).",
+    "explanations_wrong": {
+      "A": "Sai — CSS selector tên thẻ HTML không phân biệt hoa thường, `P` và `%` đều hợp lệ.",
+      "B": "Sai — `*` là universal selector chọn mọi phần tử, hoàn toàn hợp lệ.",
+      "C": "Sai — nhóm nhiều selector cách nhau bởi dấu phẩy là cú pháp hợp lệ."
+    }
+  },
+  {
+    "id": "ch2-e20",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2019-2020 (Bài 2b, 2d)",
+    "difficulty": "Nâng cao",
+    "question": "Cho cây HTML bên dưới. Bộ chọn CSS `div + p, #topic-1 ~ li` sẽ chọn các phần tử có `id` nào?",
+    "code": "<div id=\"title-1\">\n  <div id=\"div-1\" class=\"class-1\">\n    <p id=\"paragraph-1\">Lập trình web</p>\n  </div>\n  <h2 id=\"title-2\"><em id=\"em-1\">Thông tin môn học</em></h2>\n</div>\n<p id=\"subtitle-1\">Chủ đề:</p>\n<ol id=\"list-1\" class=\"class-1\">\n  <li id=\"topic-1\">HTML</li>\n  <li id=\"topic-3\" class=\"class-1\">\n    JS\n    <ol id=\"list-2\">\n      <li id=\"sub-1\">DOM</li>\n      <li id=\"sub-2\">Ajax</li>\n    </ol>\n  </li>\n</ol>",
+    "code_lang": "html",
+    "options": {
+      "A": "paragraph-1, subtitle-1, topic-3, sub-1, sub-2",
+      "B": "subtitle-1, topic-3",
+      "C": "subtitle-1, topic-1, topic-3",
+      "D": "paragraph-1, topic-3"
+    },
+    "correct": "B",
+    "explanation_correct": "- **`div + p`** (adjacent sibling): thẻ `<p>` **đứng ngay liền sau** một `<div>` và cùng cha → chỉ **`subtitle-1`** (vì `paragraph-1` nằm *bên trong* `div-1`).\n- **`#topic-1 ~ li`** (general sibling): mọi thẻ `<li>` đứng sau `#topic-1` và **cùng cha (`#list-1`)** → chỉ **`topic-3`** (không gồm `sub-1`, `sub-2` vì chúng là con của `#list-2`).",
+    "explanations_wrong": {
+      "A": "Sai — chọn nhầm `paragraph-1` (con, không phải anh em liền sau) và `sub-1`, `sub-2` (khác phần tử cha).",
+      "C": "Sai — `#topic-1 ~ li` chỉ chọn anh em **đứng SAU** `#topic-1`, không bao gồm chính nó.",
+      "D": "Sai — `paragraph-1` nằm bên trong `div-1`, không phải sibling của `div`."
+    }
+  },
+  {
+    "id": "ch2-e21",
+    "chapter": "ch2",
+    "source": "past_exam",
+    "exam_ref": "Chuyển từ đề tự luận HK2 2019-2020 (Bài 2b)",
+    "difficulty": "Trung bình",
+    "question": "Dựa trên cùng cây HTML ở câu `ch2-e20`, bộ chọn `ol.class-1 > li` sẽ chọn các `id` nào?",
+    "code": "<ol id=\"list-1\" class=\"class-1\">\n  <li id=\"topic-1\">HTML</li>\n  <li id=\"topic-3\" class=\"class-1\">\n    JS\n    <ol id=\"list-2\">\n      <li id=\"sub-1\">DOM</li>\n      <li id=\"sub-2\">Ajax</li>\n    </ol>\n  </li>\n</ol>",
+    "code_lang": "html",
+    "options": {
+      "A": "topic-1, topic-3, sub-1, sub-2",
+      "B": "topic-1, topic-3",
+      "C": "topic-3",
+      "D": "list-1, topic-1, topic-3"
+    },
+    "correct": "B",
+    "explanation_correct": "`ol.class-1` khớp `<ol id=\"list-1\" class=\"class-1\">`. Combinator **`>`** chỉ lấy các `<li>` là **con trực tiếp** của `#list-1`, tức là **`topic-1`** và **`topic-3`**.",
+    "explanations_wrong": {
+      "A": "Sai — `sub-1`, `sub-2` là con của `#list-2` (cháu của `#list-1`), không phải con trực tiếp.",
+      "C": "Sai — bộ chọn lọc `ol.class-1 > li`, không yêu cầu bản thân thẻ `<li>` phải có `.class-1`.",
+      "D": "Sai — `list-1` là thẻ `<ol>` cha, không phải `<li>` được chọn."
+    }
+  },
+  {
+    "id": "ch2-g01",
+    "chapter": "ch2",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch2",
+    "difficulty": "Trung bình",
+    "question": "Trong CSS Box Model mặc định (`box-sizing: content-box`), một phần tử có `width: 200px; padding: 20px; border: 5px solid yellow; margin: 15px;`. Tổng bề rộng thực tế của hộp (từ mép ngoài border trái sang phải) là bao nhiêu?",
+    "options": {
+      "A": "200px",
+      "B": "225px",
+      "C": "250px",
+      "D": "280px"
+    },
+    "correct": "C",
+    "explanation_correct": "Theo Box Model chuẩn: `width` (200) + `padding-left` (20) + `padding-right` (20) + `border-left` (5) + `border-right` (5) = **250px**. Margin nằm bên ngoài border nên không tính vào kích thước hộp hiển thị.",
+    "explanations_wrong": {
+      "A": "Sai — 200px chỉ là chiều rộng phần content (chỉ đúng khi dùng `box-sizing: border-box`).",
+      "B": "Sai — quên cộng đủ cả **2 bên** trái và phải cho padding và border (`200 + 20 + 5 = 225`).",
+      "D": "Sai — 280px đã cộng thêm luôn cả 2 bên `margin` (15×2)."
+    }
+  },
+  {
+    "id": "ch2-g02",
+    "chapter": "ch2",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch2",
+    "difficulty": "Cơ bản",
+    "question": "Trong CSS, thứ tự đúng để khai báo 4 pseudo-class của thẻ `<a>` nhằm tránh bị ghi đè ngoài ý muốn là?",
+    "options": {
+      "A": ":active → :hover → :visited → :link",
+      "B": ":link → :visited → :hover → :active",
+      "C": ":hover → :active → :link → :visited",
+      "D": ":visited → :active → :link → :hover"
+    },
+    "correct": "B",
+    "explanation_correct": "Quy tắc kinh điển **LVHA** (**L**o**V**e **HA**te): `:link` → `:visited` → `:hover` → `:active`, để trạng thái `:hover` hoạt động sau `:link`/`:visited` và `:active` hoạt động khi đang click trong lúc hover.",
+    "explanations_wrong": {
+      "A": "Sai — đặt ngược hoàn toàn khiến `:link` và `:visited` ghi đè mất hiệu ứng `:hover` và `:active`.",
+      "C": "Sai — `:link`/`:visited` đứng sau sẽ đè mất `:hover` và `:active`.",
+      "D": "Sai — `:link` đứng sau sẽ đè mất `:active`, và `:hover` đứng sau cùng cũng sẽ đè `:active`."
+    }
+  },
+  {
+    "id": "ch2-g03",
+    "chapter": "ch2",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch2-2",
+    "difficulty": "Cơ bản",
+    "question": "Thẻ `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">` có vai trò gì trong Responsive Web Design?",
+    "options": {
+      "A": "Tự động chuyển đổi mọi ảnh PNG sang SVG",
+      "B": "Đặt chiều rộng trang theo độ rộng màn hình thiết bị và thiết lập mức zoom ban đầu là 1.0",
+      "C": "Khóa cố định trang web ở độ rộng 992px trên mọi điện thoại",
+      "D": "Kích hoạt thư viện Flexbox và CSS Grid"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 2 (cont) trang 60: `width=device-width` khớp chiều rộng trang với màn hình thiết bị, `initial-scale=1.0` đặt tỉ lệ zoom ban đầu, giúp Media Queries hoạt động chuẩn trên mobile.",
+    "explanations_wrong": {
+      "A": "Sai — thẻ meta viewport không xử lý định dạng hình ảnh.",
+      "C": "Sai — ngược lại, nó khiến chiều rộng trang **linh hoạt theo thiết bị**, không khóa cứng.",
+      "D": "Sai — Flexbox và Grid là module CSS tích hợp sẵn trong trình duyệt, không cần thẻ meta để bật."
+    }
+  }
+]

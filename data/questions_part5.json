@@ -1,0 +1,549 @@
+[
+  {
+    "id": "ch0-l01",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 01",
+    "difficulty": "Cơ bản",
+    "question": "Trong gói phần mềm **XAMPP** (được dùng ở Lab 01), 5 chữ cái `X - A - M - P - P` đại diện cho những gì?",
+    "options": {
+      "A": "XML, Angular, MongoDB, Python, PHP",
+      "B": "Cross-platform, Apache, MySQL (MariaDB), PHP, Perl",
+      "C": "XHTML, Ajax, MySQL, PostgreSQL, Python",
+      "D": "Cross-platform, ASP.NET, MariaDB, Perl, Pascal"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 01 (trang 1): **X** = Cross-platform (đa nền tảng), **A** = Apache HTTP Server, **M** = MySQL/MariaDB, **P** = PHP, **P** = Perl.",
+    "explanations_wrong": {
+      "A": "Sai — XAMPP không gói Angular, MongoDB hay Python.",
+      "C": "Sai — không có PostgreSQL hay Python trong tên viết tắt XAMPP.",
+      "D": "Sai — A là Apache (không phải ASP.NET), P đầu là PHP (không phải Pascal)."
+    }
+  },
+  {
+    "id": "ch0-l02",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 01",
+    "difficulty": "Trung bình",
+    "question": "Theo Lab 01, để **vô hiệu hóa tính năng Directory Listing** của Apache bằng tập tin `.htaccess`, ta ghi dòng chỉ thị nào?",
+    "options": {
+      "A": "`Options -Indexes`",
+      "B": "`Options +Listing`",
+      "C": "`Disable Directory All`",
+      "D": "`DirectoryIndex Off`"
+    },
+    "correct": "A",
+    "explanation_correct": "Lab 01 (trang 2) nêu 3 cách tắt Directory Listing: (1) tạo file `index.html`/`index.php` ở mọi thư mục; (2) đặt **`Options -Indexes`** trong file `.htaccess`; (3) đổi `Options Indexes` thành `Options -Indexes` trong `httpd.conf` rồi restart Apache.",
+    "explanations_wrong": {
+      "B": "Sai — không có chỉ thị `+Listing` (ngược lại `+Indexes` mới là *bật* liệt kê thư mục).",
+      "C": "Sai — không phải cú pháp hợp lệ của Apache.",
+      "D": "Sai — `DirectoryIndex` dùng để khai báo danh sách file mặc định (`index.php index.html`), không nhận giá trị `Off`."
+    }
+  },
+  {
+    "id": "ch0-l03",
+    "chapter": "ch0",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 01",
+    "difficulty": "Cơ bản",
+    "question": "Đường dẫn thư mục **Web Root** mặc định của XAMPP trên Windows là gì?",
+    "options": {
+      "A": "`C:\\xampp\\www`",
+      "B": "`C:\\xampp\\htdocs`",
+      "C": "`C:\\xampp\\apache\\web`",
+      "D": "`C:\\xampp\\mysql\\public`"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 01 (trang 2), thư mục Web Root mặc định trong XAMPP là **`C:\\xampp\\htdocs`** (có thể đổi bằng cách sửa `httpd.conf` trong `C:\\xampp\\apache\\conf`).",
+    "explanations_wrong": {
+      "A": "Sai — `www` là thư mục mặc định của WampServer/AppServ, không phải XAMPP.",
+      "C": "Sai — không phải thư mục mặc định của XAMPP.",
+      "D": "Sai — `mysql` chỉ chứa dữ liệu/binary CSDL."
+    }
+  },
+  {
+    "id": "ch1-l01",
+    "chapter": "ch1",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 01",
+    "difficulty": "Cơ bản",
+    "question": "Trong HTML Form (Lab 01 gợi ý đọc thêm), cặp thẻ nào dùng để **gom nhóm các input liên quan** và đặt **tiêu đề cho nhóm đó**?",
+    "options": {
+      "A": "`<fieldset>` và `<legend>`",
+      "B": "`<group>` và `<caption>`",
+      "C": "`<formset>` và `<header>`",
+      "D": "`<section>` và `<th>`"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo chuẩn HTML5 & Lab 01 (trang 3): **`<fieldset>`** tạo khung gom nhóm các điều khiển trong form, và **`<legend>`** đặt tiêu đề cho khung nhóm đó.",
+    "explanations_wrong": {
+      "B": "Sai — không có thẻ `<group>` trong HTML; `<caption>` chỉ dùng cho bảng `<table>`.",
+      "C": "Sai — không có thẻ `<formset>` trong HTML.",
+      "D": "Sai — `<th>` là ô tiêu đề của bảng, không dùng trong form."
+    }
+  },
+  {
+    "id": "ch1-l02",
+    "chapter": "ch1",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 01",
+    "difficulty": "Cơ bản",
+    "question": "Khi dùng thẻ `<label>` gắn với một `<input id=\"email\">`, thuộc tính nào của `<label>` giúp bấm vào chữ nhãn sẽ tự focus vào ô input đó?",
+    "options": {
+      "A": "`target=\"email\"`",
+      "B": "`for=\"email\"`",
+      "C": "`ref=\"email\"`",
+      "D": "`name=\"email\"`"
+    },
+    "correct": "B",
+    "explanation_correct": "Thuộc tính **`for`** của `<label>` phải khớp chính xác với thuộc tính **`id`** của `<input>` (giúp tăng UX và accessibility cho trình đọc màn hình).",
+    "explanations_wrong": {
+      "A": "Sai — `target` dùng cho thẻ `<a>` hoặc `<form>` (nơi mở URL).",
+      "C": "Sai — HTML chuẩn không có thuộc tính `ref` trên `<label>`.",
+      "D": "Sai — `name` dùng đặt tên trường gửi lên server trong `<input>`/`<select>`/`<textarea>`, không liên kết `<label>`."
+    }
+  },
+  {
+    "id": "ch2-l01",
+    "chapter": "ch2",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 01",
+    "difficulty": "Cơ bản",
+    "question": "Theo Lab 01 (trang 6), để **căn giữa theo chiều ngang** một thẻ block (vd `<div class=\"container\">` có `width: 700px;`) bên trong phần tử chứa nó, ta dùng thuộc tính CSS nào?",
+    "options": {
+      "A": "`text-align: center;`",
+      "B": "`margin: 0 auto;`",
+      "C": "`float: center;`",
+      "D": "`padding: 0 auto;`"
+    },
+    "correct": "B",
+    "explanation_correct": "Với phần tử block đã xác định `width`, **`margin: 0 auto;`** (tức `margin-left: auto; margin-right: auto;`) tự chia đều khoảng trống 2 bên để căn giữa hộp (đúng y chang đáp án Bài 4 các đề tự luận 2019–2023!).",
+    "explanations_wrong": {
+      "A": "Sai — `text-align: center;` chỉ căn giữa nội dung **inline/chữ bên trong** thẻ, không căn giữa bản thân hộp `div`.",
+      "C": "Sai — CSS **không tồn tại** giá trị `float: center;` (chỉ có `left`, `right`, `none`).",
+      "D": "Sai — `padding` **không hỗ trợ** giá trị `auto`."
+    }
+  },
+  {
+    "id": "ch2-l02",
+    "chapter": "ch2",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 02",
+    "difficulty": "Trung bình",
+    "question": "Trong **Bootstrap 5** (nêu ở Lab 02 trang 3), thay đổi kiến trúc quan trọng nào đã được thực hiện so với Bootstrap 4?",
+    "options": {
+      "A": "Loại bỏ hoàn toàn CSS Grid và Flexbox",
+      "B": "Loại bỏ sự phụ thuộc vào **jQuery**, chuyển sang dùng Vanilla JavaScript",
+      "C": "Không còn hỗ trợ thiết kế Responsive",
+      "D": "Chỉ hoạt động khi chạy cùng PHP 5"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 02 (trang 3): Bootstrap 5 đã **gỡ bỏ hoàn toàn jQuery**, chuyển sang **Vanilla JavaScript** thuần và cải thiện mạnh hệ thống lưới (grid system).",
+    "explanations_wrong": {
+      "A": "Sai — Bootstrap 5 vẫn dựa trên Flexbox và tăng cường CSS Grid helpers.",
+      "C": "Sai — Responsive là lý do cốt lõi để dùng Bootstrap.",
+      "D": "Sai — Bootstrap là thư viện frontend HTML/CSS/JS, hoàn toàn độc lập với phiên bản PHP."
+    }
+  },
+  {
+    "id": "ch2-l03",
+    "chapter": "ch2",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 02",
+    "difficulty": "Trung bình",
+    "question": "Khi thiết kế Responsive Web Design theo phương pháp **Mobile-First**, ta thường sử dụng điều kiện Media Query nào?",
+    "options": {
+      "A": "`max-width` tăng dần từ 320px đến 1200px",
+      "B": "`min-width` tăng dần (vd `320px`, `480px`, `768px`, `992px`, `1200px`)",
+      "C": "`device-height` cố định",
+      "D": "`max-width: 100px`"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 02 (trang 1–2): **Mobile-First** viết CSS mặc định cho màn hình nhỏ trước, sau đó mở rộng dần bằng **`@media only screen and (min-width: ...)`**; ngược lại Non-Mobile-First dùng `max-width` giảm dần.",
+    "explanations_wrong": {
+      "A": "Sai — `max-width` giảm dần từ desktop xuống mobile là phương pháp **Non-Mobile-First (Desktop-First)**.",
+      "C": "Sai — responsive layout web chủ yếu dựa theo `width` (chiều rộng viewport), không khóa `device-height`.",
+      "D": "Sai — `100px` nhỏ hơn mọi điện thoại thực tế."
+    }
+  },
+  {
+    "id": "ch2-l04",
+    "chapter": "ch2",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 02",
+    "difficulty": "Cơ bản",
+    "question": "Trong Chrome DevTools / Web Inspector, phím tắt nào bật/tắt **Toggle Device Toolbar** để giả lập màn hình điện thoại, máy tính bảng?",
+    "options": {
+      "A": "`Ctrl + Shift + M`",
+      "B": "`Ctrl + Shift + S`",
+      "C": "`Alt + F4`",
+      "D": "`Ctrl + P`"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Lab 02 (trang 2): sau khi mở DevTools (`F12`), nhấn **`Ctrl + Shift + M`** để bật/tắt thanh công cụ giả lập thiết bị di động (Toggle Device Toolbar).",
+    "explanations_wrong": {
+      "B": "Sai — thường là lưu tất cả file/chụp màn hình trình duyệt, không phải Device Toolbar.",
+      "C": "Sai — `Alt + F4` đóng cửa sổ ứng dụng.",
+      "D": "Sai — `Ctrl + P` mở hộp thoại in trang."
+    }
+  },
+  {
+    "id": "ch3-l01",
+    "chapter": "ch3",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 02",
+    "difficulty": "Cơ bản",
+    "question": "Khi xử lý dữ liệu lấy từ ô nhập liệu `<input id=\"num1\">` trong HTML Form bằng JavaScript (`document.getElementById('num1').value`), kiểu dữ liệu trả về của `.value` là gì?",
+    "options": {
+      "A": "Luôn là `number` nếu người dùng gõ chữ số",
+      "B": "Luôn là `string` (chuỗi) — cần ép kiểu bằng `parseFloat()` / `Number()` trước khi cộng số học",
+      "C": "Luôn là `boolean`",
+      "D": "Luôn là `array`"
+    },
+    "correct": "B",
+    "explanation_correct": "Thuộc tính **`.value`** của `<input>` (kể cả `type=\"number\"`) luôn trả về **kiểu chuỗi (`string`)**! Nếu viết `a + b` trực tiếp sẽ bị **nối chuỗi** (`'2' + '4' === '24'`), nên phải dùng `parseFloat()` / `Number()` và kiểm tra `isNaN()` (giống Bài 3 đề HK1 2019–2020 & Lab 02 Bài 2).",
+    "explanations_wrong": {
+      "A": "Sai — ngay cả `<input type=\"number\">`, `.value` trong JS vẫn là `string` (phải dùng `.valueAsNumber` hoặc `Number()`/`parseFloat()` nếu muốn kiểu số).",
+      "C": "Sai — trạng thái tích của checkbox/radio mới là boolean (`.checked`).",
+      "D": "Sai — `.value` trả về chuỗi đơn."
+    }
+  },
+  {
+    "id": "ch3-l02",
+    "chapter": "ch3",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 02",
+    "difficulty": "Trung bình",
+    "question": "Trong ứng dụng **To-Do List (Lab 02 Phần 2 Bài 1)**, vì sao nút **'Xóa'** nằm bên trong thẻ `<li>` phải gọi **`event.stopPropagation()`**?",
+    "options": {
+      "A": "Để ngăn trình duyệt tải lại trang",
+      "B": "Để ngăn sự kiện `click` trên nút 'Xóa' nổi bọt (bubble) lên thẻ `<li>` cha và vô tình kích hoạt chức năng đánh dấu hoàn thành",
+      "C": "Để xóa luôn toàn bộ danh sách `<ul>`",
+      "D": "Để tự động lưu dữ liệu vào MySQL"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 02 (trang 8): vì nút 'Xóa' là con của `<li>`, nếu không gọi **`event.stopPropagation()`**, sự kiện click sẽ **bubble** lên `<li>` và kích hoạt handler `classList.toggle('completed')` của `<li>`.",
+    "explanations_wrong": {
+      "A": "Sai — ngăn hành vi mặc định (như submit form hay theo link `<a>`) là hàm **`event.preventDefault()`**, không phải `stopPropagation()`!",
+      "C": "Sai — xóa phần tử khỏi DOM dùng `element.remove()`, không phải `stopPropagation()`.",
+      "D": "Sai — `stopPropagation()` chỉ kiểm soát lan truyền sự kiện DOM phía client."
+    },
+    "tip": "Cặp bài trùng hay hỏi: **`preventDefault()`** = chặn hành vi mặc định của trình duyệt; **`stopPropagation()`** = chặn sự kiện nổi bọt lên thẻ cha!"
+  },
+  {
+    "id": "ch4-l01",
+    "chapter": "ch4",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 03",
+    "difficulty": "Cơ bản",
+    "question": "Trong bài thực hành PHP File I/O (Lab 03 Phần 1 Bài 5), cặp hàm nào dùng để **tách chuỗi nhiều dòng thành mảng** và **ghép mảng trở lại thành chuỗi nhiều dòng**?",
+    "options": {
+      "A": "`split()` và `join()`",
+      "B": "`explode(\"\\n\", $str)` và `implode(\"\\n\", $arr)`",
+      "C": "`cut()` và `merge()`",
+      "D": "`parse_lines()` và `save_lines()`"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 03 (trang 3): PHP dùng **`explode(\"\\n\", $text)`** để tách chuỗi theo ký tự xuống dòng thành mảng, và **`implode(\"\\n\", $tasks)`** để nối mảng lại thành chuỗi trước khi ghi bằng `file_put_contents()`.",
+    "explanations_wrong": {
+      "A": "Sai — `.split()` và `.join()` là tên hàm của **JavaScript** (trong PHP `split()` đã bị gỡ từ PHP 7).",
+      "C": "Sai — không tồn tại hàm `cut()`/`merge()` cho việc tách–ghép chuỗi PHP.",
+      "D": "Sai — PHP không có hàm tích hợp tên `parse_lines()` / `save_lines()`."
+    }
+  },
+  {
+    "id": "ch4-l02",
+    "chapter": "ch4",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 03",
+    "difficulty": "Cơ bản",
+    "question": "Hàm PHP nào nên được gọi khi hiển thị dữ liệu do người dùng nhập ra HTML (như trong Lab 03 Bài 5 & Đề CK 2021–2022) để chống lỗi phá vỡ HTML và **XSS cơ bản**?",
+    "options": {
+      "A": "`htmlspecialchars()` (hoặc `htmlentities()`)",
+      "B": "`addslashes()`",
+      "C": "`strtoupper()`",
+      "D": "`base64_encode()`"
+    },
+    "correct": "A",
+    "explanation_correct": "**`htmlspecialchars()`** chuyển `<`, `>`, `&`, `\"` thành HTML entities (`&lt;`, `&gt;`, `&amp;`, `&quot;`), khiến trình duyệt hiển thị chúng như văn bản thường thay vì thực thi thẻ `<script>` độc hại.",
+    "explanations_wrong": {
+      "B": "Sai — `addslashes()` chỉ thêm dấu `\\` trước nháy đơn/kép (cách cũ yếu cho chuỗi SQL), không chống được XSS trong HTML.",
+      "C": "Sai — `strtoupper()` chỉ chuyển chữ thành in hoa.",
+      "D": "Sai — `base64_encode()` làm người dùng không đọc được nội dung gốc (ví dụ `'Hello'` thành `'SGVsbG8='`)."
+    }
+  },
+  {
+    "id": "ch4-l03",
+    "chapter": "ch4",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 03",
+    "difficulty": "Trung bình",
+    "question": "Trong Lab 03 (trang 3), để xóa **1 phần tử tại chỉ số `$id`** ra khỏi mảng `$tasks` (và tự đánh lại chỉ số mảng), ta dùng hàm PHP nào?",
+    "options": {
+      "A": "`array_splice($tasks, $id, 1);`",
+      "B": "`array_push($tasks, $id);`",
+      "C": "`array_reverse($tasks);`",
+      "D": "`explode($tasks, $id);`"
+    },
+    "correct": "A",
+    "explanation_correct": "**`array_splice($tasks, $id, 1)`** cắt bỏ đúng `1` phần tử bắt đầu từ offset `$id` và tự động sắp xếp lại chỉ số số nguyên (0, 1, 2...).",
+    "explanations_wrong": {
+      "B": "Sai — `array_push()` dùng để **thêm** phần tử vào cuối mảng.",
+      "C": "Sai — `array_reverse()` chỉ đảo ngược thứ tự mảng.",
+      "D": "Sai — `explode()` dùng để tách chuỗi, không xóa phần tử mảng."
+    }
+  },
+  {
+    "id": "ch5-l01",
+    "chapter": "ch5",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 03",
+    "difficulty": "Cơ bản",
+    "question": "Kể từ PHP 5+, hai thư viện/extension chính được khuyến nghị dùng để kết nối PHP với MySQL (được nêu trong Lab 03 trang 4) là gì?",
+    "options": {
+      "A": "`mysqli` và `PDO` (PHP Data Objects)",
+      "B": "`mysql_*` và `sqlite2`",
+      "C": "`jQuery` và `AJAX`",
+      "D": "`XMLHttpRequest` và `Fetch`"
+    },
+    "correct": "A",
+    "explanation_correct": "Lab 03 (trang 4) nêu rõ 2 thư viện chuẩn: **`mysqli`** (chuyên MySQL, hỗ trợ procedural & OOP) và **`PDO`** (hỗ trợ nhiều hệ quản trị CSDL khác nhau, OOP, prepared statements mạnh).",
+    "explanations_wrong": {
+      "B": "Sai — extension `mysql_*` cũ đã bị loại bỏ hoàn toàn từ PHP 7.",
+      "C": "Sai — jQuery và AJAX chạy phía client trình duyệt, không kết nối trực tiếp DB.",
+      "D": "Sai — XHR và Fetch là API HTTP phía client."
+    }
+  },
+  {
+    "id": "ch6-l01",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo thông báo thi CK (Fetch API)",
+    "difficulty": "Trung bình",
+    "question": "Trong JavaScript hiện đại, phương thức **`fetch(url)`** trả về kiểu dữ liệu gì ngay khi gọi?",
+    "options": {
+      "A": "Một **Promise** sẽ resolve thành đối tượng **`Response`**",
+      "B": "Chuỗi JSON đã được parse sẵn thành object",
+      "C": "Một đối tượng `XMLHttpRequest`",
+      "D": "Mã trạng thái HTTP dạng số nguyên (vd `200`)"
+    },
+    "correct": "A",
+    "explanation_correct": "**`fetch()`** là API bất đồng bộ hiện đại của `window`: trả về ngay một **`Promise<Response>`**. Sau đó ta gọi thêm **`response.json()`** (hoặc `response.text()`) — vốn cũng trả về Promise — để lấy dữ liệu!",
+    "explanations_wrong": {
+      "B": "Sai — phải gọi tiếp `.then(res => res.json())` hoặc `await res.json()` mới parse được JSON.",
+      "C": "Sai — Fetch là API thay thế mới hơn, không trả về `XMLHttpRequest`.",
+      "D": "Sai — muốn xem mã HTTP phải đọc thuộc tính `response.status` sau khi Promise resolve."
+    }
+  },
+  {
+    "id": "ch6-l02",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo thông báo thi CK (Fetch API)",
+    "difficulty": "Nâng cao",
+    "question": "Điểm bẫy rất hay gặp với **`fetch()`**: chuyện gì xảy ra khi server trả về mã lỗi HTTP **`404 Not Found`** hoặc **`500 Internal Server Error`**?",
+    "options": {
+      "A": "Promise của `fetch()` **không bị reject** — vẫn vào `.then()`, chỉ có `response.ok` là `false`",
+      "B": "Promise của `fetch()` tự động nhảy ngay vào khối `.catch()`",
+      "C": "Trình duyệt tự động reload lại toàn bộ trang web",
+      "D": "`fetch()` tự động chuyển sang dùng `XMLHttpRequest`"
+    },
+    "correct": "A",
+    "explanation_correct": "Trong chuẩn Fetch API, **`fetch()` chỉ reject Promise khi có lỗi mạng/CORS** (không nhận được phản hồi HTTP). Với `404` hay `500`, `fetch()` vẫn resolve bình thường nên ta phải tự kiểm tra **`if (!response.ok) throw new Error(response.status);`**!",
+    "explanations_wrong": {
+      "B": "Sai — đây là **bẫy phổ biến nhất** khi dùng `fetch()` so với `axios` (axios tự reject khi 4xx/5xx).",
+      "C": "Sai — Fetch chạy nền bất đồng bộ, không reload trang.",
+      "D": "Sai — không có cơ chế tự fallback về XHR."
+    }
+  },
+  {
+    "id": "ch6-l03",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo thông báo thi CK (Fetch API)",
+    "difficulty": "Trung bình",
+    "question": "Khi dùng `fetch()` để gửi dữ liệu **JSON** lên API bằng phương thức `POST`, cấu hình nào sau đây là **ĐÚNG**?",
+    "options": {
+      "A": "`fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })`",
+      "B": "`fetch(url, { method: 'POST', body: data })` (truyền thẳng JS object chưa stringify)",
+      "C": "`fetch(url, { type: 'POST', json: data })`",
+      "D": "`fetch.post(url, data)`"
+    },
+    "correct": "A",
+    "explanation_correct": "Khi gửi JSON bằng `fetch()`: chỉ định **`method: 'POST'`**, header **`'Content-Type': 'application/json'`** và chuyển object thành chuỗi qua **`JSON.stringify(data)`** đặt ở **`body`**.",
+    "explanations_wrong": {
+      "B": "Sai — truyền thẳng JS object vào `body` sẽ bị ép thành chuỗi `\"[object Object]\"`!",
+      "C": "Sai — `type` là tùy chọn của jQuery `$.ajax()`, không phải Fetch API (Fetch dùng `method` và `body`).",
+      "D": "Sai — `fetch` là một hàm, không có phương thức `fetch.post()` (đó là cú pháp của **Axios**: `axios.post()`)."
+    }
+  },
+  {
+    "id": "ch6-l04",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 02",
+    "difficulty": "Cơ bản",
+    "question": "Điểm khác biệt giữa `document.querySelector('.item')` và `document.querySelectorAll('.item')` (Lab 02 trang 7) là gì?",
+    "options": {
+      "A": "`querySelector` trả về **phần tử đầu tiên** khớp selector CSS; `querySelectorAll` trả về **NodeList gồm tất cả** phần tử khớp",
+      "B": "`querySelector` chỉ chọn theo `id`, không dùng được `.class`",
+      "C": "`querySelectorAll` trả về duy nhất 1 phần tử cuối cùng",
+      "D": "Hai phương thức giống hệt nhau"
+    },
+    "correct": "A",
+    "explanation_correct": "Cả hai đều nhận **CSS selector** bất kỳ (`#id`, `.class`, `div > p`), nhưng `querySelector()` trả về **phần tử khớp đầu tiên** (hoặc `null`), còn `querySelectorAll()` trả về **NodeList** tất cả phần tử khớp.",
+    "explanations_wrong": {
+      "B": "Sai — `querySelector` hỗ trợ mọi CSS selector hợp lệ (`#id`, `.class`, `[attr]`,...).",
+      "C": "Sai — trả về toàn bộ danh sách khớp, không chỉ phần tử cuối.",
+      "D": "Sai — giá trị trả về khác nhau (Element vs NodeList)."
+    }
+  },
+  {
+    "id": "ch6-l05",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 03",
+    "difficulty": "Cơ bản",
+    "question": "Trong **jQuery AJAX** (Lab 03 trang 5), phương thức nào tải **trực tiếp nội dung HTML từ URL** và **chèn ngay vào bên trong phần tử DOM** được chọn (vd `$('#box').load('part.html')`)?",
+    "options": {
+      "A": "`.load()`",
+      "B": "`$.getScript()`",
+      "C": "`$.getJSON()`",
+      "D": "`.empty()`"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Lab 03 (trang 5): **`.load()`** tải HTML từ URL từ xa và chèn thẳng vào DOM của phần tử đang chọn.",
+    "explanations_wrong": {
+      "B": "Sai — `$.getScript()` tải và **thực thi một file JavaScript** từ xa.",
+      "C": "Sai — `$.getJSON()` tải dữ liệu định dạng **JSON**.",
+      "D": "Sai — `.empty()` chỉ xóa các node con hiện có, không gọi AJAX."
+    }
+  },
+  {
+    "id": "ch6-l06",
+    "chapter": "ch6",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 02",
+    "difficulty": "Cơ bản",
+    "question": "Trong nhóm đối tượng **BOM (Browser Object Model)** nêu ở Lab 02 (trang 6), đối tượng nào cung cấp thông tin về **kích thước màn hình** và đối tượng nào quản lý **lịch sử duyệt web (Back/Forward)**?",
+    "options": {
+      "A": "`screen` và `history`",
+      "B": "`location` và `document`",
+      "C": "`navigator` và `style`",
+      "D": "`alert` và `console`"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Lab 02 (trang 6): `window.screen` chứa thông tin độ phân giải màn hình thiết bị, `window.history` chứa lịch sử điều hướng (`back()`, `forward()`), `navigator` chứa thông tin trình duyệt, `location` chứa URL.",
+    "explanations_wrong": {
+      "B": "Sai — `location` quản lý URL hiện tại; `document` thuộc DOM (cây HTML).",
+      "C": "Sai — `navigator` chứa thông tin trình duyệt/OS; `style` là thuộc tính CSS của phần tử DOM.",
+      "D": "Sai — `alert` là hàm hộp thoại của `window`, `console` là công cụ log."
+    }
+  },
+  {
+    "id": "ch7-l01",
+    "chapter": "ch7",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 04",
+    "difficulty": "Trung bình",
+    "question": "Khi thiết lập Cookie với cờ **`HttpOnly`** (nêu ở Lab 04 trang 3), tác dụng bảo mật chính của nó là gì?",
+    "options": {
+      "A": "Chỉ gửi cookie qua kết nối HTTPS mã hóa",
+      "B": "Ngăn **JavaScript phía client (`document.cookie`)** đọc/chỉnh sửa cookie này, giúp giảm rủi ro đánh cắp Session ID qua **XSS**",
+      "C": "Tự động xóa cookie sau 5 giây",
+      "D": "Cho phép mọi website domain khác đọc cookie"
+    },
+    "correct": "B",
+    "explanation_correct": "Cờ **`HttpOnly`** khóa không cho mã JavaScript truy xuất cookie qua `document.cookie` — cookie chỉ được gửi tự động trong HTTP header. Nếu trang dính XSS, attacker khó lấy trộm `PHPSESSID` hơn!",
+    "explanations_wrong": {
+      "A": "Sai — bắt buộc chỉ gửi qua HTTPS là tác dụng của cờ **`Secure`**, không phải `HttpOnly`!",
+      "C": "Sai — thời hạn sống do `Expires` hoặc `Max-Age` quyết định.",
+      "D": "Sai — phạm vi tên miền do `Domain` và `SameSite` kiểm soát."
+    }
+  },
+  {
+    "id": "ch7-l02",
+    "chapter": "ch7",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 04",
+    "difficulty": "Cơ bản",
+    "question": "Trong JavaScript, để đọc chuỗi các cookie (không phải `HttpOnly`) của trang hiện tại, ta truy xuất thuộc tính nào?",
+    "options": {
+      "A": "`window.cookieList`",
+      "B": "`document.cookie`",
+      "C": "`$_COOKIE`",
+      "D": "`navigator.cookies`"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 04 (trang 2–3): trong JavaScript dùng **`document.cookie`** để đọc/tạo/sửa/xóa cookie (còn `$_COOKIE` là của PHP phía server).",
+    "explanations_wrong": {
+      "A": "Sai — không tồn tại `window.cookieList`.",
+      "C": "Sai — `$_COOKIE` là biến siêu toàn cục của **PHP**, không tồn tại trong JavaScript.",
+      "D": "Sai — không tồn tại `navigator.cookies` (chỉ có `navigator.cookieEnabled` trả boolean)."
+    }
+  },
+  {
+    "id": "ch7-l03",
+    "chapter": "ch7",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 04",
+    "difficulty": "Cơ bản",
+    "question": "Loại lưu trữ dữ liệu phía trình duyệt nào (nêu trong Lab 04 trang 2) là **NoSQL database tích hợp sẵn** cho phép lưu trữ dữ liệu lớn có cấu trúc/index và chạy bất đồng bộ?",
+    "options": {
+      "A": "`IndexedDB`",
+      "B": "`Cookie`",
+      "C": "`PHP $_SESSION`",
+      "D": "`robots.txt`"
+    },
+    "correct": "A",
+    "explanation_correct": "**`IndexedDB`** là hệ cơ sở dữ liệu hướng đối tượng/NoSQL mạnh mẽ phía trình duyệt (dung lượng lớn hơn nhiều so với ~4KB của Cookie và ~5MB của `localStorage`).",
+    "explanations_wrong": {
+      "B": "Sai — Cookie chỉ là file text nhỏ (~4KB) gửi kèm mọi HTTP request.",
+      "C": "Sai — `$_SESSION` lưu trên **server**, không phải browser storage.",
+      "D": "Sai — `robots.txt` là file cấu hình SEO cho crawler."
+    }
+  },
+  {
+    "id": "ch8-l01",
+    "chapter": "ch8",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 04",
+    "difficulty": "Cơ bản",
+    "question": "Trong PHP khi xây dựng RESTful API (Lab 04 trang 4), hàm nào dùng để thiết lập **HTTP status code** trả về cho client (ví dụ `201 Created`, `400 Bad Request`, `404 Not Found`)?",
+    "options": {
+      "A": "`http_response_code(404);`",
+      "B": "`echo_status(404);`",
+      "C": "`mysqli_status(404);`",
+      "D": "`json_status(404);`"
+    },
+    "correct": "A",
+    "explanation_correct": "Lab 04 (trang 4) liệt kê **`http_response_code()`** dùng để lấy hoặc đặt mã trạng thái HTTP phản hồi từ script PHP (kèm `header('Content-Type: application/json')` và `echo json_encode(...)`).",
+    "explanations_wrong": {
+      "B": "Sai — không tồn tại hàm `echo_status()` trong PHP.",
+      "C": "Sai — không tồn tại hàm `mysqli_status()`.",
+      "D": "Sai — không tồn tại hàm `json_status()`."
+    }
+  },
+  {
+    "id": "ch8-l02",
+    "chapter": "ch8",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Lab 04",
+    "difficulty": "Cơ bản",
+    "question": "Công cụ **Postman** (được thực hành ở Lab 04 trang 4) thường dùng để làm gì trong phát triển Web Services?",
+    "options": {
+      "A": "Biên dịch mã PHP sang mã máy",
+      "B": "Kiểm thử các API / Web Services (gửi request GET, POST, PUT, DELETE... và kiểm tra status code, headers, body JSON/XML)",
+      "C": "Thiết kế layout HTML/CSS kéo thả",
+      "D": "Quản lý phân quyền tài khoản Windows"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Lab 04 (trang 4): **Postman** là công cụ kiểm thử Web Services (như RESTful API), hỗ trợ chọn HTTP method, endpoint, headers/params/body và xem status code + response headers + body.",
+    "explanations_wrong": {
+      "A": "Sai — PHP là ngôn ngữ thông dịch phía server, không biên dịch bằng Postman.",
+      "C": "Sai — Postman không phải công cụ thiết kế giao diện web.",
+      "D": "Sai — không liên quan đến quản trị Windows."
+    }
+  }
+]

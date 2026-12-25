@@ -1,0 +1,655 @@
+[
+  {
+    "id": "ch9-e01",
+    "chapter": "ch9",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q14)",
+    "difficulty": "Cơ bản",
+    "question": "Tập tin **`robots.txt`** trên một website có chức năng gì?",
+    "options": {
+      "A": "Triển khai thiết kế giao diện website",
+      "B": "Cung cấp chỉ dẫn cho các trình thu thập (search engine crawlers) biết trang nào được truy cập hoặc cần bỏ qua",
+      "C": "Lưu trữ dữ liệu phân tích lưu lượng truy cập (analytics) cho SEO",
+      "D": "Định nghĩa danh sách từ khóa để xếp hạng SEO"
+    },
+    "correct": "B",
+    "explanation_correct": "`robots.txt` đặt tại thư mục gốc của site, dùng các chỉ thị `User-agent`, `Allow`, `Disallow`, `Sitemap` để **hướng dẫn bot/crawler** nên thu thập hay bỏ qua URL nào.",
+    "explanations_wrong": {
+      "A": "Sai — thiết kế giao diện do HTML/CSS đảm nhiệm.",
+      "C": "Sai — phân tích analytics do các công cụ như Google Analytics lưu trữ, không lưu trong `robots.txt`.",
+      "D": "Sai — từ khóa SEO nằm trong nội dung trang, heading và meta tags (không đặt trong `robots.txt`)."
+    }
+  },
+  {
+    "id": "ch9-e02",
+    "chapter": "ch9",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q15)",
+    "difficulty": "Cơ bản",
+    "question": "Xét về góc độ SEO và khả năng tiếp cận (accessibility), thẻ liên kết `<a>` nào sau đây là **thực hành tốt nhất (best practice)**?",
+    "options": {
+      "A": "<a href=\"p.html\">click here</a>",
+      "B": "<a href=\"p.html\">more info</a>",
+      "C": "<a href=\"p.html\">Web Programming Course</a>",
+      "D": "<a href=\"#\">Read more</a>"
+    },
+    "correct": "C",
+    "explanation_correct": "Anchor text **`Web Programming Course`** mô tả **chính xác, giàu từ khóa** về nội dung trang đích, giúp cả người dùng khiếm thị (screen reader) lẫn công cụ tìm kiếm hiểu rõ liên kết nói về gì.",
+    "explanations_wrong": {
+      "A": "Sai — `'click here'` vô nghĩa khi tách riêng khỏi ngữ cảnh xung quanh, kém cho SEO & accessibility.",
+      "B": "Sai — `'more info'` quá chung chung, không chứa từ khóa mô tả trang đích.",
+      "D": "Sai — vừa trỏ `href=\"#\"` rỗng vừa dùng anchor text `'Read more'` mơ hồ."
+    }
+  },
+  {
+    "id": "ch9-e03",
+    "chapter": "ch9",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q11)",
+    "difficulty": "Cơ bản",
+    "question": "Chương trình thu thập thông tin các trang web của các cỗ máy tìm kiếm thường được gọi là gì?",
+    "options": {
+      "A": "crawler, robot, inspector",
+      "B": "crawler, spider, inspector",
+      "C": "spider, robot, inspector",
+      "D": "crawler, spider, robot"
+    },
+    "correct": "D",
+    "explanation_correct": "Ba tên gọi phổ biến của chương trình quét thu thập trang web cho search engine là **`crawler`**, **`spider`** và **`robot`** (bot).",
+    "explanations_wrong": {
+      "A": "Sai — `inspector` là công cụ DevTools kiểm tra HTML/CSS trên trình duyệt, không phải bot tìm kiếm.",
+      "B": "Sai — chứa từ sai `inspector`.",
+      "C": "Sai — chứa từ sai `inspector`."
+    }
+  },
+  {
+    "id": "ch9-e04",
+    "chapter": "ch9",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q23) & HK2 2020-2021 (Q4)",
+    "difficulty": "Cơ bản",
+    "question": "Ứng dụng nào dưới đây **KHÔNG phải** là một cỗ máy tìm kiếm web (search engine)?",
+    "options": {
+      "A": "Altavista",
+      "B": "Yahoo",
+      "C": "Google",
+      "D": "Gmail"
+    },
+    "correct": "D",
+    "explanation_correct": "**Gmail** là dịch vụ **thư điện tử (email)** của Google, không phải cỗ máy tìm kiếm web.",
+    "explanations_wrong": {
+      "A": "Sai — AltaVista là một trong những search engine nổi tiếng đời đầu của Web.",
+      "B": "Sai — Yahoo Search là cỗ máy tìm kiếm web.",
+      "C": "Sai — Google Search là cỗ máy tìm kiếm web lớn nhất hiện nay."
+    }
+  },
+  {
+    "id": "ch9-e05",
+    "chapter": "ch9",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q25) & HK2 2020-2021 (Q30)",
+    "difficulty": "Cơ bản",
+    "question": "Chọn phát biểu **ĐÚNG NHẤT** về phần tử `<meta name=\"description\">` trong tài liệu HTML?",
+    "options": {
+      "A": "Chứa thông tin mô tả ngắn gọn về trang web",
+      "B": "Chứa thông tin mô tả luôn được hiển thị **phía trên** URL trong trang kết quả tìm kiếm của Google",
+      "C": "Thông tin này không bao giờ xuất hiện trong trang kết quả tìm kiếm của Google",
+      "D": "Chứa danh sách các từ khóa của trang web"
+    },
+    "correct": "A",
+    "explanation_correct": "`<meta name=\"description\" content=\"...\">` cung cấp đoạn **tóm tắt mô tả ngắn gọn** nội dung trang web, thường được Google hiển thị làm đoạn trích (snippet) **bên dưới** tiêu đề/URL trên SERP.",
+    "explanations_wrong": {
+      "B": "Sai — trên SERP, đoạn mô tả hiển thị **bên DƯỚI** URL và tiêu đề, không phải phía trên!",
+      "C": "Sai — meta description thường xuyên được dùng làm snippet hiển thị trực tiếp trên SERP.",
+      "D": "Sai — danh sách từ khóa là thẻ `<meta name=\"keywords\">` (hiện hầu như không còn dùng cho xếp hạng Google)."
+    }
+  },
+  {
+    "id": "ch9-e06",
+    "chapter": "ch9",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q35) & HK2 2020-2021 (Q45)",
+    "difficulty": "Cơ bản",
+    "question": "Sơ đồ trang web (**sitemap**) dùng cho SEO là tập tin chứa dữ liệu theo định dạng chuẩn nào?",
+    "options": {
+      "A": "json",
+      "B": "txt",
+      "C": "rss",
+      "D": "xml"
+    },
+    "correct": "D",
+    "explanation_correct": "Theo Slide Chương 9 (trang 28) & PHP-MVC (trang 19): Sitemap chuẩn (vd `sitemap.xml`) sử dụng định dạng **`XML`** liệt kê các URL cùng `<lastmod>`, `<changefreq>`, `<priority>`.",
+    "explanations_wrong": {
+      "A": "Sai — JSON dùng cho API/trao đổi dữ liệu web, không phải định dạng sitemap chuẩn SEO.",
+      "B": "Sai — dù tồn tại `urllist.txt` đơn giản của Yahoo cũ, định dạng chuẩn quốc tế mà Google/SEO sử dụng là **`XML`**.",
+      "C": "Sai — RSS là định dạng nguồn cấp tin tức/bài đăng (feed), khác sitemap cấu trúc toàn site."
+    }
+  },
+  {
+    "id": "ch9-e07",
+    "chapter": "ch9",
+    "source": "past_exam",
+    "exam_ref": "HK2 2020-2021 (Q49)",
+    "difficulty": "Cơ bản",
+    "question": "Trong SEO, từ viết tắt **SERP** có nghĩa là gì?",
+    "options": {
+      "A": "Search Engine Results Page",
+      "B": "Standard Enlisting Rank Protocol",
+      "C": "Search Engine Rating Procedure",
+      "D": "Search Entry Rating Procedure"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide Chương 9 (trang 10): **SERP** = **Search Engine Results Page** — trang hiển thị danh sách kết quả tìm kiếm (gồm cả kết quả trả phí và tự nhiên/organic).",
+    "explanations_wrong": {
+      "B": "Sai — cụm từ tự chế gây nhiễu, không tồn tại trong SEO.",
+      "C": "Sai — cụm từ gây nhiễu, không phải viết tắt chuẩn của SERP.",
+      "D": "Sai — cụm từ gây nhiễu."
+    }
+  },
+  {
+    "id": "ch9-g01",
+    "chapter": "ch9",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch9",
+    "difficulty": "Trung bình",
+    "question": "Theo hướng dẫn On-Page SEO cho thẻ Heading trong Slide Chương 9, phát biểu nào **ĐÚNG**?",
+    "options": {
+      "A": "Nên đặt càng nhiều thẻ `<h1>` càng tốt trên mỗi trang",
+      "B": "Mỗi trang nên chỉ có **1 thẻ `<h1>`** đầu tiên chứa từ khóa chính và không nhảy cóc cấp độ (vd `h2` → `h4`)",
+      "C": "Nên dùng inline style trên heading thay vì CSS",
+      "D": "Nên nhảy từ `h1` thẳng xuống `h5` để chữ đẹp hơn"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide Chương 9 (trang 25) nêu rõ: 1 `<h1>` mỗi trang là heading đầu tiên, có thể nhiều `<h2>`–`<h6>`, **không nhảy cấp** (`h2` → `h4`), và tạo kiểu bằng CSS (không dùng inline styles).",
+    "explanations_wrong": {
+      "A": "Sai — khuyến nghị chỉ nên đặt **1 thẻ `<h1>`** cho tiêu đề chính của trang.",
+      "C": "Sai — slide khuyến cáo rõ: *'Style your headings with CSS, not inline styles'*.",
+      "D": "Sai — vi phạm quy tắc phân cấp logic ngữ nghĩa."
+    }
+  },
+  {
+    "id": "ch9-g02",
+    "chapter": "ch9",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch9",
+    "difficulty": "Cơ bản",
+    "question": "Hệ thống chấm điểm **PageRank** của Google đánh giá tầm quan trọng của trang web trên thang điểm nào?",
+    "options": {
+      "A": "Thang tuyến tính từ 0 đến 100",
+      "B": "Thang logarit từ 1 đến 10",
+      "C": "Thang chữ cái từ F đến A+",
+      "D": "Số nguyên dương không giới hạn"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 9 (trang 7): *'PageRank is scored on a **logarithmic scale between 1 and 10**'* (ví dụ các trang rất uy tín đạt PR 9–10).",
+    "explanations_wrong": {
+      "A": "Sai — 0–100 là thang điểm của các công cụ bên thứ ba như Moz Domain Authority hay PageSpeed.",
+      "C": "Sai — PageRank không dùng điểm chữ.",
+      "D": "Sai — PageRank giới hạn từ 1 đến 10."
+    }
+  },
+  {
+    "id": "ch9-g03",
+    "chapter": "ch9",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch9",
+    "difficulty": "Trung bình",
+    "question": "Hành động nào sau đây thuộc kỹ thuật **Off-Page SEO mũ đen (sai quy cách)** cần tránh?",
+    "options": {
+      "A": "Tạo Infographic hữu ích để các website uy tín tự chia sẻ",
+      "B": "Spam link và mua hàng loạt backlink chất lượng thấp",
+      "C": "Xây dựng nội dung chất lượng gắn kết cộng đồng trên mạng xã hội",
+      "D": "Tạo URL sạch thân thiện SEO không chứa query string rườm rà"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide Chương 9 (trang 49): spam link, **mua số lượng lớn backlink**, đăng bài kém chất lượng, lặp lại 1 bài là các cách xây dựng liên kết **SAI** (có thể bị Google Panda/Penguin phạt).",
+    "explanations_wrong": {
+      "A": "Sai — Infographic là case study Off-Page SEO chuẩn mực được Slide nêu ví dụ (trang 46–47).",
+      "C": "Sai — social signals là tín hiệu xếp hạng tự nhiên tốt.",
+      "D": "Sai — URL sạch là **On-Page SEO đúng cách**."
+    }
+  },
+  {
+    "id": "ch9-g04",
+    "chapter": "ch9",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Ch9",
+    "difficulty": "Cơ bản",
+    "question": "URL nào sau đây được coi là **SEO-friendly URL** (thân thiện với công cụ tìm kiếm)?",
+    "options": {
+      "A": "`www.example.com/?p=578544&cat=12`",
+      "B": "`www.example.com/products/smartcardreader`",
+      "C": "`www.example.com/page.php?id=99812&s=xyz`",
+      "D": "`www.example.com/index.php?a=1&b=2`"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide Chương 9 (trang 31): SEO-friendly URL là URL có cấu trúc rõ ràng, **không chứa query string vô nghĩa** mà dùng **từ khóa mô tả** nội dung (`/products/smartcardreader`).",
+    "explanations_wrong": {
+      "A": "Sai — chứa tham số query string mã số `p=578544` không có ý nghĩa ngữ nghĩa.",
+      "C": "Sai — tương tự, chứa `id=99812&s=xyz` khó đọc với người dùng và bot.",
+      "D": "Sai — `a=1&b=2` không mô tả bất kỳ nội dung nào của trang."
+    }
+  },
+  {
+    "id": "ch10-e01",
+    "chapter": "ch10",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q30)",
+    "difficulty": "Cơ bản",
+    "question": "Chức năng chính của tập tin **`.htaccess`** trên máy chủ Apache là gì?",
+    "options": {
+      "A": "Lưu trữ hình ảnh và mã nguồn script của website",
+      "B": "Cấu hình thiết lập máy chủ theo thư mục và quản lý **URL rewriting**",
+      "C": "Lưu trữ nội dung bài viết và cơ sở dữ liệu",
+      "D": "Ghi nhật ký (log) mọi lượt truy cập của người dùng"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide `PHP-MVC.pdf` (trang 16–18): **`.htaccess`** cho phép cấu hình Apache ở cấp thư mục, điển hình là **`mod_rewrite` (`RewriteEngine On`, `RewriteRule`)** để biến đổi URL thân thiện SEO, redirect 301 chống duplicate content và kiểm soát truy cập.",
+    "explanations_wrong": {
+      "A": "Sai — ảnh và script lưu ở các thư mục assets riêng (`/images`, `/js`), không lưu trong `.htaccess`.",
+      "C": "Sai — dữ liệu website lưu trong CSDL (MySQL...) hoặc CMS, không lưu ở `.htaccess`.",
+      "D": "Sai — log truy cập do Apache ghi vào `access.log` / `error.log`."
+    }
+  },
+  {
+    "id": "ch10-g01",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC & Đề 251F Q33",
+    "difficulty": "Cơ bản",
+    "question": "Trong kiến trúc **MVC** (Model–View–Controller), thành phần nào chịu trách nhiệm **hiển thị dữ liệu (presentation)** cho người dùng theo định dạng cụ thể?",
+    "options": {
+      "A": "Model",
+      "B": "View",
+      "C": "Controller",
+      "D": "Router"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide `PHP-MVC.pdf` (trang 4): **View** (presentation layer) nhận dữ liệu từ Model (qua Controller) và hiển thị ra HTML/giao diện cho người dùng.",
+    "explanations_wrong": {
+      "A": "Sai — **Model** quản lý dữ liệu, logic nghiệp vụ và truy xuất CSDL.",
+      "C": "Sai — **Controller** tiếp nhận request, gọi Model lấy dữ liệu rồi điều phối sang View.",
+      "D": "Sai — Router chỉ phân tích URL để chuyển request tới đúng Controller."
+    }
+  },
+  {
+    "id": "ch10-g02",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC",
+    "difficulty": "Cơ bản",
+    "question": "Trong mô hình MVC, thành phần nào chịu trách nhiệm **quản lý dữ liệu** và tương tác trực tiếp với cơ sở dữ liệu?",
+    "options": {
+      "A": "Model",
+      "B": "View",
+      "C": "Controller",
+      "D": "Apache mod_rewrite"
+    },
+    "correct": "A",
+    "explanation_correct": "**Model** đại diện cho dữ liệu và nghiệp vụ (vd `Book.php`, `Model.php` chứa `getBookList()`, `getBook()` kết nối DB).",
+    "explanations_wrong": {
+      "B": "Sai — View chỉ hiển thị giao diện, không nên chứa câu truy vấn SQL trực tiếp.",
+      "C": "Sai — Controller chỉ điều phối giữa Model và View.",
+      "D": "Sai — `mod_rewrite` chỉ viết lại URL ở tầng web server."
+    }
+  },
+  {
+    "id": "ch10-g03",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC",
+    "difficulty": "Trung bình",
+    "question": "Trong tập tin `.htaccess`, quy tắc `RewriteRule ^products/cat([0-9]+)/$ product.php?cat=$1` sẽ chuyển hướng nội bộ URL **`/products/cat15/`** sang đường dẫn nào?",
+    "options": {
+      "A": "`product.php?cat=products`",
+      "B": "`product.php?cat=15`",
+      "C": "`product.php?cat=$1`",
+      "D": "`/cat15/product.php`"
+    },
+    "correct": "B",
+    "explanation_correct": "Nhóm regex `([0-9]+)` bắt được chuỗi chữ số **`15`** và gán vào biến backreference **`$1`**. Vì vậy Apache ánh xạ tới **`product.php?cat=15`**.",
+    "explanations_wrong": {
+      "A": "Sai — nhóm ngoặc tròn chỉ bao quanh `[0-9]+`, không bao chữ `products`.",
+      "C": "Sai — `$1` được thay bằng giá trị thực tế `15`, không giữ nguyên ký tự `$1`.",
+      "D": "Sai — thứ tự đích là `product.php?cat=$1`."
+    }
+  },
+  {
+    "id": "ch10-g04",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC",
+    "difficulty": "Trung bình",
+    "question": "Trong cờ **`[R=301,L]`** của `RewriteRule` trong `.htaccess`, chữ **`L`** có ý nghĩa gì?",
+    "options": {
+      "A": "Bật ghi Log chi tiết",
+      "B": "**Last** — dừng xử lý các `RewriteRule` tiếp theo nếu rule hiện tại đã khớp",
+      "C": "Chỉ áp dụng trên Localhost",
+      "D": "Bắt buộc dùng chữ thường (Lowercase)"
+    },
+    "correct": "B",
+    "explanation_correct": "Cờ **`L` (Last)** báo cho `mod_rewrite` dừng không áp dụng thêm các `RewriteRule` bên dưới cho request đó; **`R=301`** phát hành mã chuyển hướng vĩnh viễn HTTP 301.",
+    "explanations_wrong": {
+      "A": "Sai — cờ `L` không bật log.",
+      "C": "Sai — rule hoạt động trên mọi host chạy Apache.",
+      "D": "Sai — không có cờ `L` cho lowercase (`NC` là *No Case* — không phân biệt hoa thường)."
+    }
+  },
+  {
+    "id": "ch10-g05",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC",
+    "difficulty": "Trung bình",
+    "question": "Mẫu kiến trúc **MVC** được sử dụng lần đầu tiên trong ngôn ngữ lập trình nào (theo Slide `PHP-MVC.pdf`)?",
+    "options": {
+      "A": "PHP",
+      "B": "Smalltalk",
+      "C": "Python",
+      "D": "JavaScript"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide `PHP-MVC.pdf` (trang 2): *'It has been used for the first time in **Smalltalk** and then adopted and popularized by Java.'*",
+    "explanations_wrong": {
+      "A": "Sai — PHP áp dụng MVC rộng rãi sau này qua các framework như Laravel/CodeIgniter.",
+      "C": "Sai — Python áp dụng biến thể (như MTV trong Django) sau Smalltalk rất lâu.",
+      "D": "Sai — JS chỉ áp dụng MVC muộn hơn ở frontend frameworks."
+    }
+  },
+  {
+    "id": "ch10-g06",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC & Đề 251F Q33",
+    "difficulty": "Cơ bản",
+    "question": "Trong kiến trúc PHP MVC theo Slide `PHP-MVC.pdf`, tập tin `index.php` ở thư mục gốc đóng vai trò gì?",
+    "options": {
+      "A": "Lưu trực tiếp mật khẩu kết nối MySQL và toàn bộ SQL queries",
+      "B": "Là điểm tiếp nhận request ban đầu (entry point), khởi tạo `Controller` và chuyển tiếp request cho `Controller::invoke()`",
+      "C": "Chứa mã HTML giao diện hoàn chỉnh của mọi trang web",
+      "D": "Thay thế cho tập tin cấu hình `.htaccess`"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo Slide `PHP-MVC.pdf` (trang 13): mọi tương tác đều đi qua `index.php` (front controller pattern), tại đây nó `include_once('controller/Controller.php')`, khởi tạo `$controller = new Controller();` và gọi `$controller->invoke();`.",
+    "explanations_wrong": {
+      "A": "Sai — cấu hình DB và truy vấn thuộc tầng **Model**, không đặt ở `index.php`.",
+      "C": "Sai — mã HTML hiển thị được tách vào thư mục **`view/`**.",
+      "D": "Sai — `index.php` là code PHP, còn `.htaccess` cấu hình web server Apache."
+    }
+  },
+  {
+    "id": "ch10-g07",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC",
+    "difficulty": "Trung bình",
+    "question": "Trong file `.htaccess`, để chuyển hướng vĩnh viễn mọi truy cập `index.php` hoặc `index.html` về `/` nhằm tránh **duplicate content (trùng lặp nội dung)**, ta dùng dòng lệnh nào?",
+    "options": {
+      "A": "`RewriteRule index.(php|html)$ / [R=301,L]`",
+      "B": "`RewriteRule index.(php|html)$ / [R=404,L]`",
+      "C": "`Redirect 200 / index.php`",
+      "D": "`RewriteEngine Off`"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide `PHP-MVC.pdf` (trang 17): `RewriteRule index.(php|html)$ / [R=301,L]` trả mã **301 Moved Permanently** để gộp SEO về một URL duy nhất `/` và dừng xử lý các rule sau (`L`).",
+    "explanations_wrong": {
+      "B": "Sai — `R=404` sẽ làm trang chủ trả lỗi **Not Found**!",
+      "C": "Sai — mã `200` không phải mã chuyển hướng (redirect) và cú pháp sai.",
+      "D": "Sai — `RewriteEngine Off` tắt hoàn toàn chức năng URL rewriting."
+    }
+  },
+  {
+    "id": "ch10-g08",
+    "chapter": "ch10",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide PHP-MVC",
+    "difficulty": "Trung bình",
+    "question": "Khi ứng dụng MVC xử lý request `index.php?book=Moonwalker`, thứ tự luồng dữ liệu chuẩn là gì?",
+    "options": {
+      "A": "Client → View → Model → Controller → Client",
+      "B": "Client → Controller → Model (lấy đối tượng Book) → View (`viewbook.php`) → Client",
+      "C": "Client → Model → `.htaccess` → Client",
+      "D": "Client → CSS → Controller → Database → Client"
+    },
+    "correct": "B",
+    "explanation_correct": "Theo sơ đồ trang 5 & mã trang 12 của Slide `PHP-MVC.pdf`: Client gửi HTTP Request tới **Controller** → Controller yêu cầu dữ liệu từ **Model** → Model trả object `Book` về Controller → Controller truyền vào **View** (`viewbook.php`) để render HTML trả về Client.",
+    "explanations_wrong": {
+      "A": "Sai — Client không đi qua View trước rồi View tự gọi Model/Controller trong mô hình Controller-first của slide.",
+      "C": "Sai — Client không truy cập trực tiếp Model và thiếu hoàn toàn Controller/View.",
+      "D": "Sai — CSS là tài nguyên tĩnh, không nằm trước Controller để tiếp nhận request."
+    }
+  },
+  {
+    "id": "ch11-g05",
+    "chapter": "ch11",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Web Security",
+    "difficulty": "Trung bình",
+    "question": "Hai loại tấn công **Cross-Site Scripting (XSS)** chính được nêu trong Slide `Web Security.pdf` là gì?",
+    "options": {
+      "A": "Stored XSS và Reflected XSS",
+      "B": "Symmetric XSS và Asymmetric XSS",
+      "C": "GET XSS và DNS XSS",
+      "D": "Primary XSS và Foreign XSS"
+    },
+    "correct": "A",
+    "explanation_correct": "Slide `Web Security.pdf` (trang 13) nêu rõ 2 loại XSS chính: **Stored XSS** (mã độc được lưu lại trong DB/server và chạy cho mọi người xem) và **Reflected XSS** (mã độc phản chiếu qua URL/form request ngay lập tức).",
+    "explanations_wrong": {
+      "B": "Sai — symmetric/asymmetric là phân loại của **mã hóa (cryptography)**, không phải XSS.",
+      "C": "Sai — không có loại DNS XSS.",
+      "D": "Sai — primary/foreign là loại **khóa (key)** trong CSDL quan hệ."
+    }
+  },
+  {
+    "id": "ch11-g06",
+    "chapter": "ch11",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Web Security",
+    "difficulty": "Cơ bản",
+    "question": "Khi lưu trữ mật khẩu người dùng trong CSDL (#8 Poor Cryptography), cách làm nào sau đây là **an toàn hơn**?",
+    "options": {
+      "A": "Lưu mật khẩu dạng văn bản gốc (plaintext) để dễ tra cứu khi user quên",
+      "B": "Tự sáng chế thuật toán mã hóa riêng không công bố",
+      "C": "Lưu giá trị **băm (hash)** sử dụng thuật toán chuẩn đã được kiểm chứng (hiện đại khuyến nghị `password_hash()`/bcrypt/Argon2)",
+      "D": "Mã hóa mật khẩu bằng Base64"
+    },
+    "correct": "C",
+    "explanation_correct": "Slide `Web Security.pdf` (trang 18): không lưu giá trị gốc, **chỉ lưu bản hash** và luôn dùng **thuật toán mật mã công khai đã được kiểm chứng** (không tự nghĩ thuật toán riêng!).",
+    "explanations_wrong": {
+      "A": "Sai — lưu plaintext cực kỳ nguy hiểm: lộ DB là lộ toàn bộ mật khẩu người dùng.",
+      "B": "Sai — *'Security through obscurity'* / tự chế thuật toán rất dễ bị bẻ gãy.",
+      "D": "Sai — Base64 chỉ là **encoding**, giải mã ngược lại tức thì."
+    }
+  },
+  {
+    "id": "ch11-e01",
+    "chapter": "ch11",
+    "source": "past_exam",
+    "exam_ref": "HK1 2025-2026 (251F - Q20)",
+    "difficulty": "Cơ bản",
+    "question": "Kết quả của việc thực thi câu truy vấn SQL bên dưới qua PHP là gì?",
+    "code": "$sql = \"SELECT * FROM user WHERE id = '5' OR 1=1\";\n$res = mysqli_query($conn, $sql);",
+    "code_lang": "php",
+    "options": {
+      "A": "Lấy an toàn duy nhất người dùng có ID = 5",
+      "B": "Truy vấn thất bại do lỗi cú pháp SQL",
+      "C": "Trả về **TẤT CẢ** người dùng trong bảng `user`",
+      "D": "Trả về lỗi kết nối MySQL"
+    },
+    "correct": "C",
+    "explanation_correct": "Đây là ví dụ kinh điển của **SQL Injection (`OR 1=1`)**: vì biểu thức `1=1` luôn **TRUE**, điều kiện `WHERE id = '5' OR TRUE` đúng với **mọi dòng** trong bảng `user` → lộ toàn bộ dữ liệu!",
+    "explanations_wrong": {
+      "A": "Sai — mệnh đề `OR 1=1` phá vỡ bộ lọc `id = '5'`.",
+      "B": "Sai — cú pháp SQL hoàn toàn hợp lệ nên MySQL vẫn chạy bình thường.",
+      "D": "Sai — không liên quan đến lỗi kết nối máy chủ."
+    }
+  },
+  {
+    "id": "ch11-e02",
+    "chapter": "ch11",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q22) & HK2 2020-2021 (Q35)",
+    "difficulty": "Cơ bản",
+    "question": "Loại tấn công ứng dụng web nào trong đó kẻ tấn công **chèn mã độc JavaScript** vào trang web để thực thi trên trình duyệt nạn nhân?",
+    "options": {
+      "A": "Command injection",
+      "B": "Cross-Site Scripting (XSS)",
+      "C": "Buffer overflows",
+      "D": "Path traversal attack"
+    },
+    "correct": "B",
+    "explanation_correct": "**Cross-Site Scripting (XSS)** (gồm *Stored* và *Reflected XSS*) lợi dụng trang web tin cậy để chèn mã độc client-side (JavaScript) chạy trên trình duyệt người dùng nhằm đánh cắp cookie/session hoặc thao túng giao diện.",
+    "explanations_wrong": {
+      "A": "Sai — Command injection chèn lệnh hệ điều hành (vd `; rm -r *`) chạy trên **server**, không phải JS trên trình duyệt.",
+      "C": "Sai — Buffer overflow ghi đè vượt biên bộ nhớ để làm crash ứng dụng/chiếm shell.",
+      "D": "Sai — Path traversal dùng `../` để đọc trái phép tập tin ngoài thư mục web trên server."
+    }
+  },
+  {
+    "id": "ch11-e03",
+    "chapter": "ch11",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q30) & HK2 2020-2021 (Q29)",
+    "difficulty": "Cơ bản",
+    "question": "Để ngăn chặn tấn công **SQL Injection** trong ứng dụng web, biện pháp nào sau đây là phù hợp?",
+    "options": {
+      "A": "Đặt mật khẩu mạnh cho tài khoản truy xuất cơ sở dữ liệu",
+      "B": "Mã hóa mật khẩu người dùng trong bảng users",
+      "C": "Kiểm tra (validate/sanitize) dữ liệu đầu vào của người dùng (và dùng Prepared Statements)",
+      "D": "Mã hóa thông tin lưu trữ trong cookie"
+    },
+    "correct": "C",
+    "explanation_correct": "SQL Injection xảy ra vì ghép trực tiếp dữ liệu người dùng chưa kiểm soát vào chuỗi truy vấn SQL. Do đó phải **kiểm tra/lọc dữ liệu đầu vào** ở server và tốt nhất là dùng **Prepared Statements (parameterized queries)**.",
+    "explanations_wrong": {
+      "A": "Sai — mật khẩu DB mạnh chỉ chống đoán pass kết nối DB, không ngăn ứng dụng tự gửi câu SQL độc hại qua kết nối hợp lệ sẵn có.",
+      "B": "Sai — băm mật khẩu người dùng chỉ bảo vệ khi DB đã bị lộ, không chặn được kẻ tấn công chạy `OR 1=1` / `UNION SELECT`.",
+      "D": "Sai — SQLi thường đến từ form/URL/query parameter chứ không chỉ cookie."
+    }
+  },
+  {
+    "id": "ch11-e04",
+    "chapter": "ch11",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q56)",
+    "difficulty": "Cơ bản",
+    "question": "Nguyên nhân phổ biến dẫn đến các cuộc tấn công **Buffer Overflows, Cross-Site Scripting (XSS) và SQL Injection** trong ứng dụng web là gì?",
+    "options": {
+      "A": "Ứng dụng web xử lý lỗi không đầy đủ",
+      "B": "Cấu hình web server không đúng",
+      "C": "Ứng dụng web không sử dụng phương pháp xác thực người dùng",
+      "D": "Dữ liệu đầu vào của người dùng không được kiểm tra (unvalidated input)"
+    },
+    "correct": "D",
+    "explanation_correct": "Điểm chung cốt lõi của cả 3 lỗ hổng trên (Buffer Overflow, XSS, SQLi) là **tin tưởng và xử lý trực tiếp input chưa được kiểm tra/ràng buộc từ người dùng** (*'Don't trust input'* — Slide Web Security trang 21).",
+    "explanations_wrong": {
+      "A": "Sai — xử lý lỗi kém chỉ **tiết lộ thêm thông tin** (stack trace, DB dump) giúp attacker trinh sát.",
+      "B": "Sai — cấu hình sai thường dẫn tới lộ dịch vụ/tài khoản mặc định hoặc directory traversal.",
+      "C": "Sai — ngay cả trang đã có đăng nhập vẫn dính XSS/SQLi nếu không kiểm tra input."
+    }
+  },
+  {
+    "id": "ch11-e05",
+    "chapter": "ch11",
+    "source": "past_exam",
+    "exam_ref": "HK1 2021-2022 (211 - Q58)",
+    "difficulty": "Cơ bản",
+    "question": "Các cuộc tấn công **Cross-Site Scripting (XSS)** có thể xảy ra trên ứng dụng web được viết bằng ngôn ngữ nào ở phía Server?",
+    "options": {
+      "A": "PHP",
+      "B": "Java",
+      "C": "Python",
+      "D": "Tất cả đều đúng"
+    },
+    "correct": "D",
+    "explanation_correct": "XSS không phụ thuộc vào ngôn ngữ backend — bất kỳ ứng dụng web nào (**PHP, Java, Python, Node.js, C#...**) xuất dữ liệu người dùng ra HTML mà không escape/encode đúng cách đều có thể bị XSS.",
+    "explanations_wrong": {
+      "A": "Sai vì chưa đủ — PHP hay gặp nhưng Java và Python cũng bị tương tự.",
+      "B": "Sai vì chưa đủ — PHP và Python cũng bị nếu không encode output.",
+      "C": "Sai vì chưa đủ — PHP và Java cũng bị."
+    }
+  },
+  {
+    "id": "ch11-g01",
+    "chapter": "ch11",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Web Security",
+    "difficulty": "Trung bình",
+    "question": "Trong Slide `Web Security.pdf` (#1 Unvalidated Parameters), vì sao việc **chỉ kiểm tra dữ liệu (validate) bằng JavaScript phía client** là KHÔNG đủ an toàn?",
+    "options": {
+      "A": "Vì JavaScript không hỗ trợ biểu thức chính quy (regex)",
+      "B": "Vì kẻ tấn công có thể dễ dàng sửa mọi phần của HTTP request (URL, cookie, form, hidden field) trước khi gửi tới server",
+      "C": "Vì HTML5 `<form>` không cho phép gắn JavaScript",
+      "D": "Vì trình duyệt tự động vô hiệu hóa JavaScript khi dùng HTTPS"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide `Web Security.pdf` (trang 10): attacker dễ dàng sửa URL, cookies, form fields, hidden fields, headers bằng proxy/curl/DevTools — do đó **luôn bắt buộc validate ở phía SERVER**!",
+    "explanations_wrong": {
+      "A": "Sai — JavaScript hỗ trợ đầy đủ Regex.",
+      "C": "Sai — JS gắn vào form hoàn toàn bình thường (vd sự kiện `onsubmit`).",
+      "D": "Sai — HTTPS mã hóa đường truyền, không hề tắt JavaScript."
+    }
+  },
+  {
+    "id": "ch11-g02",
+    "chapter": "ch11",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Web Security",
+    "difficulty": "Cơ bản",
+    "question": "Phát biểu nào sau đây **ĐÚNG** về **Encoding** (vd Base64) so với **Encryption** (mã hóa)?",
+    "options": {
+      "A": "Base64 là thuật toán mã hóa bảo mật tương đương AES",
+      "B": "Encoding KHÔNG phải là Encrypting — bất kỳ ai cũng giải mã ngược lại Base64 dễ dàng mà không cần khóa bí mật",
+      "C": "Encoding dùng để chống hoàn toàn tấn công SQL Injection",
+      "D": "Encryption không cần khóa hay thuật toán kiểm chứng"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide `Web Security.pdf` (trang 10) nhấn mạnh trực tiếp: ***'Encoding is not encrypting'***! Base64 chỉ biểu diễn dữ liệu thành ký tự ASCII để truyền tải, không hề giấu kín nội dung.",
+    "explanations_wrong": {
+      "A": "Sai — Base64 hoàn toàn không có khóa bí mật, ai cũng `decode64` được ngay.",
+      "C": "Sai — Encoding truyền tải (Base64) không chặn SQLi (phải validate + prepared statements).",
+      "D": "Sai — mã hóa an toàn cần khóa và thuật toán công khai đã được kiểm chứng."
+    }
+  },
+  {
+    "id": "ch11-g03",
+    "chapter": "ch11",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Web Security",
+    "difficulty": "Trung bình",
+    "question": "Lỗ hổng nào cho phép kẻ tấn công dùng chuỗi **`../`** trong tham số URL để truy cập các tập tin hệ thống ngoài thư mục web?",
+    "options": {
+      "A": "Path Traversal",
+      "B": "Cross-Site Scripting",
+      "C": "Buffer Overflow",
+      "D": "Clickjacking"
+    },
+    "correct": "A",
+    "explanation_correct": "Theo Slide `Web Security.pdf` (trang 11 & 15): **`Path Traversal`** (Directory Traversal) lợi dụng chuỗi **`../`** để đi ngược ra khỏi thư mục gốc của website, đọc các file cấu hình hoặc mật khẩu.",
+    "explanations_wrong": {
+      "B": "Sai — XSS chèn mã độc JS chạy trên trình duyệt nạn nhân.",
+      "C": "Sai — Buffer Overflow ghi tràn bộ đệm chương trình.",
+      "D": "Sai — Clickjacking đánh lừa người dùng click vào iframe ẩn."
+    }
+  },
+  {
+    "id": "ch11-g04",
+    "chapter": "ch11",
+    "source": "generated",
+    "exam_ref": "Tự tạo theo Slide Web Security",
+    "difficulty": "Cơ bản",
+    "question": "Vì sao việc hiển thị trực tiếp **stack trace** hoặc **DB dump** trong trang báo lỗi là một lỗ hổng bảo mật (#7 Error Handling)?",
+    "options": {
+      "A": "Làm tăng dung lượng file CSS của trang web",
+      "B": "Giúp kẻ tấn công nắm rõ cấu trúc server, phiên bản thư viện, tên bảng/cột để lên kế hoạch tấn công chính xác hơn",
+      "C": "Tự động xóa dữ liệu trong bảng MySQL",
+      "D": "Làm trình duyệt không hiển thị được UTF-8"
+    },
+    "correct": "B",
+    "explanation_correct": "Slide `Web Security.pdf` (trang 16): thông báo lỗi quá chi tiết (stack trace, DB dump) tiết lộ thông tin nội bộ giúp attacker nhắm mục tiêu. Giải pháp: tùy biến trang lỗi thân thiện (`404`, `401`, `500`) và ghi chi tiết vào log nội bộ server.",
+    "explanations_wrong": {
+      "A": "Sai — lỗi backend không làm phình file CSS.",
+      "C": "Sai — hiển thị stack trace không tự xóa dữ liệu DB.",
+      "D": "Sai — không liên quan đến bảng mã UTF-8."
+    }
+  }
+]

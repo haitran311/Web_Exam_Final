@@ -1,0 +1,672 @@
+[
+  {
+    "id": "ch0",
+    "code": "Chương 0",
+    "title": "Tổng quan Internet & World Wide Web",
+    "short_title": "Tổng quan Web",
+    "source_slide": "Chapter 0 - Overview.pdf",
+    "weight": "Trung bình",
+    "icon": "globe",
+    "summary": "Lịch sử Internet & WWW, mô hình Client-Server, cấu trúc URL, cách trình duyệt tải trang web (DNS → TCP → HTTP), bản chất phi trạng thái (stateless) của HTTP, W3C và quy trình thiết kế web (mockup, sitemap).",
+    "sections": [
+      {
+        "heading": "1. Internet, WWW & Mô hình Client–Server",
+        "bullets": [
+          "**Internet** ra đời thập niên 1960 (tài trợ bởi ARPA), dùng bộ giao thức **TCP/IP**.",
+          "**World Wide Web (WWW)**: Tim Berners-Lee đề xuất năm **1989** tại CERN (hyperlinks), viết trình duyệt đầu tiên năm **1990**, web server đầu tiên năm **1991**.",
+          "Trước khi có Web, tài nguyên được truy xuất qua công cụ dòng lệnh như **FTP** (không có hyperlink).",
+          "**Mô hình Client–Server**: Client (trình duyệt: Chrome, Safari, Edge...) gửi request; Web Server (Apache, IIS, Nginx...) chờ request, xử lý/đọc file hoặc DB rồi trả response."
+        ]
+      },
+      {
+        "heading": "2. Cấu trúc URL & Luồng xử lý khi nhấp Hyperlink",
+        "bullets": [
+          "Định dạng chuẩn: `<scheme>://<server-domain-name>/<pathname>` (vd: `http://www.cse.hcmut.edu.vn/site/vi/Category`).",
+          "`scheme`: giao thức (`http`, `https`, `ftp`, `file`).",
+          "Luồng 5 bước khi click hyperlink: **(1)** Tách domain từ URL → **(2)** Truy vấn **DNS** lấy địa chỉ IP → **(3)** Mở kết nối **TCP** tới cổng **80** (HTTP) / **443** (HTTPS) và gửi request → **(4)** Server trả file & đóng/giải phóng kết nối → **(5)** Trình duyệt phân tích (Rendering Engine & JS Engine) và hiển thị."
+        ]
+      },
+      {
+        "heading": "3. HTTP Stateless, Persistent & Giải pháp duy trì trạng thái",
+        "bullets": [
+          "**HTTP/1.0 là stateless & non-persistent**: sau mỗi phản hồi, kết nối TCP bị đóng, server không nhớ client cũ.",
+          "**HTTP/1.1 hỗ trợ persistent connection (keep-alive)**: tái sử dụng kết nối TCP cho nhiều tài nguyên, nhưng về bản chất giao thức HTTP vẫn **stateless** (không tự định danh người dùng quay lại; IP có thể bị ISP cấp lại).",
+          "**Cookie** được sinh ra để giải quyết tính stateless bằng cách lưu một file nhỏ phía client chứa mã định danh."
+        ]
+      },
+      {
+        "heading": "4. Chuẩn W3C & Các yếu tố thiết kế Web (Design Issues)",
+        "bullets": [
+          "**W3C (World Wide Web Consortium)**: tổ chức quốc tế xây dựng chuẩn Web (HTML, CSS, DOM...), do Tim Berners-Lee sáng lập.",
+          "**Mockup** (hay xuất hiện ở đề 251F): bản mô phỏng trực quan **tĩnh** (static visual representation) thể hiện bố cục, nội dung, màu sắc và giao diện của website trước khi lập trình thật (khác với prototype có tương tác hoặc sản phẩm hoàn chỉnh).",
+          "Các vấn đề thiết kế: tương thích trình duyệt/OS, băng thông & cache, độ phân giải màn hình, look & feel, layout & linking, lấy người dùng làm trung tâm (user-centric), sitemap.",
+          "**XAMPP & Apache (Lab 01)**: X=Cross-platform, A=Apache, M=MySQL/MariaDB, P=PHP, P=Perl. Web Root mặc định `C:\\xampp\\htdocs`. **3 cách tắt Directory Listing**: tạo file `index.*` ở mỗi thư mục, thêm **`Options -Indexes`** vào `.htaccess`, hoặc đổi trong `httpd.conf`."
+        ]
+      }
+    ],
+    "traps": [
+      "HTTP 1.1 có persistent TCP connection nhưng bản chất giao thức vẫn **stateless** (không tự phân biệt user giữa các lần truy cập).",
+      "Đừng nhầm **Mockup** (bản vẽ trực quan tĩnh) với **Prototype** (bản mẫu có thể tương tác/click thử) hay bản chạy thật.",
+      "Relative URI phụ thuộc vào thư mục chứa file hiện tại (khác Absolute URI có đầy đủ giao thức + domain)."
+    ],
+    "essay_hints": [
+      "Thường chỉ hỏi trắc nghiệm khái niệm (URL, Mockup, DNS/HTTP, W3C)."
+    ]
+  },
+  {
+    "id": "ch1",
+    "code": "Chương 1",
+    "title": "HTML5 & Biểu mẫu (Forms)",
+    "short_title": "HTML5 & Forms",
+    "source_slide": "Chapter 1 - Introduction to HTML.pdf & - 2.pdf",
+    "weight": "Rất cao",
+    "icon": "code",
+    "summary": "Cấu trúc tài liệu HTML5, phần tử block vs inline, thẻ ngữ nghĩa (semantic tags), danh sách, bảng (colspan/rowspan), đường dẫn tương đối/tuyệt đối, liên kết mailto/target, HTML Entities, Multimedia, Canvas, Meta tags và Form (GET/POST, enctype).",
+    "sections": [
+      {
+        "heading": "1. Cấu trúc chuẩn HTML5 & Quy tắc lồng thẻ",
+        "bullets": [
+          "Khai báo chuẩn HTML5 để bật **standards mode**: `<!DOCTYPE html>` (không phân biệt hoa thường, luôn đứng dòng đầu tiên).",
+          "3 phần tử gốc bắt buộc: `<html>` → `<head>` (chứa `<title>`, `<meta>`, `<link>`, `<style>`) và `<body>` (nội dung hiển thị).",
+          "Thẻ rỗng (void/empty tags) không có thẻ đóng: `<br>`, `<hr>`, `<img>`, `<input>`, `<meta>`, `<link>`.",
+          "**Cấm lồng chéo thẻ (overlapping)**: `<div><p><a>...</div></p></a>` là **SAI** chuẩn W3C. Phải đóng thẻ mở sau trước (`<div><p>...</p></div>`).",
+          "Lịch sử phiên bản: HTML 4.0 (1997) → HTML 4.01 (1999) → XHTML 1.0 (2000, viết theo XML) → XHTML 1.1 (2001) → 2009 dừng XHTML 2.0, W3C phát triển HTML5."
+        ]
+      },
+      {
+        "heading": "2. Phân loại phần tử: Block vs Inline & Thẻ ngữ nghĩa HTML5",
+        "bullets": [
+          "**Thẻ Block** (chiếm nguyên dòng, xuống dòng mới): `<p>`, `<h1>`–`<h6>`, `<div>`, `<ul>`, `<ol>`, `<li>`, `<blockquote>`, `<table>`, `<form>`.",
+          "**Thẻ Inline** (không xuống dòng, nằm trên cùng dòng văn bản): `<span>`, `<a>`, `<em>`, `<strong>`, `<i>`, `<code>`, `<img>` (mặc định là `inline` trong spec CSS, nhưng là *replaced element* nên chỉnh được width/height!).",
+          "**Thẻ ngữ nghĩa HTML5 (Semantic / Content Elements)**: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`, `<details>`, `<summary>`.",
+          "**Lưu ý thẻ `<head>` vs `<header>`**: `<title>`, `<meta>`, `<link>` phải nằm trong `<head>`, **không được** đặt trong `<header>`!"
+        ],
+        "table": {
+          "headers": ["Nhóm thẻ", "Ví dụ", "Ghi chú dễ thi"],
+          "rows": [
+            ["Tiêu đề", "<h1> ... <h6>", "<h1> lớn nhất, <h6> nhỏ nhất; màu chữ mặc định theo user agent (thường đen #000000)"],
+            ["Liên kết", "<a href='...'>", "target='_blank' mở tab mới; href='mailto:a@b.com' mở email client"],
+            ["Trạng thái <a> mặc định", ":link / :visited / :active", "Chưa thăm: xanh (#0000FF) • Đã thăm: tím (#660099 / purple) • Active: đỏ"],
+            ["Ký tự đặc biệt (Entities)", "&lt; &gt; &amp; &quot; &nbsp;", "Dấu < là &lt;, dấu > là &gt;, dấu & là &amp;, khoảng trắng không ngắt là &nbsp;"],
+            ["Danh sách", "<ul>, <ol>, <dl>(<dt>,<dd>)", "<ul> không thứ tự • <ol> có thứ tự • <dl> danh sách định nghĩa"],
+            ["Bảng", "<table>, <tr>, <th>, <td>", "<th> mặc định in đậm & căn giữa; colspan gộp CỘT (ngang), rowspan gộp HÀNG (dọc)"],
+            ["HTML5 mới", "<audio>, <video>, <canvas>, <iframe>", "<datalist>, <meter>, <progress>, <output>, input types: email, date, url, range, color, number, tel, search"]
+          ]
+        }
+      },
+      {
+        "heading": "3. Đường dẫn (Relative vs Absolute & Protocol-relative URI)",
+        "code": "<!-- Giả sử trang hiện tại: http://domain.com/news/index.html -->\n<a href=\"research.html\">...</a>      <!-- http://domain.com/news/research.html -->\n<a href=\"./pub.html\">...</a>         <!-- http://domain.com/news/pub.html -->\n<a href=\"../index.html\">...</a>      <!-- http://domain.com/index.html -->\n<a href=\"/index.html\">...</a>        <!-- http://domain.com/index.html (root domain) -->\n<a href=\"//domain.com\">...</a>       <!-- Cùng giao thức http/https với trang hiện tại -->\n<a href=\"research.html#note\">...</a> <!-- Nhảy đến phần tử id=\"note\" -->",
+        "code_lang": "html"
+      },
+      {
+        "heading": "4. HTML Form, Thuộc tính enctype & Input types",
+        "bullets": [
+          "`<form action=\"xuly.php\" method=\"POST\" enctype=\"multipart/form-data\">`",
+          "**Upload file (`<input type=\"file\">`)**: BẮT BUỘC dùng `method=\"POST\"` và **`enctype=\"multipart/form-data\"`**.",
+          "`GET` nối dữ liệu vào URL sau dấu `?` (`?name=jo&age=39`), hiển thị rõ, bị giới hạn độ dài, phù hợp tìm kiếm/bookmark. `POST` gửi dữ liệu trong HTTP Request body, không hiện trên URL, không giới hạn nhỏ như GET, phù hợp login/upload/ghi dữ liệu.",
+          "Input hay thi: `<input type=\"checkbox\">` (chọn nhiều), `<input type=\"radio\">` (cùng `name` chỉ chọn 1), `<select>` + `<option>` (drop-down list), `<textarea>` (nhiều dòng, dùng `rows`/`cols`), `<input type=\"hidden\">`, `<input type=\"reset\">`, `<input type=\"submit\">`.",
+          "Thuộc tính `alt` của `<img>`: văn bản thay thế hiển thị khi **hình ảnh không tải/hiển thị được** (và tốt cho screen reader / SEO)."
+        ]
+      }
+    ],
+    "traps": [
+      "`target=\"blank\"` khác `target=\"_blank\"`! Có dấu gạch dưới **`_blank`** mới luôn mở tab mới; không có `_` chỉ là mở vào cửa sổ/frame tên là `blank` (bẫy trong đề HK1 2022–2023 và HK2 2021–2022!).",
+      "`<link src=\"style.css\" ...>` là SAI — thẻ `<link>` dùng **`href`**, còn `<script>`, `<img>`, `<video>` mới dùng **`src`**. Ngoài ra bắt buộc có `rel=\"stylesheet\"` (không phải `type=\"stylesheet\"`).",
+      "`<a href=\"url\">` vs `<a url=\"...\">` (sai) vs `<a name=\"...\">` (sai). Tạo link email phải có tiền tố **`mailto:`**.",
+      "Đề 211 Q1 hỏi `<img>` có `display` mặc định là gì → đáp án đúng của đề là **`inline`** (dù thực tế width/height hoạt động như inline-block do là replaced element).",
+      "`<header>` (nội dung đầu trang trong `<body>`) khác hoàn toàn `<head>` (chứa metadata)."
+    ],
+    "essay_hints": [
+      "Bài 1 đề cũ rất hay cho đoạn HTML5 bị lỗi và yêu cầu liệt kê 4 lỗi theo W3C Validator: `<title>` ngoài `<head>`, `<header>` thay `<head>`, `<link src=...>`, sai thẻ đóng `<h1>...</h2>`, lồng chéo `<div><p></div></p>`, `target=\"blank\"`, `bgcolor` trong CSS thay `background-color`.",
+      "Đề 251F câu 32 hỏi phân biệt GET vs POST (HTTP + PHP)."
+    ]
+  },
+  {
+    "id": "ch2",
+    "code": "Chương 2",
+    "title": "CSS3, Box Model, Selectors & Responsive",
+    "short_title": "CSS3 & RWD",
+    "source_slide": "Chapter 2 - Introduction to CSS.pdf & - 2.pdf",
+    "weight": "Rất cao",
+    "icon": "palette",
+    "summary": "3 cách nhúng CSS, cú pháp & các loại CSS Selectors, Specificity (độ ưu tiên) + !important, Box Model, vị trí (static/relative/absolute/float/z-index), display vs visibility, đơn vị đo (em/rem/px/%/vw/vh), Media Queries, Responsive Design và Bootstrap .container-fluid.",
+    "sections": [
+      {
+        "heading": "1. Ba cách nhúng CSS & Thứ tự ưu tiên (Cascade)",
+        "bullets": [
+          "**Inline**: `<p style=\"color: red;\">` (độ ưu tiên cao nhất trong các kiểu không có `!important`).",
+          "**Internal / Embedded**: thẻ `<style>` trong `<head>`.",
+          "**External**: `<link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\">` (khuyến nghị vì tách nội dung/giao diện, cache được, nhiều người làm song song).",
+          "**Khi External và Internal cùng specificity**: cái nào **được nạp/khai báo SAU** trong tài liệu HTML sẽ ghi đè cái trước! (Đừng bị lừa câu 'Internal luôn thắng External'!)."
+        ]
+      },
+      {
+        "heading": "2. CSS Selectors & Specificity (Cực kỳ hay ra thi!)",
+        "table": {
+          "headers": ["Selector", "Ý nghĩa", "Specificity (ID, Class, Tag)"],
+          "rows": [
+            ["*", "Universal selector (mọi phần tử)", "(0, 0, 0)"],
+            ["div p", "Descendant: mọi <p> nằm BÊN TRONG <div> (mọi cấp)", "(0, 0, 2)"],
+            ["div > p", "Child: chỉ <p> là con TRỰC TIẾP của <div>", "(0, 0, 2)"],
+            ["div + p", "Adjacent sibling: <p> đứng NGAY SAU <div> (cùng cha)", "(0, 0, 2)"],
+            ["div ~ p", "General sibling: mọi <p> đứng sau <div> (cùng cha)", "(0, 0, 2)"],
+            [".cls / [attr] / :hover", "Class / Attribute / Pseudo-class", "(0, 1, 0)"],
+            ["#myId", "ID selector (duy nhất 1 phần tử)", "(1, 0, 0)"],
+            ["style=\"...\"", "Inline style", "(1, 0, 0, 0)"],
+            ["!important", "Ghi đè mọi độ ưu tiên thường (cùng !important thì xét specificity)", "Cao nhất"]
+          ]
+        },
+        "bullets": [
+          "**Attribute selectors hay thi**: `[attr^=val]` (**bắt đầu** bằng `val`), `[attr$=val]` (**kết thúc** bằng `val`), `[attr*=val]` (**chứa** `val`).",
+          "**Pseudo-classes cho link** theo thứ tự **LVHA**: `a:link` → `a:visited` → `a:hover` → `a:active`.",
+          "**Pseudo-elements**: `::before`, `::after` (tạo nội dung giả trước/sau, hay dùng làm clearfix `content: ''; display: block; clear: both;`).",
+          "Ví dụ bẫy `div.class-1` (không có dấu cách: div *có* class-1) khác hoàn toàn `div .class-1` (có dấu cách: phần tử class-1 *nằm trong* div)."
+        ]
+      },
+      {
+        "heading": "3. Box Model, Display, Visibility & Positioning",
+        "bullets": [
+          "**Box Model** từ trong ra ngoài: `content` → `padding` → `border` → `margin`. Shorthand TRBL: 1 giá trị (4 cạnh), 2 giá trị (trên-dưới | trái-phải), 4 giá trị (trên | phải | dưới | trái).",
+          "**`visibility: hidden` vs `display: none`**: `visibility: hidden` chỉ ẩn hình ảnh, **vẫn giữ nguyên chỗ (space)** trong layout; `display: none` **loại bỏ hoàn toàn** khỏi luồng layout (không chiếm chỗ).",
+          "**Layout hiện đại**: `float` + `clear: both`, `display: inline-block` (nằm cùng dòng như inline nhưng đặt được `width`/`height`), **Flexbox** (1 chiều), **CSS Grid** (2 chiều).",
+          "**Position**: `relative` (dời so với vị trí gốc, **giữ chỗ cũ**), `absolute` (thoát khỏi normal flow, **không giữ chỗ**, căn theo tổ tiên positioned gần nhất), **`z-index`** (quy định thứ tự xếp chồng các lớp block/positioned)."
+        ]
+      },
+      {
+        "heading": "4. Typography, Đơn vị đo (Units) & Responsive Web Design",
+        "bullets": [
+          "**Thuộc tính chữ hay thi**: `font-style: italic` (nghiêng), `font-weight: bold` (đậm), `font-variant` (small-caps), `font-family`, `text-decoration` (`none`, `underline`, `overline`, `line-through`), `line-height`, `letter-spacing` (giữa chữ cái), `word-spacing` (giữa từ), `text-indent` (thụt đầu dòng), `vertical-align` (chỉ hoạt động với inline/table-cell).",
+          "**Đơn vị tuyệt đối**: `cm`, `mm`, `in` (1in = 96px = 2.54cm), `px`, `pt` (1pt = 1/72 in), `pc` (1pc = 12pt).",
+          "**Đơn vị tương đối**: **`em`** (tỉ lệ với font-size của phần tử hiện tại/cha), **`rem`** (tỉ lệ với font-size của **phần tử gốc `<html>`**), `ch` (rộng số `0`), `vw`/`vh` (1% chiều rộng/cao viewport), `%` (tỉ lệ phần tử cha).",
+          "**Responsive & Media Query**: `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">` + `@media screen and (max-width: 768px) { ... }`.",
+          "**Bootstrap 5 (Lab 02)**: **đã loại bỏ jQuery**, chuyển sang Vanilla JS thuần. `.container` có chiều rộng cố định theo breakpoint; **`.container-fluid`** luôn rộng **100% toàn màn hình (viewport)**. Mobile-First dùng **`min-width`** tăng dần; Desktop-First dùng `max-width` giảm dần. Bật giả lập thiết bị trong Chrome DevTools: **`Ctrl + Shift + M`**."
+        ]
+      }
+    ],
+    "traps": [
+      "**Thứ tự `@media`!!** Trong đề HK2 2020–2021 Q13, `@media (max-width: 992px) { body { background-color: blue; } }` đặt **TRƯỚC** `body { background-color: red; }` → cả 2 cùng độ ưu tiên, rule **sau** thắng → màn hình nào cũng ra màu **RED**! Ngược lại đề 211 Q8 đặt `@media` **SAU** `body` → ở 640px ra màu **BLUE**.",
+      "**Kiểm tra xem selector có match thật không** trước khi xét `!important`! Ví dụ `p .span` (có dấu chấm = class `.span`, không phải thẻ `<span>`!), `div.text` (div có class text, không khớp `<span class='text'>`), `h1 > span` (phải con trực tiếp, không khớp nếu bọc trong `<div><p>`).",
+      "CSS không có thuộc tính `bg-color` hay `bgcolor` — phải là **`background-color`**.",
+      "Không có khoảng trắng giữa số và đơn vị (`2 em` trong slide cũ là lỗi; chuẩn phải là `2em`). Chỉ giá trị `0` mới được bỏ đơn vị."
+    ],
+    "essay_hints": [
+      "Đề cũ hay ra: xác định các `id` được chọn bởi CSS selector trên cây HTML, xác định màu chữ với `!important`, hoặc viết layout 2–3 cột bằng `float: left` + `clear: both`."
+    ]
+  },
+  {
+    "id": "ch3",
+    "code": "Chương 3",
+    "title": "JavaScript cơ bản",
+    "short_title": "JavaScript",
+    "source_slide": "Chapter 3 - Introduction to Javascript.pdf",
+    "weight": "Rất cao",
+    "icon": "terminal",
+    "summary": "Nhúng JS, biến & quy tắc đặt tên, kiểu dữ liệu, mảng thưa (sparse array), object & phép so sánh tham chiếu, ép kiểu + / parseInt, typeof, hàm, scope/this, hoisting, switch fall-through, regex và vòng lặp.",
+    "sections": [
+      {
+        "heading": "1. Đặc điểm, Nhúng JS & Xuất dữ liệu",
+        "bullets": [
+          "JS là ngôn ngữ **object-based scripting** chạy ở phía **client (trình duyệt)**, **phân biệt hoa thường (case-sensitive)**, phát minh bởi Brendan Eich (1995), chuẩn ECMA-262 (ECMAScript). Hoàn toàn khác Java!",
+          "**Không thể**: tự đọc/ghi file trên máy người dùng, kết nối trực tiếp MySQL, hay đọc `$_SESSION` phía server.",
+          "Nhúng file ngoài: `<script src=\"file.js\"></script>` (trong file `.js` không chứa thẻ `<script>`). Đặt được ở `<head>` hoặc `<body>`.",
+          "4 cách xuất dữ liệu: `window.alert()`, `document.write()` (**chú ý**: gọi sau khi trang đã load xong sẽ **xóa toàn bộ HTML hiện có**), `element.innerHTML`, `console.log()`."
+        ]
+      },
+      {
+        "heading": "2. Quy tắc đặt tên biến, Giá trị undefined & Kiểm tra số",
+        "bullets": [
+          "Tên biến bắt đầu bằng chữ cái, `_` hoặc `$`; **không bắt đầu bằng chữ số** (`21var` sai), không chứa dấu gạch ngang `-` (toán tử trừ), không trùng từ khóa.",
+          "Khai báo chưa gán (`var x;`) có giá trị là **`undefined`**.",
+          "`isNaN(val)` kiểm tra 'có phải Not-a-Number không' (dùng để kiểm tra giá trị có phải kiểu số hay không).",
+          "`typeof [1, 2, 3]` trả về **`\"object\"`** (trong JS, mảng là object!)."
+        ]
+      },
+      {
+        "heading": "3. Mảng thưa (Sparse Array), Object & Hàm mảng",
+        "bullets": [
+          "Hai dấu phẩy liên tiếp tạo phần tử trống (empty slot); **1 dấu phẩy ở cuối mảng (trailing comma) bị bỏ qua**! Vd: `[1,2,,3,4,,]` có 6 phần tử.",
+          "Gán vượt chỉ số tự kéo dài `length`: `let a = [1, 2, 3]; a[10] = 99;` → `a.length === 11` (chỉ số 0..10).",
+          "Các hàm hay thi: `.reverse()` (đảo tại chỗ), `.slice(1)` (cắt từ index 1 tạo mảng mới), `.shift()` (lấy & xóa phần tử đầu), `.push()`/`.pop()`, `.sort(fn)` (mặc định `.sort()` xếp theo **alphabet**!).",
+          "**Object là tham chiếu (reference)**: `let a = {x:1}; let b = {x:1}; a == b` → **`false`** (khác vùng nhớ). Nhưng `let d = c; c.name = 'BKHCM';` → `d.name === 'BKHCM'` (cùng tham chiếu!)."
+        ]
+      },
+      {
+        "heading": "4. Ép kiểu, Phạm vi (Scope), `this`, `switch` & Regex",
+        "code": "var a = '9';\nvar b = 12 + 6 + a;           // 18 + '9' => '189' (cộng từ trái sang phải)\nconsole.log(parseInt(b) + a); // 189 + '9' => '1899'\n\nparseInt('0LTWeb');           // 0 (đọc ký tự số đầu tiên đến khi gặp chữ)\n\nvar arr = [5, 4, 3, 2, 1];\narr = arr.reverse();          // [1, 2, 3, 4, 5]\narr = arr.slice(1).shift();   // [2, 3, 4, 5].shift() => 2",
+        "code_lang": "javascript"
+      }
+    ],
+    "traps": [
+      "**`this = event;`** trong JS là **lỗi cú pháp (`SyntaxError` / Invalid left-hand side in assignment)**! Không được gán đè `this`! (Đề 211 Q36 & HK2 2020–2021 Q17).",
+      "**`switch` thiếu `break` (fall-through)**: chạy xuyên qua tất cả các `case` và `default` bên dưới! (Đề HK2 2019–2020 & CN 2021–2022).",
+      "`var b = a = 30;` thực hiện từ phải sang trái: `a` bị ghi đè thành **số `30`**, rồi `b = 30` → `a + b` là **`60`** chứ không phải `'20'30` hay `2030`!",
+      "Trong JS, **Regex `[^ht\\siT]`** có dấu `^` bên trong `[...]` nghĩa là **PHỦ ĐỊNH** (lấy mọi ký tự *khác* `h`, `t`, khoảng trắng, `i`, `T`). Chú ý phân biệt hoa thường (`H` vẫn khớp, `T` bị loại).",
+      "`document.getElementsByTagName('div')` + `addEventListener('click', ...)`: khi click vào `#four` (không có `#four`? nếu click `#three`) thì **event bubbling** chạy từ con ra cha: `three` (`currentTarget == target`: true) → `two` (false) → `one` (false)."
+    ],
+    "essay_hints": [
+      "Đề cũ luôn có 1 bài đọc code JS (~2 điểm): `this.x` vs closure `x`, sparse array `.length`, `switch` thiếu `break`, `reverse().slice().shift()`, regex `.match()`, object reference, event bubbling."
+    ]
+  },
+  {
+    "id": "ch4",
+    "code": "Chương 4",
+    "title": "PHP cơ bản",
+    "short_title": "PHP cơ bản",
+    "source_slide": "Chapter 4 - Introduction to PHP.pdf",
+    "weight": "Rất cao",
+    "icon": "server",
+    "summary": "Ngôn ngữ server-side PHP, cú pháp biến `$`, phân biệt `'` và `\"`, heredoc, `echo` vs `print`, ép kiểu ngầm/tường minh, toán tử (`==` vs `===`, `&&` vs `and`, `++$x` vs `$x++`), mảng tuần tự/liên hợp/phép `+`, hàm & phạm vi (`global`, `$GLOBALS`, pass-by-value), `include` vs `require`, `$_GET`/`$_POST`.",
+    "sections": [
+      {
+        "heading": "1. Cú pháp PHP, Biến & Chuỗi",
+        "bullets": [
+          "PHP (**PHP: Hypertext Preprocessor**) chạy trên **server**, trả HTML thuần về trình duyệt. Mở/đóng bằng `<?php ... ?>`, phần mở rộng `.php`.",
+          "Tên biến bắt đầu bằng **`$`**, theo sau bởi chữ cái hoặc `_`, **phân biệt hoa/thường** (`$Op2` khác `$op2`!).",
+          "**Nháy đơn `'...'`**: chuỗi nguyên văn (literal), KHÔNG nội suy biến, chỉ escape `\\'` và `\\\\`. **Nháy kép `\"...\"`**: CÓ nội suy biến và escape (`\\n`, `\\t`).",
+          "**Nối chuỗi dùng dấu chấm `.` (không dùng `+`)**. Dấu `+` luôn ép sang số!",
+          "`echo` là language construct (không có giá trị trả về, truyền được nhiều đối số cách bởi dấu `,`, nhanh hơn); `print` là construct/giống hàm (1 đối số, luôn trả về `1`).",
+          "**Heredoc** `<<<_END ... _END;`: nội suy biến như nháy kép, thẻ đóng `_END;` phải đứng **đầu dòng, không khoảng trắng/comment trước nó**."
+        ]
+      },
+      {
+        "heading": "2. Ép kiểu, Toán tử & Thứ tự ưu tiên (Rất hay bẫy!)",
+        "bullets": [
+          "`\"15\" + 27` → **`42`**; `(int)\"10.5\"` → **`10`**; `(int)3.14` → **`3`**; `echo true;` → **`1`**, `echo false;` → **chuỗi rỗng `\"\"`**.",
+          "`==` (so sánh lỏng, tự ép kiểu: `\"10\" == 10` là `true`, `3.14 == \"3.14\"` là `true`). `===` và `!==` (so sánh chặt cả giá trị lẫn **kiểu dữ liệu**).",
+          "**`=` có độ ưu tiên CAO hơn `and`/`or`**, nhưng **THẤP hơn `&&`/`||`**! Do đó `$pr = $a and $b;` thực chất là `($pr = $a) and $b;`!",
+          "**Short-circuit**: với `if ($a < ++$a || $b < ++$b)`, bên trái `$a < ++$a` (lưu ý thứ tự thực thi: `++$a` có thể tăng `$a` trước hoặc sau tùy phiên bản PHP — kiểm tra kỹ theo đề HK1 2022–2023!).",
+          "`if ($x = 2)` là **phép gán**, không phải so sánh! Biểu thức trả `2` (truthy) nên luôn vào nhánh này!"
+        ]
+      },
+      {
+        "heading": "3. Mảng PHP, Hàm, Scope & Include/Require",
+        "code": "$season = array(\"summer\", \"winter\", \"spring\", \"autumn\"); // cú pháp chuẩn\n$arr1 = [\"Bk\" => \"1\", \"hcm\" => \"2\"];\n$arr2 = [\"HCM\" => \"3\", \"Bk\" => \"4\", \"MT\" => 5];\ncount($arr1 + $arr2); // 4 (\"Bk\" trùng giữ của $arr1; \"hcm\" != \"HCM\" do phân biệt hoa thường!)\n\n$arr = [\"1\", \"2\", 1.5 => \"4\", \"3\"]; // 1.5 ép về int 1 ghi đè \"2\"; \"3\" ở index 2!\n$arr[] = \"7\";                       // thêm ở index 3\necho $arr[2];                       // => \"3\"",
+        "code_lang": "php"
+      },
+      {
+        "heading": "4. `include` vs `require`, `empty()` vs `isset()`, Chuỗi & Chuyển hướng",
+        "bullets": [
+          "**`include()`**: file không tồn tại → phát sinh **Warning** và **tiếp tục chạy**. **`require()`**: file không tồn tại → **Fatal Error** và **dừng chương trình ngay lập tức**. (`_once` tránh nạp trùng).",
+          "**`empty(\"0\")`** trả về **`true`**! (Các giá trị rỗng trong PHP: `\"\"`, `0`, `0.0`, **`\"0\"`**, `null`, `false`, `[]`).",
+          "`strpos()` **phân biệt hoa/thường**, **`stripos()` không phân biệt**. Nếu không tìm thấy trả về `false`.",
+          "`substr(\"chess was played\", 3, 2)` → bắt đầu từ index 3 lấy 2 ký tự → `\"ss\"` → `strlen` = `2`.",
+          "**Chuyển hướng trang (redirect)** trong PHP: dùng hàm **`header(\"Location: url\");`**.",
+          "`var_dump()` in đầy đủ kiểu dữ liệu + độ dài + giá trị; `print_r()` in gọn cấu trúc mảng/object."
+        ]
+      }
+    ],
+    "traps": [
+      "**`global $Op2;` với `$op2 = \"BK\";`**: PHP phân biệt hoa thường tên biến → `$Op2` chưa được gán (rỗng), `echo $Op2 . $op1` in **`HCM`** chứ không phải `BKHCM`!",
+      "**`echo \"HCMUT_$c0047\";`**: PHP coi toàn bộ `$c0047` là tên biến chưa tồn tại (chứ không phải `$c` nối `0047`) → in **`HCMUT_`** kèm Warning!",
+      "**Pass-by-value mặc định**: `function changeValue($y){ $y++; }` không làm thay đổi `$myNumber` bên ngoài trừ khi dùng `&$y`. Tương tự gán `$y = $GLOBALS['x'] + $GLOBALS['y'];` không có `global $y;` chỉ sửa biến cục bộ `$y`!",
+      "**`echo $x . ($x+++$x++.$x---$x--);`**: trong PHP, toán tử `.` nối chuỗi cùng độ ưu tiên với `+`/`-` (kết hợp trái→phải), chú ý `$x` in trước tiên là `5`, sau đó `($x++ + $x++)` = `5 + 6 = 11`, nối chuỗi với `($x-- - $x--)` = `7 - 6 = 1` → **`5 111`**!",
+      "Số hex `0x56` = 86, `0x23` = 35; `++$i` trước khi cộng. Đừng quên `!($j - $k)` với `$j - $k != 0` trả `false` (0)."
+    ],
+    "essay_hints": [
+      "Đề cũ luôn có 1 bài đọc code PHP (1–2 điểm) xoay quanh: scope `global`/`$GLOBALS`, `$x+++$x++`, `strpos`/`stripos`, `empty(\"0\")` + `__isset`, phép `+` mảng, `&&` vs `and`, `if ($x=2)`."
+    ]
+  },
+  {
+    "id": "ch5",
+    "code": "Chương 5",
+    "title": "PHP & MySQL (mysqli & SQL)",
+    "short_title": "PHP & MySQL",
+    "source_slide": "Chapter 5 - PHP and MySQL.pdf",
+    "weight": "Rất cao",
+    "icon": "database",
+    "summary": "Thư viện mysqli (thủ tục & OOP), quy trình kết nối/chọn DB/truy vấn/lặp kết quả/đóng kết nối, phân biệt mysqli_num_rows vs mysqli_affected_rows vs mysqli_info, SQL DDL/DML (CREATE TABLE, SELECT, WHERE, LIKE, AND/OR, UPDATE, COUNT) và phpMyAdmin.",
+    "sections": [
+      {
+        "heading": "1. Quy trình chuẩn làm việc với MySQL bằng `mysqli`",
+        "bullets": [
+          "`mysqli` (MySQL Improved) nhanh, bảo mật và hỗ trợ cả kiểu **thủ tục (procedural)** lẫn **hướng đối tượng (OOP)**.",
+          "Kiểu thủ tục: `mysqli_connect($host, $user, $pass, $db)` → `mysqli_select_db($conn, $db)` → `mysqli_query($conn, $sql)` → `mysqli_fetch_assoc($res)` / `mysqli_fetch_row($res)` → `mysqli_free_result($res)` → `mysqli_close($conn)`.",
+          "Kiểu OOP: `$mysqli->select_db('dbname');` (bắt buộc có **`$`** và mũi tên **`->`**, không phải dấu `-`).",
+          "Công cụ quản lý CSDL MySQL & tài khoản phổ biến: **phpMyAdmin**, MySQL Workbench, mysql monitor (không phải FileZilla!)."
+        ]
+      },
+      {
+        "heading": "2. Giá trị trả về & Các hàm đếm/đọc dữ liệu cực hay thi",
+        "table": {
+          "headers": ["Hàm mysqli", "Dùng với truy vấn", "Trả về gì"],
+          "rows": [
+            ["mysqli_query()", "DDL/DML vs SELECT/SHOW", "TRUE (DDL/DML OK) • result object (SELECT/SHOW OK) • FALSE (lỗi)"],
+            ["mysqli_num_rows($res)", "SELECT / SHOW", "Số dòng (rows) trả về trong tập kết quả"],
+            ["mysqli_num_fields($res)", "SELECT", "Số cột (fields) trong tập kết quả"],
+            ["mysqli_affected_rows($conn)", "INSERT, UPDATE, DELETE", "Số dòng bị ảnh hưởng/thay đổi"],
+            ["mysqli_fetch_row($res)", "SELECT", "Mảng chỉ số số (0, 1, 2...) cho dòng hiện tại"],
+            ["mysqli_fetch_assoc($res)", "SELECT", "Mảng kết hợp (key là tên cột) cho dòng hiện tại"],
+            ["mysqli_fetch_array($res)", "SELECT", "Cả chỉ số số lẫn tên cột (mặc định MYSQLI_BOTH)"],
+            ["mysqli_errno / mysqli_error", "Sau thao tác mysqli lỗi", "Mã lỗi (0 nếu không lỗi) / Chuỗi mô tả lỗi"],
+            ["mysqli_info($conn)", "UPDATE, LOAD DATA, INSERT nhiều dòng, ALTER TABLE", "Chuỗi thông tin chi tiết thao tác vừa chạy"],
+            ["mysqli_real_escape_string()", "Chống SQL Injection cơ bản", "Escape ký tự đặc biệt (tốt nhất vẫn dùng Prepared Statements!)"]
+          ]
+        }
+      },
+      {
+        "heading": "3. Câu lệnh SQL quan trọng hay ra trắc nghiệm",
+        "code": "CREATE TABLE table_name (column_name column_type, ...);\n-- PRIMARY KEY, AUTO_INCREMENT, NOT NULL\n\nSELECT * FROM students WHERE name LIKE 'p%';      -- bắt đầu bằng 'p'\nSELECT * FROM students WHERE name LIKE '%p';      -- kết thúc bằng 'p'\nSELECT * FROM students WHERE name LIKE '_p%';     -- ký tự thứ 2 là 'p'\nSELECT COUNT(*) FROM students WHERE age >= 20;    -- đếm số dòng thỏa điều kiện\n\nUPDATE university SET name = 'BKHCM' WHERE name = 'BK';\nDELETE FROM table_name WHERE condition;           -- bỏ WHERE sẽ xóa TẤT CẢ dòng!",
+        "code_lang": "sql"
+      }
+    ],
+    "traps": [
+      "**Độ ưu tiên `AND` cao hơn `OR`!** Trong đề 211 Q31: `WHERE lname = 'Lan' OR lname = 'Hoa' AND age >= 20` được SQL hiểu là `lname = 'Lan' OR (lname = 'Hoa' AND age >= 20)`! Muốn đúng logic phải thêm ngoặc `(...)` quanh `OR`, nhưng đề 211 không có đáp án ngoặc nên đáp án được chọn là D.",
+      "`mysqli_num_rows()` (cho `SELECT`) khác hoàn toàn **`mysqli_affected_rows()`** (cho `INSERT/UPDATE/DELETE`)!",
+      "`CREATE TABLE table_name (column_name column_type)` — tên cột đứng **TRƯỚC** kiểu dữ liệu!",
+      "`UPDATE` dùng **`SET ... WHERE ...`**, KHÔNG có từ khóa `MODIFY` hay `INTO`!",
+      "Hàm đếm số dòng trong SQL là **`COUNT()`** (không phải `TOTAL()` hay `ROWS()`; `SUM()` là tính tổng giá trị cột số!)."
+    ],
+    "essay_hints": [
+      "Bài cuối đề tự luận (2.5–3 điểm, kể cả đề 251F câu 31!) LUÔN là: kết nối MySQL bằng `mysqli`, `SELECT *` hiển thị ra `<table>` có border, hoặc xử lý `<form>` thêm dữ liệu `INSERT` + validate dữ liệu rỗng."
+    ]
+  },
+  {
+    "id": "ch6",
+    "code": "Chương 6",
+    "title": "DOM, AJAX & jQuery",
+    "short_title": "DOM • AJAX • jQuery",
+    "source_slide": "Chapter 6 - DOM - AJAX - Jquery (1).pdf",
+    "weight": "Rất cao",
+    "icon": "layers",
+    "summary": "Anonymous/higher-order array functions (map/filter/reduce), cây DOM & đối tượng window/document/location/history, XMLHttpRequest & readyState 0–4, AJAX vs Fetch vs Axios, triết lý & cú pháp jQuery (selectors, .css/.empty/.remove/.attr/.val, $.ajax/$.get/$.post/$.getJSON).",
+    "sections": [
+      {
+        "heading": "1. Higher-Order Array Functions & DOM Tree",
+        "bullets": [
+          "JS array HOF: `.map()` (biến đổi thành mảng mới), `.filter()` (lọc phần tử trả true), `.reduce()` (gộp thành 1 giá trị), `.every()` (tất cả đúng), `.some()` (ít nhất 1 đúng), `.forEach()` (duyệt không trả mảng mới).",
+          "DOM xem toàn bộ tài liệu HTML là **cây nút (node tree)** với gốc **`document`**: `ELEMENT_NODE`, `TEXT_NODE`, `ATTRIBUTE_NODE`, `CDATA_SECTION_NODE`.",
+          "Truy cập phần tử: `document.getElementById(id)`, `document.getElementsByTagName(tag)`, `document.getElementsByName(name)`, duyệt qua `childNodes`, `firstChild`, `lastChild`, `nextSibling`, `previousSibling`, `parentNode`.",
+          "Sửa cấu trúc DOM: `createElement()`, `createTextNode()`, `appendChild()`, `insertBefore()`, `replaceChild()`, `removeChild()`, `getAttribute()`, `setAttribute()`.",
+          "**Đối tượng `location`** chứa URL hiện tại với các thuộc tính: `href`, `protocol`, `host`, `hostname`, `port`, **`pathname`** (KHÔNG phải `path`!), `search`, `hash`."
+        ]
+      },
+      {
+        "heading": "2. AJAX (Asynchronous JavaScript And XML) & XHR",
+        "bullets": [
+          "**Bản chất**: AJAX là **kỹ thuật/tổ hợp công nghệ** (HTML, CSS, JS, DOM, DHTML, XMLHttpRequest/JSON/XML) — **KHÔNG phải ngôn ngữ lập trình**, **không dùng Flash**! Không chạy được nếu trình duyệt tắt JavaScript.",
+          "**Tại sao là 'bất đồng bộ' (Asynchronous)?** Vì trình duyệt vẫn tiếp tục xử lý/tương tác bình thường trong khi request đang gửi và chờ server phản hồi nền (không reload toàn trang).",
+          "Trạng thái `readyState` của `XMLHttpRequest`: **0** (chưa khởi tạo) → **1** (đã gọi `open()`, chưa `send()`) → **2** (đã `send()`, đang xử lý) → **3** (đang nhận dữ liệu) → **4** (hoàn tất). Kết hợp `status == 200` để xử lý `responseText` / `responseXML`.",
+          "So sánh trong slide: **AJAX** dùng `XMLHttpRequest` (`abort()`, `open()`, `send()`, `setRequestHeader()`), **Fetch** là phương thức hiện đại của `window` dùng Promise/`async`/`await`.",
+          "**Fetch API (trọng tâm đề thi mới!)**: `fetch(url)` trả về **`Promise<Response>`** (phải gọi thêm `await res.json()`). **BẪY**: `fetch()` **KHÔNG reject** với mã HTTP `404`/`500` — luôn kiểm tra `if (!res.ok) throw ...`! Khi `POST` JSON: `method: 'POST'`, `headers: { 'Content-Type': 'application/json' }`, `body: JSON.stringify(data)`.",
+          "**DOM hiện đại & Lab 02**: `document.querySelector()` (phần tử đầu tiên) vs `querySelectorAll()` (NodeList tất cả), `classList.toggle()`, `element.remove()`, **`event.stopPropagation()`** (chặn bubble lên cha) khác **`event.preventDefault()`** (chặn hành vi mặc định như reload form). jQuery AJAX còn có **`.load()`** (tải HTML chèn thẳng DOM) và **`$.getScript()`**."
+        ]
+      },
+      {
+        "heading": "3. Thư viện jQuery (3 khái niệm lớn: `$()`, Get > Act, Chainability)",
+        "table": {
+          "headers": ["Thao tác jQuery", "Cú pháp chuẩn", "Lưu ý dễ thi"],
+          "rows": [
+            ["Chọn phần tử", "$(\"div#myDiv .para\")", "descendant (mọi cấp) vs $(\"div#myDiv > .para\") (con trực tiếp)"],
+            ["Đổi CSS", "$(\"span\").css(\"background-color\",\"blue\")", "Không có .style(), .layout(), .manipulate()"],
+            ["Xóa con vs xóa chính nó", "$(\"#notif\").empty() vs .remove()", ".empty() chỉ xóa NỘI DUNG/CON bên trong • .remove() xóa luôn thẻ đó"],
+            ["Nội dung / Giá trị", ".html(), .text(), .val()", ".val() lấy/gán giá trị input/select/checkbox"],
+            ["Class / Attribute", ".addClass(), .removeClass(), .toggleClass(), .attr()", "Khác với .css()"],
+            ["DOM Ready", "$(document).ready(fn) hoặc $(fn)", "Chạy khi cây DOM tải xong (không cần chờ hết ảnh)"],
+            ["Lấy DOM vs jQuery obj", ".get(i) / [i] vs .eq(i)", ".get(i) trả DOM node gốc • .eq(i) trả đối tượng jQuery"],
+            ["AJAX với jQuery", "$.ajax({url: ...}), $.get(), $.post(), $.getJSON()", "Tham số BẮT BUỘC là url"]
+          ]
+        }
+      }
+    ],
+    "traps": [
+      "Trong đối tượng `window.location`, tên thuộc tính đường dẫn là **`pathname`** — KHÔNG tồn tại thuộc tính **`path`**! (Đề HK2 2020–2021 Q12 & 211 Q24).",
+      "Trong `document.head.id` (nếu `<head id=\"myHead\">`), truy xuất hợp lệ và trả về `\"myHead\"`.",
+      "Đề 211 Q46 ghi chữ `id là result` nhưng 4 đáp án lại ghi `#notif` — nhớ phân biệt `.empty()` (xóa các **phần tử con**) vs `.remove()` (xóa **chính phần tử đó** + con).",
+      "`XMLHttpRequest` KHÔNG thể tự tắt riêng lẻ bằng config trình duyệt thông thường như JS, và KHÔNG có phương thức `quit()`."
+    ],
+    "essay_hints": [
+      "Thường hỏi ở dạng trắc nghiệm selector jQuery (`#`, `.`, `>`, khoảng trắng), `.css()`, `.empty()`, `$.ajax` tham số bắt buộc, `location`, và AJAX asynchronous."
+    ]
+  },
+  {
+    "id": "ch7",
+    "code": "Chương 7",
+    "title": "Cookies, Sessions & Web Storage",
+    "short_title": "Cookies & Sessions",
+    "source_slide": "Chapter 7 - Cookies and Sessions - Cookies and Sessions.pdf",
+    "weight": "Rất cao",
+    "icon": "cookie",
+    "summary": "Cơ chế duy trì trạng thái trên HTTP stateless: Cookie (Set-Cookie header, setcookie(), $_COOKIE, session vs permanent, xóa cookie), Session (lưu phía server, session_start(), $_SESSION, session_destroy() vs session_unset()), và HTML5 Web Storage (localStorage vs sessionStorage).",
+    "sections": [
+      {
+        "heading": "1. So sánh Cookie, Session & HTML5 Web Storage",
+        "table": {
+          "headers": ["Tiêu chí", "Cookie", "PHP Session", "localStorage / sessionStorage"],
+          "rows": [
+            ["Nơi lưu trữ", "Trình duyệt (client, file text)", "Web server (thường thư mục temp)", "Trình duyệt (client, HTML5 API)"],
+            ["Độ bảo mật", "Thấp hơn (gửi kèm mỗi HTTP request)", "Cao hơn (chỉ gửi Session ID)", "Client-side (JS đọc được, không nên lưu bí mật)"],
+            ["Thời hạn", "Session cookie (tắt browser mất) hoặc Permanent (có expire)", "Cho tới khi timeout / đóng browser / destroy", "localStorage: KHÔNG hết hạn • sessionStorage: theo tab"],
+            ["Dung lượng", "Có giới hạn (~4KB/cookie, giới hạn mỗi domain)", "Phụ thuộc tài nguyên server", "Lớn hơn cookie (~5MB)"],
+            ["Không nên lưu", "Username/Password, dữ liệu nhạy cảm", "Dữ liệu bí mật lâu dài nếu thiếu bảo vệ", "Token nhạy cảm nếu sợ XSS"]
+          ]
+        }
+      },
+      {
+        "heading": "2. Thao tác Cookie trong PHP",
+        "bullets": [
+          "Tạo cookie: **`setcookie(name, value, expire, path, domain, secure)`** hoặc trực tiếp qua HTTP header: **`header(\"Set-Cookie: ...\");`** (đề 211 Q4!).",
+          "**QUAN TRỌNG**: `setcookie()` và `session_start()` phải được gọi **TRƯỚC mọi output HTML/echo** (nếu không sẽ lỗi *Cannot modify header information - headers already sent*!).",
+          "Cookie mới tạo chỉ đọc được trong `$_COOKIE` ở **lần load/request TIẾP THEO**.",
+          "**Xóa cookie đúng cách**: đặt thời gian hết hạn trong quá khứ: **`setcookie('user', '', time() - 3600);`** (không chỉ `unset($_COOKIE['user'])` vì cách đó chỉ xóa biến trên server trong request hiện tại, browser vẫn giữ cookie!)."
+        ]
+      },
+      {
+        "heading": "3. Thao tác Session trong PHP",
+        "bullets": [
+          "Hàm đầu tiên bắt buộc phải gọi trước khi lưu/đọc session: **`session_start();`** (ở server, tạo Session ID dạng `sess_...`, lưu trong cookie `PHPSESSID` hoặc truyền qua URL).",
+          "Lưu & đọc qua biến siêu toàn cục **`$_SESSION`** (`session_register()` đã lỗi thời/deprecated!).",
+          "**`session_destroy()`**: xóa file/dữ liệu session lưu trên **server**, **NHƯNG KHÔNG xóa mảng `$_SESSION` ngay trong request hiện tại** và không tự xóa cookie session trên client!",
+          "**`session_unset()`** (hoặc `$_SESSION = array();`): xóa tất cả biến trong mảng `$_SESSION` của request hiện tại.",
+          "Cách hủy session triệt để: `$_SESSION = array();` + xóa cookie session (`time() - 42000`) + `session_destroy();`.",
+          "**Lab 04 Cookie flags & Browser Storage**: `document.cookie` (JS). Cờ **`HttpOnly`** chặn JS đọc cookie (giảm rủi ro XSS trộm Session ID); cờ **`Secure`** chỉ gửi qua HTTPS. Lưu trữ lớn có cấu trúc/index phía trình duyệt: **`IndexedDB`**."
+        ]
+      }
+    ],
+    "traps": [
+      "**Bẫy kinh điển của HCMUT (xuất hiện ở 4 đề liền!)**: sau `$_SESSION['k1'] = 2; $_SESSION['k2'] = 4; session_destroy(); echo count($_SESSION);` → kết quả vẫn là **`2`**! Với `echo json_encode($_SESSION);` vẫn in **`{\"user\":\"temp\"}`**! Còn nếu gọi cả `session_destroy(); session_unset();` thì `$_SESSION` bị rỗng (chú ý 1 đề đáp án cũ bị ngược thứ tự label, trong PHP 7/8 thực tế `session_unset()` sẽ làm rỗng `$_SESSION`).",
+      "Đề 211 Q4 hỏi hàm tạo cookie nhưng **KHÔNG có `setcookie()`** trong 4 đáp án → phải chọn **`header()`** (gửi `Set-Cookie` header trực tiếp)!",
+      "Đề 251F Q11 hỏi xóa cookie `'user'`: chọn **`setcookie('user', \"\", time()-3600);`**, KHÔNG chọn `unset($_COOKIE['user'])`!",
+      "**Loại cookie vẫn tồn tại khi đóng trình duyệt** là **Permanent (Persistent) cookie** (có thiết lập `expire`/`Max-Age`), khác Session cookie."
+    ],
+    "essay_hints": [
+      "Luôn xuất hiện ở dạng đọc code `session_destroy()` và trắc nghiệm `setcookie`, `header()`, `localStorage`, `Permanent cookie`, nơi lưu `$_SESSION`."
+    ]
+  },
+  {
+    "id": "ch8",
+    "code": "Chương 8",
+    "title": "Web Services, HTTP, XML & JSON",
+    "short_title": "HTTP • REST • JSON",
+    "source_slide": "Chapter 8 - Web Services.pdf",
+    "weight": "Cao",
+    "icon": "webhook",
+    "summary": "Giao tiếp máy-máy (M2M) qua HTTP, các phương thức HTTP (GET/POST/PUT/DELETE/HEAD/OPTIONS), mã trạng thái 2xx/3xx/4xx/5xx (đặc biệt 301 vs 302 vs 304), SOAP vs REST, XML vs JSON, cú pháp JSON hợp lệ và JSON.parse / json_encode.",
+    "sections": [
+      {
+        "heading": "1. HTTP Methods & Mã trạng thái (Response Codes)",
+        "table": {
+          "headers": ["Mã HTTP", "Nhóm / Tên", "Ý nghĩa hay thi"],
+          "rows": [
+            ["200 / 201 / 204", "2xx Thành công", "200 OK • 201 Created • 204 No Content"],
+            ["301", "3xx Redirect", "Moved Permanently — chuyển hướng VĨNH VIỄN sang URL mới (tốt cho SEO)"],
+            ["302", "3xx Redirect", "Found — chuyển hướng TẠM THỜI"],
+            ["304", "3xx Cache", "Not Modified — không cần truyền lại tài nguyên (dùng bản cache)"],
+            ["305", "3xx Proxy", "Use Proxy — tài nguyên chỉ truy cập được qua proxy"],
+            ["401 / 403 / 404 / 411", "4xx Lỗi client", "401 Unauthorized • 403 Forbidden • 404 Not Found • 411 Length Required"],
+            ["500 / 501 / 503", "5xx Lỗi server", "500 Internal Error • 501 Not Implemented • 503 Service Unavailable"]
+          ]
+        },
+        "bullets": [
+          "Các **HTTP methods hợp lệ**: `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `OPTIONS`, `PATCH`. (**`CREATE` KHÔNG phải HTTP method hợp lệ!**)."
+        ]
+      },
+      {
+        "heading": "2. Web Services: SOAP vs REST",
+        "bullets": [
+          "Web Services phục vụ giao tiếp **máy-máy (machine-to-machine)** qua HTTP, dữ liệu định dạng **XML** hoặc **JSON**.",
+          "**SOAP**: bọc dữ liệu trong XML, có thể định nghĩa phương thức tùy ý ngoài GET/POST, **overhead lớn/nặng**.",
+          "**REST**: **nhẹ hơn SOAP**, chỉ sử dụng các HTTP methods chuẩn (`GET`, `POST`, `PUT`, `DELETE`), URL thể hiện tài nguyên (vd `/products/1234`)."
+        ]
+      },
+      {
+        "heading": "3. JSON vs XML & Các hàm chuyển đổi",
+        "code": "// JSON HỢP LỆ:\n{ \"record\": { \"name\": \"Alex\", \"age\": 21, \"city\": \"London\" } }\n{ \"students\": [\"Alex\", \"Alvin\", \"Bobby\"] }\n\n// JS:\nconst obj = JSON.parse(jsonStr);     // String JSON -> JS Object\nconst str = JSON.stringify(jsObj);   // JS Object   -> String JSON\n\n// PHP:\n$json = json_encode($data);          // PHP Array/Obj -> String JSON\n$data = json_decode($json, true);    // String JSON   -> PHP Array (true) / Object",
+        "code_lang": "javascript"
+      },
+      {
+        "heading": "4. So sánh JSON và XML (Đề 251F Q23)",
+        "bullets": [
+          "**JSON**: nhẹ, dùng dấu `:`, key **bắt buộc đặt trong dấu nháy kép `\"...\"`**, **phân biệt hoa/thường**, giá trị chuỗi dùng nháy kép `\"...\"`, không có thẻ đóng, không có attribute riêng.",
+          "**XML**: có thẻ mở/đóng, **hỗ trợ thuộc tính (attributes)** trên phần tử (vd `<cost units=\"us dollars\">45.00</cost>`), tên thẻ không được bắt đầu bằng chữ số.",
+          "**Lab 04 REST PHP & Postman**: dùng `header('Content-Type: application/json')`, **`http_response_code(200/201/400/404)`**, `headers_list()`. **Postman** dùng để kiểm thử REST API (chọn method, URL, headers/body, xem status code & response)."
+        ]
+      }
+    ],
+    "traps": [
+      "Lỗi cú pháp JSON hay gài: thiếu nháy kép quanh **key** (`{ students: [...] }`), dùng **`=`** thay vì **`:`**, thiếu nháy kép quanh giá trị string (`\"name\": Alex`), hoặc dùng dấu `{...}` thay vì `[...]` cho mảng!",
+      "`JSON.parse()` (chuỗi → object) khác **`JSON.stringify()`** (object → chuỗi).",
+      "HTTP **301** = chuyển hướng **vĩnh viễn**; đừng nhầm với 302 (tạm thời) hay 304 (không cần truyền lại).",
+      "`CREATE` không phải HTTP method — tạo mới tài nguyên dùng `POST` hoặc `PUT`."
+    ],
+    "essay_hints": [
+      "Trọng tâm trắc nghiệm: JSON syntax, `JSON.parse`, `CREATE` vs HTTP methods, mã `301`, XML vs JSON."
+    ]
+  },
+  {
+    "id": "ch9",
+    "code": "Chương 9",
+    "title": "SEO (Tối ưu công cụ tìm kiếm)",
+    "short_title": "SEO",
+    "source_slide": "Chapter 9 - SEO.pdf",
+    "weight": "Cao",
+    "icon": "search",
+    "summary": "Search Engine (crawler/spider/robot, index, PageRank, SERP), SEO On-Page (Title, Meta description, Heading H1–H6, Sitemap XML, Image Alt, SEO-friendly URL, Robots.txt, Anchor text) và SEO Off-Page (Backlinks, content marketing, social signals, tránh black-hat SEO).",
+    "sections": [
+      {
+        "heading": "1. Khái niệm cốt lõi: Search Engine, Crawler, PageRank & SERP",
+        "bullets": [
+          "**Search Engine** (Google, Yahoo, Altavista, Bing... — **KHÔNG phải Gmail!**): hệ thống truy xuất thông tin, ví như 'thủ thư của web'.",
+          "Chương trình thu thập thông tin trang web gọi là: **`crawler`**, **`spider`**, hoặc **`robot`** (không gọi là `inspector`!).",
+          "**SERP** = **Search Engine Results Page** (trang kết quả tìm kiếm, gồm *Paid search* và *Organic search*).",
+          "**PageRank**: hệ thống chấm điểm độ quan trọng của trang trên thang **logarit từ 1 đến 10** (dựa trên liên kết/uy tín).",
+          "**Google Panda / Farmer Update (24/02/2011)**: phạt website nội dung chất lượng thấp và kỹ thuật SEO mũ đen (black-hat)."
+        ]
+      },
+      {
+        "heading": "2. On-Page SEO",
+        "bullets": [
+          "**Meta tags** (trong `<head>`): `<title>`, `<meta name=\"description\" content=\"...\">` (chứa **mô tả ngắn gọn** về nội dung trang, hiển thị bên dưới title/URL trên SERP), `<meta name=\"keywords\">`.",
+          "**Heading tags**: mỗi trang nên có ít nhất 1 heading, **chỉ 1 thẻ `<h1>`** đầu tiên chứa từ khóa chính; **không nhảy cóc cấp độ** (vd từ `h2` nhảy sang `h4`).",
+          "**Sitemap**: file định dạng **`XML`** (`sitemap.xml`, có `<url>`, `<loc>`, `<lastmod>`, `<changefreq>`, `<priority>`) liệt kê các URL giúp bot index nhanh các trang nằm sâu.",
+          "**`robots.txt`**: file hướng dẫn **search engine crawlers** trang nào được phép truy cập/index (`Allow`) hoặc bỏ qua (`Disallow`).",
+          "**Tối ưu hình ảnh**: tên file chứa từ khóa, điền thuộc tính **`alt`** mô tả rõ, **không resize/scale ảnh bằng HTML width/height** (nên tạo ảnh đúng kích thước).",
+          "**SEO-friendly URL**: dạng cấu trúc sạch `/products/smartcardreader` thay vì query string `/?p=578544`. Nên dùng **subdirectory** thay vì subdomain (vì Google coi subdomain là domain riêng).",
+          "**Anchor text (`<a>`)** (Đề 251F Q15): phải **mô tả rõ nội dung trang đích** (vd `<a href=\"p.html\">Web Programming Course</a>`), KHÔNG dùng `'click here'`, `'more info'`, `'read more'`!"
+        ]
+      },
+      {
+        "heading": "3. Off-Page SEO & 3 trụ cột SEO tốt",
+        "bullets": [
+          "**Off-Page SEO**: xây dựng uy tín (authority) qua **backlinks (inbound links)**, content marketing/infographics, mạng xã hội (social signals), thông cáo báo chí (press releases).",
+          "**Cách làm SAI (Black-hat)**: spam link, mua link hàng loạt, đăng bài chất lượng thấp, nhồi nhét/lặp lại 1 bài.",
+          "**3 yếu tố cốt lõi (Key Drivers)**: **Relevancy** (liên quan) • **Authority** (uy tín) • **Quality** (chất lượng)."
+        ]
+      }
+    ],
+    "traps": [
+      "**`meta description`** hiển thị mô tả ngắn về trang (ở **dưới** tiêu đề/URL, KHÔNG phải phía trên URL và không phải danh sách từ khóa).",
+      "**Sitemap** có định dạng **`xml`** (không phải `json`, `rss`, hay `txt` — dù Yahoo có `urllist.txt` nhưng câu hỏi chuẩn luôn là `xml`!).",
+      "**`robots.txt`** không phải công cụ bảo mật ẩn dữ liệu tuyệt đối khỏi hacker, chỉ là chỉ dẫn cho **search engine crawlers** nên truy cập hay bỏ qua trang nào."
+    ],
+    "essay_hints": [
+      "Thường chỉ hỏi trắc nghiệm: crawler/spider/robot, SERP, sitemap.xml, robots.txt, meta description, anchor text, Gmail không phải search engine."
+    ]
+  },
+  {
+    "id": "ch10",
+    "code": "Chuyên đề",
+    "title": "PHP MVC & Apache Rewrite (.htaccess)",
+    "short_title": "PHP MVC & .htaccess",
+    "source_slide": "PHP-MVC.pdf",
+    "weight": "Trung bình – Cao",
+    "icon": "git-branch",
+    "summary": "Kiến trúc Model–View–Controller (nguồn gốc Smalltalk, vai trò từng lớp, luồng request qua index.php → Controller → Model → View), cấu hình máy chủ & URL rewriting bằng file .htaccess (mod_rewrite, tránh duplicate content với 301).",
+    "sections": [
+      {
+        "heading": "1. Kiến trúc MVC (Model – View – Controller)",
+        "bullets": [
+          "Lần đầu xuất hiện trong **Smalltalk**, phổ biến bởi Java và hầu hết framework PHP (Laravel, CodeIgniter, Symfony...).",
+          "**Model (`model/`)**: chịu trách nhiệm **quản lý dữ liệu**, logic nghiệp vụ và giao tiếp với CSDL (vd `Book.php`, `Model.php`).",
+          "**View (`view/`)**: tầng trình bày (**presentation**), chịu trách nhiệm **hiển thị dữ liệu** từ Model ra giao diện theo định dạng mong muốn (vd `booklist.php`, `viewbook.php`).",
+          "**Controller (`controller/`)**: **điều phối** trung gian, tiếp nhận request từ client (qua `index.php`), yêu cầu dữ liệu từ Model và chuyển sang View để trả response.",
+          "Luồng ví dụ trong slide: `Client` → `index.php` → `Controller::invoke()` → gọi `Model::getBookList()` / `getBook()` → `include 'view/...'` → `Client`."
+        ]
+      },
+      {
+        "heading": "2. File `.htaccess` & Apache Rewrite Module",
+        "code": "RewriteEngine On\n# RewriteRule <pretty url> <useful url>\nRewriteRule ^products/cat([0-9]+)/$            product.php?cat=$1\nRewriteRule ^products/cat([0-9]+)/id([0-9]+)/$ product.php?cat=$1&id=$2\n\n# Chống duplicate content bằng redirect 301:\nRewriteRule index.(php|html)$ / [R=301,L]\nRewriteCond %{HTTP_HOST} !^seo.avity.net\nRewriteRule ^(.*)$ http://seo.avity.net/$1 [R=301,L]",
+        "code_lang": "apache",
+        "bullets": [
+          "Chức năng chính của **`.htaccess`** (Đề 251F Q30): **cấu hình thiết lập máy chủ Apache theo thư mục và quản lý URL rewriting** (biến URL có query string thành pretty URL thân thiện SEO).",
+          "Dùng cờ **`[R=301,L]`** để chuyển hướng vĩnh viễn 301 và dừng xử lý các rule sau (`L` = Last), tránh lỗi trùng lặp nội dung (duplicate content)."
+        ]
+      }
+    ],
+    "traps": [
+      "`.htaccess` KHÔNG dùng để lưu ảnh/script, KHÔNG lưu nội dung/database, KHÔNG phải file log lượt truy cập.",
+      "Đừng nhầm vai trò **Model** (quản lý dữ liệu) với **View** (hiển thị) và **Controller** (điều phối request)."
+    ],
+    "essay_hints": [
+      "Đề 251F Câu 33 hỏi giải thích kiến trúc MVC và vai trò cụ thể từng thành phần Model, View, Controller!"
+    ]
+  },
+  {
+    "id": "ch11",
+    "code": "Chuyên đề",
+    "title": "Bảo mật Web (OWASP Top 10)",
+    "short_title": "Web Security",
+    "source_slide": "Web Security.pdf",
+    "weight": "Cao",
+    "icon": "shield",
+    "summary": "Mục tiêu tấn công, các cổng dịch vụ thường bị nhắm tới, danh sách OWASP Top 10 (Unvalidated Parameters, Broken Access Control, Broken Auth/Session, XSS Stored/Reflected, Buffer Overflow, Command/SQL Injection, Error Handling, Poor Crypto, Remote Admin, Misconfiguration) và nguyên tắc phòng chống.",
+    "sections": [
+      {
+        "heading": "1. OWASP Top 10 Lỗ hổng Web (theo Slide)",
+        "table": {
+          "headers": ["Lỗ hổng", "Bản chất / Ví dụ", "Biện pháp phòng chống chính"],
+          "rows": [
+            ["#1 Unvalidated Parameters", "Attacker sửa URL, cookie, hidden field, header (encoding ≠ encrypting!)", "Kiểm tra dữ liệu phía SERVER (allow-list), không chỉ client"],
+            ["#2 Broken Access Control", "Forced browsing, path traversal (../), sai quyền file, client caching", "Kiểm soát truy cập tập trung, review code, phân quyền chặt"],
+            ["#3 Broken Account/Session", "Mật khẩu yếu, tài khoản mặc định, sniff secret không mã hóa", "Mật khẩu mạnh, bỏ default user, bảo vệ file nhạy cảm"],
+            ["#4 Cross-Site Scripting (XSS)", "Chèn mã độc JS thực thi trên TRÌNH DUYỆT nạn nhân (Stored & Reflected)", "Validate/encode input/output (< > ( ) # & và entity HTML); xảy ra trên MỌI ngôn ngữ server (PHP, Java, Python...)"],
+            ["#5 Buffer Overflows", "Ghi tràn bộ đệm để crash app / lấy shell (vd perl 'a' x 1000)", "Vá lỗi/patch, giới hạn quyền, dùng ngôn ngữ an toàn bộ nhớ"],
+            ["#6 Command / SQL Injection", "Chèn lệnh OS (; rm -r *), Path traversal (../), SQL (' OR 1=1)", "Validate/taint input, Prepared Statements, tránh system call"],
+            ["#7 Error Handling", "Lộ stack trace, DB dump giúp attacker dò hệ thống", "Tùy biến trang lỗi (404, 401), không tiết lộ chi tiết kỹ thuật"],
+            ["#8 Poor Cryptography", "Tự nghĩ thuật toán, session ID dễ đoán, lưu plaintext", "Chỉ lưu hash, dùng thuật toán chuẩn đã được kiểm chứng"],
+            ["#9 Remote Admin Flaws", "Trang admin dễ đoán, không mã hóa", "Tách server admin, xác thực mạnh, VPN/SSL, giới hạn IP"],
+            ["#10 Misconfiguration", "Để nguyên dịch vụ thừa, tài khoản mặc định", "Hardening guide, tắt dịch vụ không dùng, log & alert"]
+          ]
+        }
+      },
+      {
+        "heading": "2. SQL Injection điển hình (Đề 251F Q20)",
+        "code": "$sql = \"SELECT * FROM user WHERE id = '5' OR 1=1\";\n// Do điều kiện 1=1 luôn TRUE, mệnh đề WHERE luôn đúng cho MỌI dòng\n// => Truy vấn trả về TẤT CẢ người dùng trong bảng `user`!",
+        "code_lang": "php",
+        "bullets": [
+          "Nguyên nhân chung phổ biến của **Buffer Overflow, XSS và SQL Injection**: **dữ liệu đầu vào của người dùng không được kiểm tra (unvalidated input)**!",
+          "Các cổng dịch vụ hay bị quét: SMTP (`25`), FTP (`20, 21`), SSH (`22`), RPC (`111`), NetBIOS (`135, 139, 445`), HTTP (`80`), HTTPS (`443`)."
+        ]
+      }
+    ],
+    "traps": [
+      "**Encoding KHÔNG phải là Encrypting** (Base64 giải mã được ngay, không có bảo mật!).",
+      "**XSS xảy ra trên trình duyệt nạn nhân**, nhưng lỗ hổng tồn tại ở web app viết bằng **BẤT KỲ ngôn ngữ server nào** (PHP, Java, Python, Node...).",
+      "Validate phía client (JavaScript) có thể dễ dàng bị bypass — **phải luôn validate ở phía SERVER**!",
+      "Đề 211 Q29/Q30: **Kiểm tra dữ liệu đầu vào** mới là biện pháp chống SQL Injection (mã hóa cookie/mật khẩu hay đổi mật khẩu DB mạnh KHÔNG chặn được SQLi!)."
+    ],
+    "essay_hints": [
+      "Thường ra trắc nghiệm nhận diện XSS, SQL Injection (`OR 1=1`), nguyên nhân chung (unvalidated input), cách phòng chống SQLi."
+    ]
+  }
+]
